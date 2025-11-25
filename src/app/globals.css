@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* American Grotesk Fonts */
+@font-face {
+  font-family: "American Grotesk";
+  src: url("/fonts/AmericanGrotesk-Regular.woff2") format("woff2"),
+    url("/fonts/AmericanGrotesk-Regular.woff") format("woff"),
+    local("American Grotesk"), local("AmericanGrotesk");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "American Grotesk Compressed";
+  src: url("/fonts/AmericanGroteskCompressed-Black.woff2") format("woff2"),
+    url("/fonts/AmericanGroteskCompressed-Black.woff") format("woff"),
+    local("American Grotesk Compressed"), local("AmericanGroteskCompressed");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #1a1a2e;
+  --font-american-grotesk: "American Grotesk", Arial, sans-serif;
+  --font-american-grotesk-compressed: "American Grotesk Compressed", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
