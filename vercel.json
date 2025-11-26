@@ -6,5 +6,8 @@
     "framework": "nextjs",
     "regions": [
         "iad1"
-    ]
+    ],
+    "git": {
+        "lfs": true
+    }
 }
