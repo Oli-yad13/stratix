@@ -710,23 +710,17 @@ export default function WorkShowcase() {
                     </motion.div>
                 </div>
 
-                {/* Masonry Projects Grid - Scattered Layout */}
+                {/* Masonry Projects Grid - Scattered Layout - COMMENTED OUT
                 <div className="px-4 md:px-8 lg:px-12 pb-32">
                     <div className="w-full pr-4 md:pr-8 lg:pr-12">
-                        {/* First Row - ALX (left, taller) and PFL (right, with spacing) */}
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-12 md:mb-16">
-                            {/* ALX - Left card, wider and taller */}
                             <div className="md:col-span-4 md:col-start-1">
                                 <ProjectCard project={projects[1]} onClick={() => setSelectedProject(projects[1])} />
                             </div>
-
-                            {/* PFL - Right card, with spacing from edge */}
                             <div className="md:col-span-7 md:col-start-6">
                                 <ProjectCard project={projects[0]} onClick={() => setSelectedProject(projects[0])} />
                             </div>
                         </div>
-
-                        {/* Remaining Projects - Standard Grid */}
                         <div className="max-w-[1600px] mx-auto">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
                                 {projects.slice(2).map((project) => (
@@ -736,6 +730,7 @@ export default function WorkShowcase() {
                         </div>
                     </div>
                 </div>
+                */}
             </div>
 
             {/* Project Modal */}
