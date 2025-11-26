@@ -851,20 +851,20 @@ export default function AboutPage() {
         <div className="h-40 lg:h-64"></div>
 
         {/* Contact Section */}
-        <div className="py-24 lg:py-40" style={{ paddingLeft: 'clamp(32px, 8vw, 128px)', paddingRight: 'clamp(32px, 8vw, 128px)' }}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32">
+        <div className="py-24 lg:py-40" style={{ paddingLeft: 'clamp(32px, 6vw, 100px)', paddingRight: 'clamp(32px, 6vw, 100px)' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
             {/* Left Side - Heading & Description */}
-            <div>
+            <div className="lg:col-span-5">
               <div className="max-w-md">
                 <h2 
                   className="uppercase tracking-tight mb-8"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: 'clamp(80px, 15vw, 200px)',
+                    fontSize: 'clamp(60px, 10vw, 140px)',
                     lineHeight: '0.85',
                     color: 'rgb(14, 22, 35)',
-                    letterSpacing: '-3px'
+                    letterSpacing: '-2px'
                   }}>
                   CONTACT
                 </h2>
@@ -905,7 +905,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right Side - Contact Details */}
-            <div className="flex flex-col gap-12 lg:pt-8">
+            <div className="lg:col-span-7 flex flex-col gap-12 lg:pt-8">
               {/* General Inquiries */}
               <div>
                 <p style={{

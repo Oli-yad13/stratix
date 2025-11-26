@@ -681,21 +681,30 @@ export default function WhatWeDoPage() {
       </div>
 
       {/* Main content - Split screen */}
-      <div className="flex h-screen">
+      <div className="flex h-screen pt-16 lg:pt-20">
         {/* Left Panel - Company names stacked */}
-        <div className="w-full lg:w-[55%] h-screen flex flex-col justify-start pt-24 sm:pt-28 md:pt-32 lg:justify-center lg:pt-0 relative z-10 overflow-y-auto" style={{ paddingLeft: 'clamp(20px, 5vw, 120px)', paddingRight: '20px' }}>
+        <div 
+          className="w-full lg:w-[55%] flex flex-col justify-center relative z-10 overflow-y-auto scrollbar-hide" 
+          style={{ 
+            paddingLeft: 'clamp(24px, 5vw, 100px)', 
+            paddingRight: '16px',
+            height: 'calc(100vh - 5rem)',
+            paddingTop: '1rem',
+            paddingBottom: '1rem'
+          }}
+        >
           <p
-            className="hero-title uppercase tracking-[0.4em] text-[10px] sm:text-[11px] text-white/40 mb-4 sm:mb-6 lg:mb-8"
+            className="hero-title uppercase tracking-[0.3em] text-[9px] sm:text-[10px] lg:text-[11px] text-white/40 mb-2 lg:mb-4 flex-shrink-0"
             style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
           >
             — HOVER THE NAMES —
           </p>
 
-          <div className="space-y-0">
+          <div className="flex-1 flex flex-col justify-center min-h-0">
             {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="project-name group cursor-pointer overflow-hidden"
+                className="project-name group cursor-pointer overflow-hidden flex-shrink-0"
                 onMouseEnter={() => handleProjectHover(project, index)}
                 onMouseLeave={handleProjectLeave}
                 onClick={() => openProjectDetail(project)}
@@ -705,11 +714,11 @@ export default function WhatWeDoPage() {
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(32px, 4.5vw, 90px)",
-                    lineHeight: 1,
-                    letterSpacing: "-2px",
+                    fontSize: "clamp(24px, calc((100vh - 10rem) / 16), 70px)",
+                    lineHeight: 1.1,
+                    letterSpacing: "-1px",
                     color: hoveredIndex === index ? project.color : "white",
-                    transform: hoveredIndex === index ? "translateX(20px)" : "translateX(0)",
+                    transform: hoveredIndex === index ? "translateX(16px)" : "translateX(0)",
                     opacity: hoveredIndex !== null && hoveredIndex !== index ? 0.3 : 1,
                     transition: "all 0.3s ease",
                   }}
@@ -720,13 +729,13 @@ export default function WhatWeDoPage() {
             ))}
           </div>
 
-          <div className="mt-6 sm:mt-8 lg:mt-12 flex items-center gap-4 pb-8 lg:pb-0">
-            <div className="h-[1px] w-10 bg-white/30" />
+          <div className="mt-auto pt-2 flex items-center gap-3 flex-shrink-0">
+            <div className="h-[1px] w-8 bg-white/30" />
             <p
               className="text-white/40"
               style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
-                fontSize: "12px",
+                fontSize: "11px",
                 letterSpacing: "0.1em",
               }}
             >
@@ -736,7 +745,7 @@ export default function WhatWeDoPage() {
         </div>
 
         {/* Right Panel - Placeholder animation */}
-        <div className="hidden lg:flex w-[50%] h-screen items-center justify-center relative overflow-hidden">
+        <div className="hidden lg:flex w-[50%] items-center justify-center relative overflow-hidden">
           <div
             className="absolute inset-0 transition-all duration-700"
             style={{
