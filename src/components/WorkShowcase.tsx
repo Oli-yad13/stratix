@@ -3,7 +3,6 @@
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
 
 interface ProjectStats {
     label: string;
@@ -396,10 +395,13 @@ const projects: Project[] = [
     }
 ];
 
-const ProjectModal = ({ project, isOpen, onClose }: { project: Project; isOpen: boolean; onClose: () => void }) => {
+const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: Project; isOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) => {
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden';
+            setCurrentImageIndex(0);
         } else {
             document.body.style.overflow = 'unset';
         }
@@ -410,101 +412,162 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project; isOpen: 
 
     if (!isOpen) return null;
 
+    const allImages = [project.src, ...project.gallery.filter(img => img !== project.src)];
+
     return (
         <AnimatePresence>
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+                className="fixed inset-0 z-50"
             >
-                <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={onClose} />
+                {/* Full screen dark background */}
+                <div className="absolute inset-0 bg-black" />
+                
                 <motion.div
-                    initial={{ y: 50, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 50, opacity: 0 }}
-                    className="relative w-full max-w-6xl max-h-[90vh] bg-[#F5F3EE] rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="relative w-full h-full flex"
                 >
-                    {/* Header */}
-                    <div className="flex items-center justify-between p-6 md:p-8 border-b border-gray-200 bg-white/50 backdrop-blur-sm sticky top-0 z-10">
-                        <div>
-                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-[#1a1a2e]" style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}>
-                                {project.title}
-                            </h2>
-                            <p className="text-lg text-gray-600 font-medium">{project.category}</p>
-                        </div>
+                    {/* Top Navigation Bar */}
+                    <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-4">
                         <button
                             onClick={onClose}
-                            className="p-2 rounded-full hover:bg-gray-200 transition-colors"
+                            className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
+                            style={{ fontFamily: 'var(--font-american-grotesk)' }}
                         >
-                            <X className="w-8 h-8 text-[#1a1a2e]" />
+                            CLOSE
                         </button>
+                        <div className="flex items-center gap-8">
+                            {onPrev && (
+                                <button
+                                    onClick={onPrev}
+                                    className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
+                                    style={{ fontFamily: 'var(--font-american-grotesk)' }}
+                                >
+                                    PREV
+                                </button>
+                            )}
+                            {onNext && (
+                                <button
+                                    onClick={onNext}
+                                    className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
+                                    style={{ fontFamily: 'var(--font-american-grotesk)' }}
+                                >
+                                    NEXT
+                                </button>
+                            )}
+                        </div>
                     </div>
 
-                    {/* Scrollable Content */}
-                    <div className="overflow-y-auto p-6 md:p-12 space-y-12">
-                        {/* Hero Image */}
-                        <div className="relative w-full h-[400px] md:h-[600px] rounded-2xl overflow-hidden">
-                            <Image
-                                src={project.src}
-                                alt={project.title}
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
+                    {/* Left Side - Content */}
+                    <div className="w-full lg:w-1/2 h-full overflow-y-auto bg-black text-white">
+                        <div className="min-h-full flex flex-col justify-center px-8 md:px-16 py-24">
+                            {/* Year & Category */}
+                            <div className="text-center mb-8">
+                                <p className="text-xs uppercase tracking-[0.3em] text-white/60 mb-1">
+                                    {project.year}
+                                </p>
+                                <p className="text-xs uppercase tracking-[0.3em] text-white/60">
+                                    {project.category}
+                                </p>
+                            </div>
 
-                        {/* Stats Grid */}
-                        {project.stats && (
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                                {project.stats.map((stat, index) => (
-                                    <div key={index} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                                        <p className="text-4xl md:text-5xl font-black text-[#1a1a2e] mb-2" style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}>
-                                            {stat.value}
-                                        </p>
-                                        <p className="text-sm font-medium uppercase tracking-wider text-gray-500">
-                                            {stat.label}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
+                            {/* Title */}
+                            <h1
+                                className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-center mb-12 leading-[0.9]"
+                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                            >
+                                {project.title}
+                            </h1>
 
-                        {/* Content Sections */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                            <div className="space-y-4">
-                                <h3 className="text-2xl font-bold uppercase tracking-wide text-[#1a1a2e]">The Ask</h3>
-                                <p className="text-gray-700 leading-relaxed">{project.details.ask}</p>
-                            </div>
-                            <div className="space-y-4">
-                                <h3 className="text-2xl font-bold uppercase tracking-wide text-[#1a1a2e]">The Response</h3>
-                                <p className="text-gray-700 leading-relaxed">{project.details.response}</p>
-                            </div>
-                            <div className="space-y-4">
-                                <h3 className="text-2xl font-bold uppercase tracking-wide text-[#1a1a2e]">The Result</h3>
-                                <p className="text-gray-700 leading-relaxed">{project.details.result}</p>
-                            </div>
-                        </div>
+                            {/* Description */}
+                            <p
+                                className="text-sm md:text-base leading-relaxed text-center max-w-lg mx-auto text-white/80 uppercase tracking-wide mb-16"
+                                style={{ fontFamily: 'var(--font-american-grotesk)' }}
+                            >
+                                {project.description}
+                            </p>
 
-                        {/* Gallery */}
-                        {project.gallery.length > 0 && (
-                            <div className="space-y-8">
-                                <h3 className="text-3xl font-black uppercase tracking-tight text-[#1a1a2e]" style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}>
-                                    Project Gallery
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                    {project.gallery.map((img, index) => (
-                                        <div key={index} className="relative aspect-video rounded-xl overflow-hidden group">
-                                            <Image
-                                                src={img}
-                                                alt={`${project.title} gallery ${index + 1}`}
-                                                fill
-                                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                            />
+                            {/* Stats - Clean horizontal layout */}
+                            {project.stats && project.stats.length > 0 && (
+                                <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 mb-16">
+                                    {project.stats.map((stat, index) => (
+                                        <div key={index} className="text-center">
+                                            <p 
+                                                className="text-3xl md:text-4xl font-black text-white mb-1"
+                                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                                            >
+                                                {stat.value}
+                                            </p>
+                                            <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                                                {stat.label}
+                                            </p>
                                         </div>
                                     ))}
                                 </div>
+                            )}
+
+                            {/* Stack / Services */}
+                            <div className="text-center border-t border-white/10 pt-8">
+                                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">
+                                    STACK
+                                </p>
+                                <p className="text-xs uppercase tracking-[0.15em] text-white/70">
+                                    {project.category.split(' ').join(' / ')}
+                                </p>
                             </div>
-                        )}
+                        </div>
+                    </div>
+
+                    {/* Right Side - Gallery */}
+                    <div className="hidden lg:block w-1/2 h-full overflow-y-auto bg-black">
+                        <div className="space-y-1">
+                            {allImages.map((img, index) => (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: index * 0.1 }}
+                                    className="relative w-full aspect-[4/3] cursor-pointer group"
+                                    onClick={() => setCurrentImageIndex(index)}
+                                >
+                                    <Image
+                                        src={img}
+                                        alt={`${project.title} ${index + 1}`}
+                                        fill
+                                        className="object-cover transition-all duration-500 group-hover:brightness-110"
+                                    />
+                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Mobile Gallery - Horizontal scroll */}
+                    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-sm py-4">
+                        <div className="flex gap-2 overflow-x-auto px-4 scrollbar-hide">
+                            {allImages.slice(0, 5).map((img, index) => (
+                                <div
+                                    key={index}
+                                    className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden"
+                                >
+                                    <Image
+                                        src={img}
+                                        alt={`${project.title} ${index + 1}`}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                </div>
+                            ))}
+                            {allImages.length > 5 && (
+                                <div className="flex items-center justify-center w-20 h-20 flex-shrink-0 rounded-lg bg-white/10 text-white text-xs">
+                                    +{allImages.length - 5}
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </motion.div>
             </motion.div>
@@ -681,6 +744,18 @@ export default function WorkShowcase() {
                     project={selectedProject}
                     isOpen={!!selectedProject}
                     onClose={() => setSelectedProject(null)}
+                    onPrev={() => {
+                        const currentIndex = projects.findIndex(p => p.id === selectedProject.id);
+                        if (currentIndex > 0) {
+                            setSelectedProject(projects[currentIndex - 1]);
+                        }
+                    }}
+                    onNext={() => {
+                        const currentIndex = projects.findIndex(p => p.id === selectedProject.id);
+                        if (currentIndex < projects.length - 1) {
+                            setSelectedProject(projects[currentIndex + 1]);
+                        }
+                    }}
                 />
             )}
         </section>
