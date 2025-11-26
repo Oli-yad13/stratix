@@ -3,6 +3,8 @@
 import Navbar from "@/components/Navbar";
 import HeroImageLoop from "@/components/HeroImageLoop";
 import FullWidthCarousel from "@/components/FullWidthCarousel";
+import ProjectsShowcase from "@/components/ProjectsShowcase";
+import WorkShowcase from "@/components/WorkShowcase";
 import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
@@ -12,6 +14,7 @@ gsap.registerPlugin(useGSAP);
 
 export default function Home() {
   const container = useRef(null);
+  const heroRef = useRef(null);
 
   const heroImages1 = [
     '/images/hero-gen-1.png',
@@ -276,67 +279,37 @@ export default function Home() {
   }, { scope: container });
 
   return (
-    <div ref={container} className="min-h-screen bg-[#FAFAFA]">
-      <div style={{ paddingTop: '0.5rem' }}>
-        <Navbar />
-      </div>
+    <>
+      <div ref={container} className="min-h-screen bg-[#FAFAFA]">
+        <div style={{ paddingTop: '0.5rem' }}>
+          <Navbar />
+        </div>
 
-      {/* Hero Section */}
-      <section className="relative flex items-start px-2 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(2rem, 6vh, 6rem)', paddingBottom: '0', minHeight: '60vh' }}>
-        <div className="w-full">
-          <div className="relative" style={{ paddingLeft: 'clamp(0.75rem, 3vw, 4rem)' }}>
-            {/* Large Typography with custom layout */}
-            <div className="relative">
-              <h1
-                className="main-h1 tracking-tight uppercase relative"
-                style={{
-                  fontFamily: '"American Grotesk Compressed", var(--font-oswald), Arial, sans-serif',
-                  fontWeight: 900,
-                  color: 'rgb(14, 22, 35)',
-                  fontSize: 'clamp(80px, 12vw, 365px)',
-                  lineHeight: 'clamp(64px, 10vw, 290px)'
-                }}
-              >
-                {/* First Row: A [image] DESIGN-LED - using inline elements, no flex */}
-                <div className="row-1 relative mb-0 sm:mb-4 md:mb-4" style={{ display: 'block', whiteSpace: 'nowrap' }}>
-                  <span className="relative z-10" style={{ display: 'inline-block', verticalAlign: 'middle' }}>A</span><HeroImageLoop
-                    images={heroImages1}
-                    interval={4000}
-                    className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-20"
-                    style={{
-                      display: 'inline-block',
-                      verticalAlign: 'middle',
-                      width: 'clamp(100px, 12vw, 320px)',
-                      height: 'clamp(100px, 12vw, 320px)',
-                      marginTop: 'clamp(-10px, -1vw, -20px)',
-                      marginLeft: 'clamp(0.25rem, 1vw, 0.75rem)',
-                      boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1)',
-                      borderRadius: '2px'
-                    }}
-                  /><span className="stratix-logo hidden lg:inline-flex items-center" style={{ verticalAlign: 'middle', marginLeft: '1.5rem', marginRight: '0.35rem' }}>
-                    <Image
-                      src="/STRATIX_LOGO_BLACK_ON_WHITE.svg"
-                      alt="Stratix Logo"
-                      width={120}
-                      height={40}
-                      className="object-contain"
+        {/* Hero Section */}
+        <section className="relative flex items-start px-2 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(2rem, 6vh, 6rem)', paddingBottom: '0', minHeight: '60vh' }}>
+          <div className="w-full">
+            <div className="relative" style={{ paddingLeft: 'clamp(0.75rem, 3vw, 4rem)' }}>
+              {/* Large Typography with custom layout */}
+              <div className="relative">
+                <h1
+                  className="main-h1 tracking-tight uppercase relative"
+                  style={{
+                    fontFamily: '"American Grotesk Compressed", var(--font-oswald), Arial, sans-serif',
+                    fontWeight: 900,
+                    color: 'rgb(14, 22, 35)',
+                    fontSize: 'clamp(80px, 12vw, 365px)',
+                    lineHeight: 'clamp(64px, 10vw, 290px)'
+                  }}
+                >
+                  {/* First Row: A [image] DESIGN-LED - using inline elements, no flex */}
+                  <div className="row-1 relative mb-0 sm:mb-4 md:mb-4" style={{ display: 'block', whiteSpace: 'nowrap' }}>
+                    <span className="relative z-10" style={{ display: 'inline-block', verticalAlign: 'middle' }}>A</span><HeroImageLoop
+                      images={heroImages1}
+                      interval={4000}
+                      className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-20"
                       style={{
-                        width: 'clamp(80px, 6vw, 140px)',
-                        height: 'auto'
-                      }}
-                    />
-                  </span><span className="design-led relative z-10 whitespace-nowrap" style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: '0.35rem' }}>DESIGN-LED</span>
-                </div>
-
-                {/* Second Row: THINKING [image] */}
-                <div className="row-2 relative mb-0 sm:mb-4 md:mb-4 flex flex-col lg:flex-nowrap items-start w-full gap-2 sm:gap-4 lg:gap-8 lg:!pl-[19rem]" style={{ paddingLeft: 'clamp(0rem, 8vw, 12rem)' }}>
-                  <div className="flex items-center gap-1 md:gap-4">
-                    <span className="relative z-10 inline-block">THINKING</span>
-                    <HeroImageLoop
-                      images={heroImages2}
-                      interval={5000}
-                      className="hero-img relative bg-gray-200 border-4 border-white rotate-6 z-20 flex-shrink-0"
-                      style={{
+                        display: 'inline-block',
+                        verticalAlign: 'middle',
                         width: 'clamp(100px, 12vw, 320px)',
                         height: 'clamp(100px, 12vw, 320px)',
                         marginTop: 'clamp(-10px, -1vw, -20px)',
@@ -344,58 +317,93 @@ export default function Home() {
                         boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1)',
                         borderRadius: '2px'
                       }}
-                    />
+                    /><span className="stratix-logo hidden lg:inline-flex items-center" style={{ verticalAlign: 'middle', marginLeft: '1.5rem', marginRight: '0.35rem' }}>
+                      <Image
+                        src="/STRATIX_LOGO_BLACK_ON_WHITE.svg"
+                        alt="Stratix Logo"
+                        width={120}
+                        height={40}
+                        className="object-contain"
+                        style={{
+                          width: 'clamp(80px, 6vw, 140px)',
+                          height: 'auto'
+                        }}
+                      />
+                    </span><span className="design-led relative z-10 whitespace-nowrap" style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: '0.35rem' }}>DESIGN-LED</span>
                   </div>
-                </div>
 
-                {/* Third Row: AGENCY */}
-                <div className="row-3 flex items-center justify-start md:justify-center relative w-full gap-2 sm:gap-4 lg:gap-8 mt-0 sm:mt-0" style={{ paddingRight: '10%' }}>
-                  <span className="relative z-10">AGENCY</span>
-                </div>
-              </h1>
-            </div>
+                  {/* Second Row: THINKING [image] */}
+                  <div className="row-2 relative mb-0 sm:mb-4 md:mb-4 flex flex-col lg:flex-nowrap items-start w-full gap-2 sm:gap-4 lg:gap-8 lg:!pl-[19rem]" style={{ paddingLeft: 'clamp(0rem, 8vw, 12rem)' }}>
+                    <div className="flex items-center gap-1 md:gap-4">
+                      <span className="relative z-10 inline-block">THINKING</span>
+                      <HeroImageLoop
+                        images={heroImages2}
+                        interval={5000}
+                        className="hero-img relative bg-gray-200 border-4 border-white rotate-6 z-20 flex-shrink-0"
+                        style={{
+                          width: 'clamp(100px, 12vw, 320px)',
+                          height: 'clamp(100px, 12vw, 320px)',
+                          marginTop: 'clamp(-10px, -1vw, -20px)',
+                          marginLeft: 'clamp(0.25rem, 1vw, 0.75rem)',
+                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1)',
+                          borderRadius: '2px'
+                        }}
+                      />
+                    </div>
+                  </div>
 
-            {/* Description - Responsive positioning, exact on desktop */}
-            <div className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] mt-5 sm:mt-12 lg:mt-0" style={{ top: 'clamp(400px, 50vh, 450px)' }}>
-              <p
-                className="text-[#1a1a2e]"
-                style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(20px, 5vw, 33px)',
-                  lineHeight: 'clamp(24px, 6vw, 35px)',
-                  fontWeight: 400
-                }}
-              >
-                In a world overloaded with noise, brands don't win by chasing attention—they earn it.
-              </p>
-              <a
-                href="#what-we-do"
-                className="text-[#1a1a2e] hover:opacity-80 transition-opacity group"
-                style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontSize: 'clamp(18px, 4vw, 24px)',
-                  fontWeight: 900,
-                  letterSpacing: '0.5px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
-                  <path d="M2 2V14C2 16.2091 3.79086 18 6 18H38" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M32 12L38 18L32 24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="uppercase">WHAT WE DO</span>
-              </a>
+                  {/* Third Row: AGENCY */}
+                  <div className="row-3 flex items-center justify-start md:justify-center relative w-full gap-2 sm:gap-4 lg:gap-8 mt-0 sm:mt-0" style={{ paddingRight: '10%' }}>
+                    <span className="relative z-10">AGENCY</span>
+                  </div>
+                </h1>
+              </div>
+
+              {/* Description - Responsive positioning, exact on desktop */}
+              <div className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] mt-5 sm:mt-12 lg:mt-0" style={{ top: 'clamp(400px, 50vh, 450px)' }}>
+                <p
+                  className="text-[#1a1a2e]"
+                  style={{
+                    fontFamily: '"American Grotesk", Arial, sans-serif',
+                    fontSize: 'clamp(20px, 5vw, 33px)',
+                    lineHeight: 'clamp(24px, 6vw, 35px)',
+                    fontWeight: 400
+                  }}
+                >
+                  In a world overloaded with noise, brands don't win by chasing attention—they earn it.
+                </p>
+                <a
+                  href="#"
+                  className="text-sm uppercase tracking-wide hover:underline"
+                  style={{
+                    fontFamily: 'var(--font-american-grotesk)',
+                    fontSize: 'clamp(18px, 4vw, 24px)',
+                    fontWeight: 900,
+                    letterSpacing: '0.5px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}
+                >
+                  <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
+                    <path d="M2 2V14C2 16.2091 3.79086 18 6 18H38" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M32 12L38 18L32 24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="uppercase">WHAT WE DO</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Full Width Image Carousel Section */}
-      <div style={{ marginTop: '3cm', paddingLeft: '1.5rem', paddingRight: '1.5rem' }}>
-        <FullWidthCarousel />
+        {/* Full Width Image Carousel Section */}
+        <div style={{ marginTop: '3cm', paddingLeft: '1.5rem', paddingRight: '1.5rem' }}>
+          <FullWidthCarousel />
+        </div>
       </div>
-    </div>
+
+      {/* Work Showcase Section */}
+      <WorkShowcase />
+    </>
   );
 }

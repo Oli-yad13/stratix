@@ -4,12 +4,14 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface CarouselSlide {
     image: string;
-    text: string;
+    mainText: string;
+    category: string;
     index: number;
     total: number;
 }
@@ -17,19 +19,22 @@ interface CarouselSlide {
 const slides: CarouselSlide[] = [
     {
         image: "/carousel-1-wide.png",
-        text: "CREATING ISLANDS, RESTAURANTS, PUBS AND MIXED USE PROPERTY - FROM CONCEPT DESIGN TO LAUNCH AND BEYOND.",
+        mainText: "Defining brand purpose, positioning, and identity systems that resonate with audiences and drive business growth.",
+        category: "BRAND STRATEGY",
         index: 1,
         total: 3
     },
     {
-        image: "/carousel-2-wide.png",
-        text: "ELEVATING TOURISM, REIMAGINING HOTELS AND SHAPING DESTINATIONS WORTH TRAVELLING FOR.",
+        image: "/carousel-2-wide-v2.png",
+        mainText: "Producing compelling content, campaigns, and experiences across all channels - from concept to execution.",
+        category: "CREATIVE PRODUCTION",
         index: 2,
         total: 3
     },
     {
         image: "/carousel-3-wide.png",
-        text: "BUILDING LUXURY CONSUMER BRANDS THAT SHAPE TASTE AND INFLUENCE CULTURE.",
+        mainText: "Designing and building digital platforms that engage users and elevate brands in the modern landscape.",
+        category: "DIGITAL EXPERIENCE",
         index: 3,
         total: 3
     }
@@ -38,24 +43,40 @@ const slides: CarouselSlide[] = [
 export default function FullWidthCarousel() {
     const containerRef = useRef<HTMLDivElement>(null);
     const slidesRef = useRef<HTMLDivElement[]>([]);
+    const marqueeRefs = useRef<HTMLDivElement[]>([]);
     const [currentSlide, setCurrentSlide] = useState(0);
-    const intervalRef = useRef<NodeJS.Timeout | null>(null);
     const isInitializedRef = useRef(false);
+    const scrollVelocityRef = useRef(0);
+    const lastScrollYRef = useRef(0);
 
-    // Auto-rotate slides
+    // Auto-advance slides every 5 seconds
     useEffect(() => {
-        intervalRef.current = setInterval(() => {
+        const interval = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 5000); // Change slide every 5 seconds
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    // Track scroll velocity for marquee control
+    useEffect(() => {
+        let rafId: number;
+
+        const updateScrollVelocity = () => {
+            const currentScrollY = window.scrollY;
+            scrollVelocityRef.current = currentScrollY - lastScrollYRef.current;
+            lastScrollYRef.current = currentScrollY;
+            rafId = requestAnimationFrame(updateScrollVelocity);
+        };
+
+        rafId = requestAnimationFrame(updateScrollVelocity);
 
         return () => {
-            if (intervalRef.current) {
-                clearInterval(intervalRef.current);
-            }
+            if (rafId) cancelAnimationFrame(rafId);
         };
     }, []);
 
-    // GSAP slide-down animation
+    // GSAP fade animation for slides
     useGSAP(() => {
         if (!containerRef.current || slidesRef.current.length === 0) return;
 
@@ -107,6 +128,103 @@ export default function FullWidthCarousel() {
         return () => ctx.revert();
     }, { scope: containerRef, dependencies: [currentSlide] });
 
+    // Marquee slide transitions (vertical movement)
+    useGSAP(() => {
+        if (marqueeRefs.current.length === 0) return;
+
+        const ctx = gsap.context(() => {
+            marqueeRefs.current.forEach((marquee, index) => {
+                if (marquee) {
+                    if (index === currentSlide) {
+                        // Incoming: start from below, expand and rise
+                        gsap.fromTo(marquee,
+                            {
+                                y: 200,
+                                scaleY: 0.05,
+                                opacity: 0
+                            },
+                            {
+                                y: 0,
+                                scaleY: 1,
+                                opacity: 1,
+                                duration: 2,
+                                ease: "power4.out",
+                                delay: 0.3
+                            }
+                        );
+                    } else {
+                        // Outgoing: compress and move up
+                        gsap.to(marquee, {
+                            y: -200,
+                            scaleY: 0.05,
+                            opacity: 0,
+                            duration: 2,
+                            ease: "power4.in"
+                        });
+                    }
+                }
+            });
+        }, containerRef);
+
+        return () => ctx.revert();
+    }, { scope: containerRef, dependencies: [currentSlide] });
+
+    // Scroll-responsive marquee control
+    useGSAP(() => {
+        if (!containerRef.current || marqueeRefs.current.length === 0) return;
+
+        const ctx = gsap.context(() => {
+            let isInView = false;
+
+            ScrollTrigger.create({
+                trigger: containerRef.current,
+                start: "top bottom",
+                end: "bottom top",
+                onEnter: () => { isInView = true; },
+                onLeave: () => { isInView = false; },
+                onEnterBack: () => { isInView = true; },
+                onLeaveBack: () => { isInView = false; },
+                onUpdate: (self) => {
+                    if (!isInView) return;
+
+                    const velocity = scrollVelocityRef.current;
+                    const progress = self.progress;
+
+                    // Only control when carousel is somewhat centered (between 30% and 70% progress)
+                    if (progress > 0.3 && progress < 0.7) {
+                        marqueeRefs.current.forEach((marquee, index) => {
+                            if (marquee && index === currentSlide) {
+                                const marqueeInner = marquee.querySelector('.marquee-inner') as HTMLElement;
+                                if (marqueeInner) {
+                                    if (Math.abs(velocity) > 2) {
+                                        // User is scrolling - control direction and speed
+                                        const direction = velocity > 0 ? -1 : 1; // down = -1 (right to left), up = 1 (left to right)
+                                        const speed = Math.min(Math.abs(velocity) * 2, 100); // Increased multiplier and cap
+
+                                        // Pause the CSS animation and control with GSAP
+                                        marqueeInner.style.animationPlayState = 'paused';
+
+                                        gsap.to(marqueeInner, {
+                                            x: `+=${direction * speed}`,
+                                            duration: 0.3,
+                                            ease: "power1.out",
+                                            overwrite: "auto"
+                                        });
+                                    } else {
+                                        // Resume CSS animation when not scrolling
+                                        marqueeInner.style.animationPlayState = 'running';
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }, containerRef);
+
+        return () => ctx.revert();
+    }, { scope: containerRef, dependencies: [currentSlide] });
+
     return (
         <section
             ref={containerRef}
@@ -120,6 +238,10 @@ export default function FullWidthCarousel() {
                         if (el) slidesRef.current[index] = el;
                     }}
                     className="absolute inset-0 w-full h-full"
+                    style={{
+                        opacity: index === 0 ? 1 : 0,
+                        zIndex: index === 0 ? 1 : 0
+                    }}
                 >
                     {/* Background Image */}
                     <div className="relative w-full h-full">
@@ -131,53 +253,105 @@ export default function FullWidthCarousel() {
                             priority={index === 0}
                         />
 
-                        {/* Overlay with text */}
-                        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 md:px-8 lg:px-12">
-                            {/* Main Text */}
-                            <div className="text-center max-w-5xl mb-8">
+                        {/* Content Overlay */}
+                        <div className="absolute inset-0 flex flex-col items-center">
+                            {/* Main Text Section */}
+                            <div className="text-center max-w-5xl px-8 mb-4" style={{ marginTop: '8vh' }}>
                                 <p
-                                    className="text-white uppercase leading-tight"
+                                    className="uppercase leading-tight mb-6"
                                     style={{
-                                        fontFamily: '"American Grotesk Compressed", var(--font-oswald), Arial, sans-serif',
+                                        fontFamily: 'var(--font-american-grotesk-compressed)',
                                         fontWeight: 900,
-                                        fontSize: 'clamp(32px, 5vw, 64px)',
-                                        letterSpacing: 'clamp(-1px, -0.1vw, -2px)',
-                                        textShadow: '0 2px 10px rgba(0, 0, 0, 0.3)'
+                                        fontSize: '48px',
+                                        lineHeight: '44px',
+                                        color: 'rgb(243, 243, 240)',
+                                        textAlign: 'center'
                                     }}
                                 >
-                                    {slide.text}
+                                    {slide.mainText}
                                 </p>
+
+                                {/* Counter - Centered */}
+                                <div
+                                    className="flex justify-center"
+                                    style={{
+                                        fontFamily: 'Ppeditorialnew, "Times New Roman", sans-serif',
+                                        fontWeight: 200,
+                                        fontSize: '28px',
+                                        lineHeight: '32px',
+                                        color: 'rgb(243, 243, 240)'
+                                    }}
+                                >
+                                    <span>0{slide.index}/0{slide.total}</span>
+                                </div>
                             </div>
 
-                            {/* Pagination */}
+                            {/* Marquee Section - Middle of page */}
                             <div
-                                className="text-white/90"
+                                ref={(el) => {
+                                    if (el) marqueeRefs.current[index] = el;
+                                }}
+                                className="absolute w-full overflow-hidden"
                                 style={{
-                                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                                    fontSize: 'clamp(14px, 2vw, 18px)',
-                                    fontWeight: 400,
-                                    letterSpacing: '2px'
+                                    top: '50%',
+                                    transform: 'translateY(-50%)',
+                                    opacity: index === 0 ? 1 : 0
                                 }}
                             >
-                                {String(slide.index).padStart(2, '0')}/{String(slide.total).padStart(2, '0')}
+                                <div
+                                    className="marquee-animate marquee-inner"
+                                    style={{
+                                        display: 'flex',
+                                        whiteSpace: 'nowrap',
+                                        width: 'fit-content'
+                                    }}
+                                >
+                                    {/* First set */}
+                                    {Array.from({ length: 10 }).map((_, i) => (
+                                        <span
+                                            key={`first-${i}`}
+                                            className="uppercase"
+                                            style={{
+                                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                                                fontWeight: 900,
+                                                fontSize: '333px',
+                                                lineHeight: '266px',
+                                                color: 'rgb(243, 243, 240)',
+                                                letterSpacing: '0.05em',
+                                                marginLeft: '3rem',
+                                                marginRight: '3rem',
+                                                display: 'inline-block'
+                                            }}
+                                        >
+                                            {slide.category}
+                                        </span>
+                                    ))}
+                                    {/* Second set for seamless loop */}
+                                    {Array.from({ length: 10 }).map((_, i) => (
+                                        <span
+                                            key={`second-${i}`}
+                                            className="uppercase"
+                                            style={{
+                                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                                                fontWeight: 900,
+                                                fontSize: '333px',
+                                                lineHeight: '266px',
+                                                color: 'rgb(243, 243, 240)',
+                                                letterSpacing: '0.05em',
+                                                marginLeft: '3rem',
+                                                marginRight: '3rem',
+                                                display: 'inline-block'
+                                            }}
+                                        >
+                                            {slide.category}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             ))}
-
-            {/* Progress Indicators (optional visual feedback) */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                {slides.map((_, index) => (
-                    <div
-                        key={index}
-                        className={`h-1 transition-all duration-300 ${currentSlide === index ? 'bg-white w-12' : 'bg-white/40 w-4'
-                            }`}
-                        aria-hidden="true"
-                    />
-                ))}
-            </div>
         </section>
     );
 }
-
