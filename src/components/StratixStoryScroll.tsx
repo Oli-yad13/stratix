@@ -27,7 +27,7 @@ export default function StratixStoryScroll() {
     const scrollContainer = scrollContainerRef.current;
     const lineParent = lineParentRef.current;
 
-    if (!scrollContainer || !lineParent) return;
+    if (!scrollContainer || !lineParent || typeof window === 'undefined') return;
 
     const updateProgress = () => {
       const scrollLeft = scrollContainer.scrollLeft;
@@ -48,7 +48,10 @@ export default function StratixStoryScroll() {
     };
 
     scrollContainer.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
+    // Delay initial update to ensure DOM is ready
+    requestAnimationFrame(() => {
+      updateProgress();
+    });
 
     window.addEventListener('resize', updateProgress, { passive: true });
 

@@ -756,10 +756,10 @@ export default function AboutPage() {
         </div>
 
         {/* Spacer */}
-        <div className="h-8 sm:h-12 lg:h-16"></div>
+        <div className="h-2 sm:h-4 lg:h-6"></div>
 
         {/* Asymmetric Team Grid - CSS Grid Implementation */}
-        <div className="py-4 sm:py-6 lg:py-8" style={{ paddingLeft: 'clamp(48px, 8vw, 120px)', paddingRight: 'clamp(48px, 8vw, 120px)' }}>
+        <div className="pt-0 pb-4 sm:pb-6 lg:pb-8" style={{ paddingLeft: 'clamp(48px, 8vw, 120px)', paddingRight: 'clamp(48px, 8vw, 120px)' }}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
             {/* Row 1 */}
             <div className="col-span-1">

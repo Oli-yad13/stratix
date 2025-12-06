@@ -376,8 +376,7 @@ export default function Home() {
                 className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] lg:mt-0 lg:top-[clamp(400px,50vh,450px)] mb-24 sm:mb-32 md:mb-40 lg:mb-0" 
                 style={{ 
                   zIndex: 50,
-                  marginTop: 'clamp(-8rem, -15vw, -4rem)',
-                  transform: 'translateY(clamp(-8rem, -15vw, -4rem))'
+                  marginTop: 'clamp(-2rem, -4vw, 0rem)',
                 }}
               >
                 <p

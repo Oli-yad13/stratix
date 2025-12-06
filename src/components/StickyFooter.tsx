@@ -179,7 +179,9 @@ export default function StickyFooter() {
 
         // Sharp peak at mouse position - exponential falloff
         const maxDistance = 150; // Influence radius
-        const maxHeight = -40; // Maximum rise height
+        // Reduce maxHeight on smaller screens to prevent touching text
+        const isSmallScreen = window.innerWidth < 1024;
+        const maxHeight = isSmallScreen ? -25 : -40; // Maximum rise height
 
         if (distance < maxDistance) {
           // Gaussian/bell curve for sharp peak at center
@@ -230,7 +232,7 @@ export default function StickyFooter() {
   return (
     <footer ref={footerRef} className="relative w-full min-h-screen bg-[#0E1623] border-t border-white/10 overflow-hidden flex flex-col">
       {/* Animated Lines - Full Width, Sine Wave Effect */}
-      <div ref={dotsRef} className="absolute top-6 left-0 w-full h-16 flex items-end justify-between px-4 pointer-events-none z-10">
+      <div ref={dotsRef} className="absolute left-0 w-full h-16 flex items-end justify-between px-4 pointer-events-none z-10" style={{ top: 'clamp(5rem, 10vw, 2rem)' }}>
         {Array.from({ length: 80 }).map((_, i) => (
           <div
             key={i}
@@ -245,13 +247,15 @@ export default function StickyFooter() {
         style={{
           paddingLeft: 'clamp(24px, 5vw, 80px)',
           paddingRight: 'clamp(24px, 5vw, 80px)',
+          paddingTop: 'clamp(10rem, 20vw, 12rem)',
+          marginTop: 'clamp(4rem, 8vw, 6rem)',
         }}
       >
         {/* Content Grid - Horizontal layout matching ArchetypeAI exactly */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-16 md:gap-20 lg:gap-24 xl:gap-32">
 
           {/* Tagline - Left */}
-          <div className="lg:flex-[0_0_auto] lg:max-w-[900px] xl:max-w-[1000px] text-left">
+          <div className="lg:flex-[0_0_auto] lg:max-w-[900px] xl:max-w-[1000px] text-left" style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
             <h3
               className="text-white"
               style={{
