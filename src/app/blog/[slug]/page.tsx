@@ -149,14 +149,14 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "How STRATIX activated three million farmers across 300 woredas in three months. A case study in large-scale field marketing and community engagement.",
     category: ["Campaigns", "Strategy"],
     slug: "grassroots-marketing-ethiopian-farmers",
-    image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.23 PM (5).jpeg",
+    image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-005.jpeg",
     content: {
       introduction: "When an agricultural input company needed to reach millions of smallholder farmers across Ethiopia, they faced a unique challenge: How do you execute marketing at scale in rural areas where traditional advertising channels have limited reach? The answer lay in building a grassroots activation system that could operate across 300 woredas simultaneously.",
       sections: [
         {
           title: "Understanding the Challenge",
           content: "Ethiopia's agricultural sector is dominated by smallholder farmers spread across diverse geographical and linguistic regions. Reaching this audience requires more than traditional marketing—it demands deep local presence, trusted messengers, and activation strategies tailored to rural realities. The client needed to introduce new agricultural inputs to three million farmers in just three months, requiring unprecedented scale and speed.",
-          image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.21 PM (5).jpeg"
+          image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-006.jpeg"
         },
         {
           title: "Building the Activation Network",
@@ -165,7 +165,7 @@ const blogPosts: BlogPostContent[] = [
         {
           title: "Community Engagement at Scale",
           content: "Field agents organized farmer sensitization events, demonstration plots, and information sessions across 300 woredas. These weren't top-down presentations—they were two-way conversations where farmers could ask questions, voice concerns, and see products demonstrated in conditions similar to their own farms. By respecting local farming practices while introducing new inputs, we built trust that translated into adoption.",
-          image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.40 PM (15).jpeg"
+          image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-008.jpeg"
         },
         {
           title: "Training & Quality Control",
@@ -297,14 +297,14 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "Practical lessons from activating thousands of farmers across Ethiopia. What works in rural marketing, from training agents to measuring impact.",
     category: ["Campaigns"],
     slug: "rural-activation-scale-field-marketing",
-    image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.40 PM (15).jpeg",
+    image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-008.jpeg",
     content: {
       introduction: "Rural marketing at scale is fundamentally different from urban campaigns. Success requires understanding agricultural calendars, respecting community hierarchies, training local agents, and building systems that work in areas with limited connectivity. Our experience activating millions of farmers across Ethiopia revealed critical best practices.",
       sections: [
         {
           title: "Local Agent Selection & Training",
           content: "The foundation of effective rural marketing is selecting and training the right local agents. We learned that agricultural knowledge alone isn't enough—agents need communication skills, community respect, and genuine commitment to farmer welfare. Our selection process evaluated all these dimensions, and our training equipped agents not just with product knowledge but with engagement techniques appropriate for rural contexts.",
-          image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.23 PM (23).jpeg"
+          image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-009.jpeg"
         },
         {
           title: "Respecting Agricultural Calendars",
@@ -313,7 +313,7 @@ const blogPosts: BlogPostContent[] = [
         {
           title: "Demonstration Over Declaration",
           content: "Farmers trust what they see more than what they hear. We invested heavily in demonstration plots where farmers could observe new inputs in conditions similar to their own farms. These demonstrations became gathering points for organic farmer-to-farmer conversations—far more persuasive than any marketing message we could craft.",
-          image: "/Ethiopia-Marketing-Activity-Album/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.38 PM (9).jpeg"
+          image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-010.jpeg"
         },
         {
           title: "Building Reporting Systems for Rural Contexts",
@@ -600,3 +600,4 @@ export default function BlogPost() {
     </div>
   );
 }
+
