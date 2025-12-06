@@ -137,7 +137,7 @@ export default function Home() {
 
       // Description section - mobile: smaller text, bottom left positioning
       gsap.set(".hero-description", {
-        marginTop: "3rem",
+        marginTop: "-4rem",
         paddingRight: "1rem",
         paddingLeft: "0rem",
         maxWidth: "85%",
@@ -307,7 +307,7 @@ export default function Home() {
         </div>
 
         {/* Hero Section */}
-        <section className="hero-section-mobile relative flex items-start px-4 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(2rem, 6vh, 6rem)', paddingBottom: '2rem', minHeight: '60vh' }}>
+        <section className="hero-section-mobile relative flex items-start px-4 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(2rem, 6vh, 6rem)', paddingBottom: 'clamp(6rem, 15vh, 10rem)', minHeight: '60vh' }}>
           <div className="w-full">
             <div className="relative" style={{ paddingLeft: 'clamp(0.75rem, 3vw, 4rem)', paddingRight: 'clamp(0.75rem, 3vw, 2rem)' }}>
               {/* Large Typography with custom layout */}
@@ -372,7 +372,14 @@ export default function Home() {
               </div>
 
               {/* Description - Responsive positioning, exact on desktop */}
-              <div className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] mt-5 sm:mt-12 lg:mt-0 lg:top-[clamp(400px,50vh,450px)]">
+              <div 
+                className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] lg:mt-0 lg:top-[clamp(400px,50vh,450px)] mb-24 sm:mb-32 md:mb-40 lg:mb-0" 
+                style={{ 
+                  zIndex: 50,
+                  marginTop: 'clamp(-8rem, -15vw, -4rem)',
+                  transform: 'translateY(clamp(-8rem, -15vw, -4rem))'
+                }}
+              >
                 <p
                   className="text-[#1a1a2e]"
                   style={{
@@ -390,7 +397,7 @@ export default function Home() {
         </section>
 
         {/* STRATIX Story Horizontal Scroll Section */}
-        <div style={{ marginTop: '3cm' }}>
+        <div style={{ marginTop: 'clamp(6rem, 12vw, 3cm)' }}>
           <StratixStoryScroll />
         </div>
 
