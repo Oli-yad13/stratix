@@ -196,7 +196,7 @@ export default function AboutPage() {
       {/* Hero Section with Floating Images */}
       <section className="relative flex items-center justify-center px-4 lg:px-8 overflow-hidden"
         style={{ paddingTop: 'clamp(4rem, 10vh, 8rem)', paddingBottom: 'clamp(2rem, 5vh, 4rem)', minHeight: '85vh', background: '#FAFAFA' }}>
-        
+
         {/* Floating Images Background */}
         <Floating sensitivity={-1} className="overflow-hidden pointer-events-none">
           <FloatingElement depth={0.5} className="top-[8%] left-[5%]">
@@ -214,7 +214,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={1} className="top-[12%] left-[82%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -230,7 +230,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={2} className="top-[3%] left-[42%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -246,7 +246,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={1} className="top-[35%] left-[2%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -262,7 +262,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={1.5} className="top-[38%] left-[88%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -278,7 +278,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={2} className="top-[68%] left-[6%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -294,7 +294,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={1} className="top-[72%] left-[85%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -310,7 +310,7 @@ export default function AboutPage() {
               />
             </motion.div>
           </FloatingElement>
-          
+
           <FloatingElement depth={0.8} className="top-[82%] left-[45%]">
             <motion.div
               initial={{ opacity: 0 }}
@@ -329,7 +329,7 @@ export default function AboutPage() {
         </Floating>
 
         {/* Text Content */}
-        <motion.div 
+        <motion.div
           className="z-50 w-full max-w-6xl text-center"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -705,8 +705,8 @@ export default function AboutPage() {
 
       {/* Our Team Section */}
       <section className="relative z-10 bg-[#FAFAFA]">
-        {/* Hero - Full viewport height */}
-        <div className="min-h-screen flex flex-col items-center justify-center text-center px-8">
+        {/* Hero - Adjusted height */}
+        <div className="flex flex-col items-center justify-center text-center px-8 pt-24" style={{ paddingBottom: 'clamp(100px, 15vw, 200px)' }}>
           <h2
             className="uppercase tracking-tight mb-8"
             style={{
@@ -749,17 +749,15 @@ export default function AboutPage() {
             fontSize: '14px',
             lineHeight: '1.8',
             color: 'rgb(14, 22, 35)',
-            textAlign: 'center'
+            textAlign: 'center',
+            marginBottom: '0'
           }}>
             Our team is made up of experts of their craft and trailblazers of their industry. From creatives to strategists, brand-builders to producers, we bring together every perspective and skill set necessary to create genuine impact. We&apos;re in-tune with the world around us, while constantly looking to make our mark on it.
           </p>
         </div>
 
-        {/* Spacer */}
-        <div className="h-0"></div>
-
         {/* Asymmetric Team Grid - CSS Grid Implementation */}
-        <div className="pt-0 pb-4 sm:pb-6 lg:pb-8" style={{ paddingLeft: 'clamp(48px, 8vw, 120px)', paddingRight: 'clamp(48px, 8vw, 120px)', marginTop: 'clamp(-2rem, -4vw, -1rem)' }}>
+        <div className="pt-0 pb-4 sm:pb-6 lg:pb-8" style={{ paddingLeft: 'clamp(48px, 8vw, 120px)', paddingRight: 'clamp(48px, 8vw, 120px)', marginTop: 'clamp(50px, 8vw, 100px)' }}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
             {/* Row 1 */}
             <div className="col-span-1">
@@ -924,7 +922,7 @@ export default function AboutPage() {
                   }}>
                   <span className="group-hover:opacity-70">INFO@STRATIXSTUDIO.COM</span>
                   <svg className="inline-block ml-2 sm:ml-3 group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
               </div>
@@ -935,7 +933,7 @@ export default function AboutPage() {
               <div>
                 <div className="w-12 h-12 rounded-full bg-[rgb(14,22,35)] flex items-center justify-center mb-6">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <p style={{
@@ -965,7 +963,7 @@ export default function AboutPage() {
               <div>
                 <div className="w-12 h-12 rounded-full bg-[rgb(14,22,35)] flex items-center justify-center mb-6">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <p style={{
@@ -1007,8 +1005,8 @@ export default function AboutPage() {
               <div>
                 <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-6">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="12" cy="10" r="3" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="12" cy="10" r="3" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <p style={{
@@ -1053,75 +1051,75 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-black/40 rounded-3xl"></div>
 
           <div className="relative z-10 h-full flex flex-col justify-between" style={{ padding: 'clamp(32px, 6vw, 80px)' }}>
-          {/* Top Left */}
-          <div className="max-w-md">
-            <p style={{
-              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-              fontWeight: 900,
-              fontSize: 'clamp(12px, 1.5vw, 14px)',
-              letterSpacing: '2px',
-              color: 'white',
-              textTransform: 'uppercase',
-              marginBottom: '8px'
-            }}>
-              OUR STUDIO
-            </p>
-            <p style={{
-              fontFamily: 'Georgia, "Times New Roman", serif',
-              fontStyle: 'italic',
-              fontSize: 'clamp(16px, 2vw, 20px)',
-              color: 'white'
-            }}>
-              Stratix House
-            </p>
-          </div>
-
-          {/* Middle Left */}
-          <div className="max-w-2xl">
-            <h2
-              className="uppercase tracking-tight mb-8"
-              style={{
+            {/* Top Left */}
+            <div className="max-w-md">
+              <p style={{
                 fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                 fontWeight: 900,
-                fontSize: 'clamp(28px, 5vw, 64px)',
-                lineHeight: '1.1',
+                fontSize: 'clamp(12px, 1.5vw, 14px)',
+                letterSpacing: '2px',
                 color: 'white',
-                letterSpacing: 'clamp(-1px, -0.1vw, -2px)'
+                textTransform: 'uppercase',
+                marginBottom: '8px'
               }}>
-              WE HAVE A KNACK FOR CRAFTING UNFORGETTABLE EXPERIENCES
-            </h2>
-            <p style={{
-              fontFamily: '"American Grotesk", Arial, sans-serif',
-              fontSize: 'clamp(14px, 1.6vw, 16px)',
-              lineHeight: '1.8',
-              color: 'rgba(255,255,255,0.9)',
-              maxWidth: '600px'
-            }}>
-              Our creative space in the heart of Addis Ababa is where ideas come to life. It&apos;s a hub for collaboration, innovation, and the crafting of brand experiences that make a lasting impact across Ethiopia and beyond.
-            </p>
-          </div>
+                OUR STUDIO
+              </p>
+              <p style={{
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontStyle: 'italic',
+                fontSize: 'clamp(16px, 2vw, 20px)',
+                color: 'white'
+              }}>
+                Stratix House
+              </p>
+            </div>
 
-          {/* Bottom Left */}
-          <div className="max-w-sm">
-            <p style={{
-              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-              fontWeight: 700,
-              fontSize: 'clamp(13px, 1.5vw, 15px)',
-              color: 'white',
-              marginBottom: '8px'
-            }}>
-              Stratix House
-            </p>
-            <p style={{
-              fontFamily: '"American Grotesk", Arial, sans-serif',
-              fontSize: 'clamp(12px, 1.4vw, 14px)',
-              lineHeight: '1.7',
-              color: 'rgba(255,255,255,0.8)'
-            }}>
-              Addis Ababa, Ethiopia<br />
-              info@stratixstudio.com
-            </p>
-          </div>
+            {/* Middle Left */}
+            <div className="max-w-2xl">
+              <h2
+                className="uppercase tracking-tight mb-8"
+                style={{
+                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                  fontWeight: 900,
+                  fontSize: 'clamp(28px, 5vw, 64px)',
+                  lineHeight: '1.1',
+                  color: 'white',
+                  letterSpacing: 'clamp(-1px, -0.1vw, -2px)'
+                }}>
+                WE HAVE A KNACK FOR CRAFTING UNFORGETTABLE EXPERIENCES
+              </h2>
+              <p style={{
+                fontFamily: '"American Grotesk", Arial, sans-serif',
+                fontSize: 'clamp(14px, 1.6vw, 16px)',
+                lineHeight: '1.8',
+                color: 'rgba(255,255,255,0.9)',
+                maxWidth: '600px'
+              }}>
+                Our creative space in the heart of Addis Ababa is where ideas come to life. It&apos;s a hub for collaboration, innovation, and the crafting of brand experiences that make a lasting impact across Ethiopia and beyond.
+              </p>
+            </div>
+
+            {/* Bottom Left */}
+            <div className="max-w-sm">
+              <p style={{
+                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                fontWeight: 700,
+                fontSize: 'clamp(13px, 1.5vw, 15px)',
+                color: 'white',
+                marginBottom: '8px'
+              }}>
+                Stratix House
+              </p>
+              <p style={{
+                fontFamily: '"American Grotesk", Arial, sans-serif',
+                fontSize: 'clamp(12px, 1.4vw, 14px)',
+                lineHeight: '1.7',
+                color: 'rgba(255,255,255,0.8)'
+              }}>
+                Addis Ababa, Ethiopia<br />
+                info@stratixstudio.com
+              </p>
+            </div>
           </div>
         </div>
       </div>
