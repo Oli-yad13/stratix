@@ -495,40 +495,57 @@ export default function BlogPost() {
         {/* Content Section - Centered on Screen */}
         <div className="w-full flex justify-center" style={{ marginTop: 'clamp(40px, 6vw, 80px)', marginBottom: 'clamp(80px, 10vw, 160px)' }}>
           <div className="max-w-5xl" style={{ textAlign: 'left', paddingLeft: 'clamp(24px, 4vw, 80px)', paddingRight: 'clamp(24px, 4vw, 80px)' }}>
-          {/* Introduction */}
-          <div className="w-full">
-            <p
-              className="mb-12 md:mb-16"
-              style={{
-                fontFamily: '"American Grotesk", Arial, sans-serif',
-                fontSize: 'clamp(18px, 2vw, 24px)',
-                lineHeight: '1.7',
-                color: '#1a1a2e',
-                fontWeight: 400,
-                textAlign: 'left'
-              }}
-            >
-              {post.content.introduction}
-            </p>
+            {/* Introduction */}
+            <div className="w-full">
+              <p
+                className="mb-12 md:mb-16"
+                style={{
+                  fontFamily: '"American Grotesk", Arial, sans-serif',
+                  fontSize: 'clamp(18px, 2vw, 24px)',
+                  lineHeight: '1.7',
+                  color: '#1a1a2e',
+                  fontWeight: 400,
+                  textAlign: 'left'
+                }}
+              >
+                {post.content.introduction}
+              </p>
 
-            {/* Content Sections */}
-            {post.content.sections.map((section, index) => (
-              <div key={index} className="mb-12 md:mb-16" style={{ textAlign: 'left' }}>
-                <h2
-                  className="mb-6"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 700,
-                    fontSize: 'clamp(28px, 4vw, 40px)',
-                    lineHeight: '1.2',
-                    letterSpacing: '-0.01em',
-                    color: '#1a1a2e',
-                    textTransform: 'uppercase',
-                    textAlign: 'left'
-                  }}
-                >
-                  {section.title}
-                </h2>
+              {/* Content Sections */}
+              {post.content.sections.map((section, index) => (
+                <div key={index} className="mb-12 md:mb-16" style={{ textAlign: 'left' }}>
+                  <h2
+                    className="mb-6"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 700,
+                      fontSize: 'clamp(28px, 4vw, 40px)',
+                      lineHeight: '1.2',
+                      letterSpacing: '-0.01em',
+                      color: '#1a1a2e',
+                      textTransform: 'uppercase',
+                      textAlign: 'left'
+                    }}
+                  >
+                    {section.title}
+                  </h2>
+                  <p
+                    style={{
+                      fontFamily: '"American Grotesk", Arial, sans-serif',
+                      fontSize: 'clamp(16px, 1.8vw, 19px)',
+                      lineHeight: '1.8',
+                      color: '#1a1a2e',
+                      opacity: 0.85,
+                      textAlign: 'left'
+                    }}
+                  >
+                    {section.content}
+                  </p>
+                </div>
+              ))}
+
+              {/* Conclusion */}
+              <div className="border-t-2 border-[#1a1a2e]/10 pt-12 md:pt-16 mb-16 md:mb-20" style={{ textAlign: 'left' }}>
                 <p
                   style={{
                     fontFamily: '"American Grotesk", Arial, sans-serif',
@@ -536,62 +553,45 @@ export default function BlogPost() {
                     lineHeight: '1.8',
                     color: '#1a1a2e',
                     opacity: 0.85,
+                    fontStyle: 'italic',
                     textAlign: 'left'
                   }}
                 >
-                  {section.content}
+                  {post.content.conclusion}
                 </p>
               </div>
-            ))}
 
-            {/* Conclusion */}
-            <div className="border-t-2 border-[#1a1a2e]/10 pt-12 md:pt-16 mb-16 md:mb-20" style={{ textAlign: 'left' }}>
-              <p
-                style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(16px, 1.8vw, 19px)',
-                  lineHeight: '1.8',
-                  color: '#1a1a2e',
-                  opacity: 0.85,
-                  fontStyle: 'italic',
-                  textAlign: 'left'
-                }}
-              >
-                {post.content.conclusion}
-              </p>
-            </div>
-
-            {/* Back to Blog */}
-            <div className="mb-20 md:mb-24" style={{ textAlign: 'left' }}>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-3 group"
-                style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(14px, 1.5vw, 16px)',
-                  fontWeight: 600,
-                  letterSpacing: '1px',
-                  textTransform: 'uppercase',
-                  color: '#1a1a2e',
-                }}
-              >
-                <svg
-                  className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300"
-                  viewBox="0 0 24 24"
-                  fill="none"
+              {/* Back to Blog */}
+              <div className="mb-20 md:mb-24" style={{ textAlign: 'left' }}>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-3 group"
+                  style={{
+                    fontFamily: '"American Grotesk", Arial, sans-serif',
+                    fontSize: 'clamp(14px, 1.5vw, 16px)',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#1a1a2e',
+                  }}
                 >
-                  <path
-                    d="M19 12H5M5 12L12 19M5 12L12 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                Back to All Articles
-              </Link>
+                  <svg
+                    className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      d="M19 12H5M5 12L12 19M5 12L12 5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Back to All Articles
+                </Link>
+              </div>
             </div>
-          </div>
           </div>
         </div>
       </main>
