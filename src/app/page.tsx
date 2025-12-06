@@ -59,7 +59,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "How STRATIX activated three million farmers across 300 woredas in three months. A case study in large-scale field marketing and community engagement.",
     category: ["Campaigns", "Strategy"],
     slug: "grassroots-marketing-ethiopian-farmers",
-    image: "/Ethiopia-Marketing-Activity-Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.23 PM (5).jpeg"
+    image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-005.jpeg"
   },
   {
     id: "5",
@@ -95,7 +95,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "Practical lessons from activating thousands of farmers across Ethiopia. What works in rural marketing, from training agents to measuring impact.",
     category: ["Campaigns"],
     slug: "rural-activation-scale-field-marketing",
-    image: "/Ethiopia-Marketing-Activity-Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.40 PM (15).jpeg"
+    image: "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-008.jpeg"
   }
 ];
 
@@ -372,9 +372,9 @@ export default function Home() {
               </div>
 
               {/* Description - Responsive positioning, exact on desktop */}
-              <div 
-                className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] lg:mt-0 lg:top-[clamp(400px,50vh,450px)] mb-24 sm:mb-32 md:mb-40 lg:mb-0" 
-                style={{ 
+              <div
+                className="hero-description relative lg:absolute lg:right-4 flex flex-col gap-4 sm:gap-6 max-w-full lg:max-w-[400px] lg:mt-0 lg:top-[clamp(400px,50vh,450px)] mb-24 sm:mb-32 md:mb-40 lg:mb-0"
+                style={{
                   zIndex: 50,
                   marginTop: 'clamp(-2rem, -4vw, 0rem)',
                 }}
@@ -412,11 +412,11 @@ export default function Home() {
       {/* Featured Blog Section */}
       <div className="relative z-10 bg-[#FAFAFA]" style={{ paddingTop: '0px', marginTop: 'clamp(-160px, -16vw, -240px)', paddingBottom: 'clamp(80px, 10vw, 160px)' }}>
         {/* Animated Line Separator with BLOG text */}
-        <div 
+        <div
           ref={separatorRef}
           className="relative"
-          style={{ 
-            paddingLeft: 'clamp(32px, 6vw, 100px)', 
+          style={{
+            paddingLeft: 'clamp(32px, 6vw, 100px)',
             paddingRight: 'clamp(32px, 6vw, 100px)',
             marginBottom: 'clamp(40px, 6vw, 80px)'
           }}
@@ -436,10 +436,10 @@ export default function Home() {
           </div>
 
           {/* Animated Lines */}
-          <div 
+          <div
             ref={linesRef}
             className="w-full flex items-end justify-between"
-            style={{ 
+            style={{
               height: 'clamp(20px, 3vw, 30px)',
               paddingLeft: '0',
               paddingRight: '0'
