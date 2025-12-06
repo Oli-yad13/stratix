@@ -1,14 +1,29 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
+import StickyFooter from "@/components/StickyFooter";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
+import Floating, { FloatingElement } from "@/components/fancy/image/parallax-floating";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// Floating images for hero
+const floatingImages = [
+  "/ACS2/acs Welcome-01.jpg",
+  "/AMC Static (1)/AMC 10.png",
+  "/RADIANCE/post 14-1-01.jpg",
+  "/Copy of Copy of STRATIX Profile 3.3 Working filw/22.png",
+  "/Copy of Copy of STRATIX Profile 3.3 Working filw/110.png",
+  "/images/alx_clean.png",
+  "/naano_banana_clean.png",
+  "/ACS2/acs happening now-01.jpg",
+];
 
 // Client logos for the marquee
 const clientLogos = [
@@ -59,7 +74,7 @@ const services = [
     subtitle: "Content that captures moments and sustains momentum.",
     description: "We produce high-quality TV commercials, testimonials, and event recaps that combine creative excellence with strategic alignment to deliver powerful visuals, compelling stories, and strong media presence.",
     items: ["Video Production", "TV Commercials", "Event Coverage", "Post-Production"],
-    image: "/images/produce-section.png"
+    image: "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.15_619de39c.jpg"
   }
 ];
 
@@ -141,47 +156,34 @@ export default function AboutPage() {
       });
     });
 
-    // Stacking cards effect for service sections
+    // Horizontal slide effect - standard GSAP pattern
     const serviceSections = gsap.utils.toArray(".service-section") as HTMLElement[];
+    const servicesContainer = document.querySelector(".services-container") as HTMLElement;
 
-    serviceSections.forEach((section, index) => {
-      // Pin each section except the last one
-      if (index < serviceSections.length - 1) {
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top top",
-          end: "bottom top",
-          pin: true,
-          pinSpacing: false,
+    if (serviceSections.length > 0 && servicesContainer) {
+      // Position sections horizontally in a row
+      serviceSections.forEach((section, index) => {
+        gsap.set(section, {
+          position: "absolute",
+          top: 0,
+          left: `${index * 100}%`,
+          width: "100%",
         });
-      }
-
-      // Content fade in animation
-      gsap.from(section.querySelector(".service-content"), {
-        opacity: 0,
-        y: 50,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 80%",
-          toggleActions: "play none none none"
-        }
       });
 
-      // Image fade in animation
-      gsap.from(section.querySelector(".service-image"), {
-        opacity: 0,
-        scale: 1.1,
-        duration: 1,
-        ease: "power3.out",
+      // Animate all sections together to the left
+      gsap.to(serviceSections, {
+        xPercent: -100 * (serviceSections.length - 1),
+        ease: "none",
         scrollTrigger: {
-          trigger: section,
-          start: "top 80%",
-          toggleActions: "play none none none"
+          trigger: servicesContainer,
+          pin: true,
+          scrub: 1,
+          start: "top top",
+          end: () => `+=${window.innerHeight * serviceSections.length}`,
         }
       });
-    });
+    }
 
   }, { scope: container });
 
@@ -191,10 +193,148 @@ export default function AboutPage() {
         <Navbar />
       </div>
 
-      {/* Hero Section */}
-      <section className="relative flex items-center justify-center px-4 lg:px-8"
+      {/* Hero Section with Floating Images */}
+      <section className="relative flex items-center justify-center px-4 lg:px-8 overflow-hidden"
         style={{ paddingTop: 'clamp(4rem, 10vh, 8rem)', paddingBottom: 'clamp(2rem, 5vh, 4rem)', minHeight: '85vh', background: '#FAFAFA' }}>
-        <div className="w-full max-w-6xl text-center">
+        
+        {/* Floating Images Background */}
+        <Floating sensitivity={-1} className="overflow-hidden pointer-events-none">
+          <FloatingElement depth={0.5} className="top-[8%] left-[5%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <Image
+                src={floatingImages[0]}
+                alt=""
+                width={200}
+                height={200}
+                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={1} className="top-[12%] left-[82%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <Image
+                src={floatingImages[1]}
+                alt=""
+                width={220}
+                height={220}
+                className="w-36 h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={2} className="top-[3%] left-[42%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <Image
+                src={floatingImages[2]}
+                alt=""
+                width={180}
+                height={180}
+                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={1} className="top-[35%] left-[2%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <Image
+                src={floatingImages[3]}
+                alt=""
+                width={200}
+                height={200}
+                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={1.5} className="top-[38%] left-[88%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+            >
+              <Image
+                src={floatingImages[4]}
+                alt=""
+                width={200}
+                height={200}
+                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={2} className="top-[68%] left-[6%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+            >
+              <Image
+                src={floatingImages[5]}
+                alt=""
+                width={220}
+                height={220}
+                className="w-36 h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={1} className="top-[72%] left-[85%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.7 }}
+            >
+              <Image
+                src={floatingImages[6]}
+                alt=""
+                width={180}
+                height={180}
+                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+          
+          <FloatingElement depth={0.8} className="top-[82%] left-[45%]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.8 }}
+            >
+              <Image
+                src={floatingImages[7]}
+                alt=""
+                width={180}
+                height={180}
+                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-50 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
+              />
+            </motion.div>
+          </FloatingElement>
+        </Floating>
+
+        {/* Text Content */}
+        <motion.div 
+          className="z-50 w-full max-w-6xl text-center"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.88, delay: 0.5 }}
+        >
           {/* Eyebrow Text */}
           <p className="hero-eyebrow mb-8"
             style={{
@@ -250,142 +390,12 @@ export default function AboutPage() {
             }}>
             THE MOST IMPACTFUL BRANDS, CAMPAIGNS AND EXPERIENCES IN AFRICA
           </p>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Story Section - New Layout */}
-      <section className="story-section relative bg-white pb-40 lg:pb-64">
-        <div className="w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8">
-            {/* Image - Left Side (60%) */}
-            <div className="story-image order-1 lg:order-1 lg:col-span-7">
-              <div className="relative w-full min-h-[50vh] lg:min-h-[70vh] overflow-hidden">
-                <Image
-                  src="/images/hero-gen-3.png"
-                  alt="Stratix Creative Work"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                />
-              </div>
-            </div>
-
-            {/* Content - Right Side (40%) */}
-            <div className="story-content order-2 lg:order-2 lg:col-span-5 py-16 lg:py-24 px-8 lg:pl-12 lg:pr-8 xl:pl-16 xl:pr-12 flex flex-col justify-start bg-white">
-              <div className="w-full">
-                {/* Main Headline */}
-                <h2
-                  className="uppercase tracking-tight mb-8"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: 'clamp(36px, 4vw, 56px)',
-                    lineHeight: '1.05',
-                    color: 'rgb(14, 22, 35)',
-                    letterSpacing: '-1px'
-                  }}>
-                  THE PREMIER NAME IN DESIGN-LED CULTURE.
-                </h2>
-
-                {/* Lead Description */}
-                <p className="mb-8" style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(18px, 1.5vw, 22px)',
-                  lineHeight: '1.6',
-                  color: 'rgb(14, 22, 35)'
-                }}>
-                  We unite <strong>data experts, creative minds, tech gurus, and marketing innovators</strong> to craft impactful, scalable solutions.
-                </p>
-
-                {/* Second Paragraph */}
-                <p className="mb-16" style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(16px, 1.2vw, 18px)',
-                  lineHeight: '1.7',
-                  color: 'rgba(14, 22, 35, 0.8)'
-                }}>
-                  We address problems with a multidisciplinary approach, blending art and science for innovative results. Our work spans from brand identity to full-scale campaigns—always with measurable impact.
-                </p>
-
-                {/* Capabilities Pills */}
-                <div className="flex flex-wrap gap-3 mb-16">
-                  {['Strategy', 'Branding', 'Digital', 'Production', 'Campaigns', 'Media'].map((cap, i) => (
-                    <span
-                      key={i}
-                      className="px-5 py-2.5 rounded-full border border-[#0E1623]/25"
-                      style={{
-                        fontFamily: '"American Grotesk", Arial, sans-serif',
-                        fontSize: '14px',
-                        color: 'rgb(14, 22, 35)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.5px'
-                      }}
-                    >
-                      {cap}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Stats Row */}
-                <div className="flex items-center gap-8 mb-10 pb-8 border-b border-[#0E1623]/10">
-                  <div className="stat-item">
-                    <span className="block" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: '48px', color: 'rgb(14, 22, 35)' }}>20+</span>
-                    <span style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: '13px', color: 'rgba(14, 22, 35, 0.6)', textTransform: 'uppercase', letterSpacing: '1px' }}>Years</span>
-                  </div>
-                  <div className="w-px h-14 bg-[#0E1623]/15"></div>
-                  <div className="stat-item">
-                    <span className="block" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: '48px', color: 'rgb(14, 22, 35)' }}>15+</span>
-                    <span style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: '13px', color: 'rgba(14, 22, 35, 0.6)', textTransform: 'uppercase', letterSpacing: '1px' }}>Awards</span>
-                  </div>
-                  <div className="w-px h-14 bg-[#0E1623]/15"></div>
-                  <div className="stat-item">
-                    <span className="block" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: '48px', color: 'rgb(14, 22, 35)' }}>50+</span>
-                    <span style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: '13px', color: 'rgba(14, 22, 35, 0.6)', textTransform: 'uppercase', letterSpacing: '1px' }}>Clients</span>
-                  </div>
-                </div>
-
-                {/* Focus Statement */}
-                <p className="mb-8" style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: 'clamp(15px, 1.1vw, 17px)',
-                  lineHeight: '1.7',
-                  color: 'rgba(14, 22, 35, 0.7)'
-                }}>
-                  We are dedicated to understanding and solving client problems with measurable results, focusing on high-value strategy and creative work for a select number of clients.
-                </p>
-
-                {/* CTA Link */}
-                <Link
-                  href="/what-we-do"
-                  className="inline-flex items-center gap-3 group"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 700,
-                    fontSize: '16px',
-                    letterSpacing: '1px',
-                    color: 'rgb(14, 22, 35)',
-                    textTransform: 'uppercase'
-                  }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform rotate-[-45deg]">
-                    <path d="M7 17L17 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M7 7H17V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span className="relative">
-                    WHAT WE DO
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[rgb(14,22,35)] group-hover:w-full transition-all duration-300"></span>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Spacer between story and logos */}
-      <div className="h-32 lg:h-48 bg-white"></div>
 
       {/* Client Logos Section with Headline */}
-      <section className="pt-20 pb-20 bg-white">
+      <section className="pt-20 bg-white" style={{ paddingBottom: 'clamp(100px, 15vw, 180px)' }}>
         {/* Bold Headline - Normal style, not italic */}
         <div style={{ paddingLeft: 'clamp(16px, 2vw, 32px)', paddingRight: '24px', marginBottom: 'clamp(60px, 10vw, 140px)' }}>
           <h3 className="uppercase tracking-tight no-underline"
@@ -468,19 +478,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Spacer between logos and services */}
-      <div className="h-24 lg:h-40 bg-white"></div>
-
-      {/* Services Sections - Stacking Cards */}
-      <div className="services-container relative">
+      {/* Services Sections - Horizontal Slide */}
+      <div className="services-container relative bg-[rgb(22,24,27)]" style={{ minHeight: '100vh' }}>
         {services.map((service, index) => (
           <section
             key={service.number}
-            className="service-section relative min-h-screen"
-            style={{ zIndex: index + 1, backgroundColor: 'rgb(22, 24, 27)' }}
+            className="service-section relative"
+            style={{ zIndex: index + 1, backgroundColor: 'rgb(22, 24, 27)', minHeight: '70vh' }}
           >
             <div className="w-full h-full">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-screen">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0" style={{ minHeight: '70vh' }}>
                 {/* Content - Always LEFT */}
                 <div
                   className="service-content flex flex-col justify-center py-16 lg:py-24 lg:order-1"
@@ -556,25 +563,28 @@ export default function AboutPage() {
                     </Link>
 
                     {/* Service Items - Two Column List */}
-                    <div className="grid grid-cols-2 gap-x-12 gap-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-6">
                       {service.items.map((item, i) => (
                         <div
                           key={i}
-                          className="flex items-center gap-6 border-b border-white/20 pb-3"
+                          className="flex items-center gap-4 border-b border-white/20 pb-4"
                         >
                           <span style={{
                             fontFamily: '"American Grotesk", Arial, sans-serif',
                             fontSize: '14px',
                             color: 'rgba(255,255,255,0.4)',
                             fontStyle: 'italic',
-                            minWidth: '30px'
+                            minWidth: '24px',
+                            flexShrink: 0
                           }}>
                             {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i]}
                           </span>
                           <span style={{
                             fontFamily: '"American Grotesk", Arial, sans-serif',
                             fontSize: '15px',
-                            color: '#ffffff'
+                            lineHeight: '1.5',
+                            color: '#ffffff',
+                            flex: 1
                           }}>
                             {item}
                           </span>
@@ -606,55 +616,51 @@ export default function AboutPage() {
         ))}
       </div>
 
-      {/* Spacer between services and founder section */}
-      <div className="h-40 lg:h-64 bg-white"></div>
-
       {/* Meet the Founder Section */}
-      <section className="relative bg-white">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-          {/* Image - Left Side (60%) with grey studio background and rounded corners */}
-          <div className="relative lg:col-span-7 min-h-[60vh] lg:min-h-screen flex items-center justify-center p-5 lg:p-8">
+      <section className="relative bg-white pt-20 sm:pt-32 lg:pt-40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+          {/* Image - Left Side (wider - 67%) with grey studio background and rounded corners */}
+          <div className="relative lg:col-span-8 min-h-[60vh] lg:min-h-screen flex items-center justify-center" style={{ padding: 'clamp(24px, 5vw, 80px)' }}>
             <div
-              className="relative w-full h-[55vh] lg:h-[calc(100vh-4rem)] overflow-hidden bg-[#2a2a2a]"
-              style={{ borderRadius: '16px' }}
+              className="relative w-full h-[55vh] lg:h-[calc(100vh-8rem)] overflow-hidden bg-[#2a2a2a] rounded-3xl"
             >
               <Image
                 src="/NAZ.png"
                 alt="Nazrawi - Founder of Stratix"
                 fill
-                className="object-cover object-center"
-                style={{ borderRadius: '16px' }}
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover object-center rounded-3xl"
+                sizes="(max-width: 1024px) 100vw, 67vw"
               />
             </div>
           </div>
 
-          {/* Content - Right Side (40%) - aligned with image top and bottom */}
-          <div className="lg:col-span-5 flex flex-col justify-between pr-5 lg:pr-8" style={{ paddingTop: 'calc(2rem + 8px)', paddingBottom: '2rem' }}>
+          {/* Content - Right Side (33%) - aligned with image top and bottom */}
+          <div className="lg:col-span-4 flex flex-col justify-between" style={{ paddingLeft: 'clamp(32px, 6vw, 48px)', paddingRight: 'clamp(32px, 6vw, 48px)', paddingTop: 'clamp(32px, 5vw, 80px)', paddingBottom: 'clamp(32px, 5vw, 80px)' }}>
             {/* Headline - At the top, aligned with image frame */}
-            <div className="max-w-lg pt-3 lg:pt-4">
+            <div className="max-w-lg pt-3 lg:pt-4 mb-8 md:mb-8 lg:mb-0">
               <h2
                 className="uppercase tracking-tight"
                 style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: 'clamp(40px, 6vw, 72px)',
-                  lineHeight: '0.95',
+                  fontSize: 'clamp(36px, 9vw, 76px)',
+                  lineHeight: 'clamp(1.05, 1, 0.95)',
                   color: 'rgb(14, 22, 35)',
-                  letterSpacing: '-1px'
+                  letterSpacing: '-1px',
+                  marginBottom: 'clamp(24px, 5vw, 0px)'
                 }}>
                 MEET THE FOUNDER YOU&apos;LL ACTUALLY WORK WITH
               </h2>
             </div>
 
             {/* Paragraphs - At the bottom, aligned with image bottom */}
-            <div className="max-w-lg space-y-4">
+            <div className="max-w-lg space-y-5 md:space-y-5 mt-6 md:mt-0">
               <p style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: '18px',
-                lineHeight: '19px',
+                fontSize: 'clamp(16px, 4vw, 19px)',
+                lineHeight: '1.65',
                 color: 'rgb(14, 22, 35)'
               }}>
                 At the heart of Stratix is its founder, Nazrawi. With nearly two decades of experience, he&apos;s helped shape some of Ethiopia&apos;s and Africa&apos;s most talked-about hospitality, luxury, and lifestyle brands from the inside out.
@@ -664,8 +670,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: '18px',
-                lineHeight: '19px',
+                fontSize: 'clamp(16px, 4vw, 19px)',
+                lineHeight: '1.65',
                 color: 'rgb(14, 22, 35)'
               }}>
                 Before founding Stratix, he played a key role in elevating leading creative agencies and brands to the top of their game.
@@ -675,8 +681,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: '18px',
-                lineHeight: '19px',
+                fontSize: 'clamp(16px, 4vw, 19px)',
+                lineHeight: '1.65',
                 color: 'rgb(14, 22, 35)'
               }}>
                 Since 2019, he&apos;s taken that impact global.
@@ -686,8 +692,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: '18px',
-                lineHeight: '19px',
+                fontSize: 'clamp(16px, 4vw, 19px)',
+                lineHeight: '1.65',
                 color: 'rgb(14, 22, 35)'
               }}>
                 His hands-on leadership and earned-first thinking have redefined how brands grow, transforming bold ideas into cultural movements that resonate.
@@ -750,11 +756,11 @@ export default function AboutPage() {
         </div>
 
         {/* Spacer */}
-        <div className="h-32 lg:h-48"></div>
+        <div className="h-8 sm:h-12 lg:h-16"></div>
 
         {/* Asymmetric Team Grid - CSS Grid Implementation */}
-        <div className="px-12 md:px-24 lg:px-48 xl:px-80 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10">
+        <div className="py-4 sm:py-6 lg:py-8" style={{ paddingLeft: 'clamp(48px, 8vw, 120px)', paddingRight: 'clamp(48px, 8vw, 120px)' }}>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
             {/* Row 1 */}
             <div className="col-span-1">
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#4a4a4a]">
@@ -850,148 +856,177 @@ export default function AboutPage() {
         {/* Spacer */}
         <div className="h-40 lg:h-64"></div>
 
-        {/* Contact Section */}
-        <div className="py-24 lg:py-40" style={{ paddingLeft: 'clamp(32px, 6vw, 100px)', paddingRight: 'clamp(32px, 6vw, 100px)' }}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
-            {/* Left Side - Heading & Description */}
-            <div className="lg:col-span-5">
-              <div className="max-w-md">
-                <h2 
-                  className="uppercase tracking-tight mb-8"
+        {/* Contact Section - Creative Bento Grid Layout */}
+        <div className="py-16 sm:py-24 lg:py-32" style={{ paddingLeft: 'clamp(32px, 6vw, 100px)', paddingRight: 'clamp(32px, 6vw, 100px)' }}>
+          {/* Main Headline - Full Width */}
+          <div className="mb-16 sm:mb-24 lg:mb-32">
+            <h2
+              className="uppercase tracking-tight mb-6"
+              style={{
+                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                fontWeight: 900,
+                fontSize: 'clamp(56px, 12vw, 180px)',
+                lineHeight: '0.85',
+                color: 'rgb(14, 22, 35)',
+                letterSpacing: 'clamp(-3px, -0.4vw, -6px)'
+              }}>
+              LET&apos;S TALK
+            </h2>
+            <p style={{
+              fontFamily: 'Georgia, "Times New Roman", serif',
+              fontStyle: 'italic',
+              fontSize: 'clamp(18px, 2.5vw, 28px)',
+              color: 'rgb(14, 22, 35)',
+              opacity: 0.7
+            }}>
+              We&apos;d love to hear from you
+            </p>
+          </div>
+
+          {/* Bento Grid Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+            {/* Large Card - Intro & Main CTA */}
+            <div className="md:col-span-2 lg:col-span-2 bg-[rgb(14,22,35)] rounded-3xl flex flex-col justify-between min-h-[400px]" style={{ padding: 'clamp(40px, 5vw, 80px)', paddingLeft: 'clamp(48px, 6vw, 96px)', paddingTop: 'clamp(48px, 6vw, 80px)' }}>
+              <div>
+                <p className="mb-8" style={{
+                  fontFamily: '"American Grotesk", Arial, sans-serif',
+                  fontSize: 'clamp(16px, 2vw, 22px)',
+                  lineHeight: '1.6',
+                  color: 'rgba(255,255,255,0.9)'
+                }}>
+                  We&apos;re always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Get in touch and let&apos;s create something remarkable together.
+                </p>
+              </div>
+
+              <div>
+                <p className="mb-3" style={{
+                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                  fontWeight: 900,
+                  fontSize: 'clamp(11px, 1.2vw, 13px)',
+                  letterSpacing: '2px',
+                  color: 'rgba(255,255,255,0.5)',
+                  textTransform: 'uppercase'
+                }}>
+                  GET IN TOUCH
+                </p>
+                <a
+                  href="mailto:info@stratixstudio.com"
+                  className="inline-flex items-center flex-wrap group break-words"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: 'clamp(60px, 10vw, 140px)',
-                    lineHeight: '0.85',
-                    color: 'rgb(14, 22, 35)',
-                    letterSpacing: '-2px'
+                    fontSize: 'clamp(18px, 5vw, 36px)',
+                    color: 'white',
+                    textTransform: 'uppercase',
+                    transition: 'opacity 0.3s ease',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word'
                   }}>
-                  CONTACT
-                </h2>
-                
-                <div style={{ marginLeft: '24px' }}>
-                  <p className="mb-8" style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: '15px',
-                    lineHeight: '1.7',
-                    color: 'rgb(14, 22, 35)',
-                    maxWidth: '360px'
-                  }}>
-                    We&apos;re always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Get in touch and let&apos;s create something remarkable together.
-                  </p>
-
-                  <a
-                    href="mailto:info@stratixstudio.com"
-                    className="inline-flex items-center gap-3 group"
-                    style={{
-                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                      fontWeight: 900,
-                      fontSize: 'clamp(16px, 2vw, 20px)',
-                      letterSpacing: '1px',
-                      color: 'rgb(14, 22, 35)',
-                      textTransform: 'uppercase'
-                    }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="relative">
-                      INFO@STRATIXSTUDIO.COM
-                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[rgb(14,22,35)]"></span>
-                    </span>
-                  </a>
-                </div>
+                  <span className="group-hover:opacity-70">INFO@STRATIXSTUDIO.COM</span>
+                  <svg className="inline-block ml-2 sm:ml-3 group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </a>
               </div>
             </div>
 
-            {/* Right Side - Contact Details */}
-            <div className="lg:col-span-7 flex flex-col gap-12 lg:pt-8">
-              {/* General Inquiries */}
+            {/* General Inquiries Card */}
+            <div className="bg-[#FAFAFA] border-2 border-[rgb(14,22,35)] rounded-3xl flex flex-col justify-between min-h-[300px]" style={{ padding: 'clamp(32px, 4vw, 56px)', paddingLeft: 'clamp(40px, 5vw, 72px)', paddingTop: 'clamp(40px, 5vw, 64px)' }}>
               <div>
+                <div className="w-12 h-12 rounded-full bg-[rgb(14,22,35)] flex items-center justify-center mb-6">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
                 <p style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: '14px',
-                  letterSpacing: '2px',
+                  fontSize: 'clamp(18px, 2vw, 24px)',
                   color: 'rgb(14, 22, 35)',
                   textTransform: 'uppercase',
-                  marginBottom: '12px'
+                  marginBottom: '12px',
+                  letterSpacing: '0.5px'
                 }}>
                   GENERAL INQUIRIES
                 </p>
                 <p style={{
                   fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: '15px',
-                  lineHeight: '1.7',
-                  color: 'rgba(14, 22, 35, 0.7)',
-                  marginBottom: '16px'
+                  fontSize: 'clamp(14px, 1.5vw, 15px)',
+                  lineHeight: '1.6',
+                  color: 'rgba(14, 22, 35, 0.7)'
                 }}>
-                  For new business, partnerships, and general questions about working with Stratix.
+                  For new business, partnerships, and general questions.
                 </p>
-                <a href="mailto:info@stratixstudio.com" style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontWeight: 700,
-                  fontSize: '15px',
-                  color: 'rgb(14, 22, 35)',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '3px'
-                }}>
-                  INFO@STRATIXSTUDIO.COM
-                </a>
               </div>
+            </div>
 
-              {/* Careers */}
+            {/* Careers Card */}
+            <div className="bg-[#FAFAFA] border-2 border-[rgb(14,22,35)] rounded-3xl flex flex-col justify-between min-h-[300px]" style={{ padding: 'clamp(32px, 4vw, 56px)', paddingLeft: 'clamp(40px, 5vw, 72px)', paddingTop: 'clamp(40px, 5vw, 64px)' }}>
               <div>
+                <div className="w-12 h-12 rounded-full bg-[rgb(14,22,35)] flex items-center justify-center mb-6">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
                 <p style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: '14px',
-                  letterSpacing: '2px',
+                  fontSize: 'clamp(18px, 2vw, 24px)',
                   color: 'rgb(14, 22, 35)',
                   textTransform: 'uppercase',
-                  marginBottom: '12px'
+                  marginBottom: '12px',
+                  letterSpacing: '0.5px'
                 }}>
                   CAREERS
                 </p>
                 <p style={{
                   fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: '15px',
-                  lineHeight: '1.7',
+                  fontSize: 'clamp(14px, 1.5vw, 15px)',
+                  lineHeight: '1.6',
                   color: 'rgba(14, 22, 35, 0.7)',
                   marginBottom: '16px'
                 }}>
-                  Join our team of creative thinkers and brand builders. We&apos;re always looking for talented individuals.
+                  Join our team of creative thinkers and brand builders.
                 </p>
-                <a href="mailto:careers@stratixstudio.com" style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontWeight: 700,
-                  fontSize: '15px',
-                  color: 'rgb(14, 22, 35)',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '3px'
-                }}>
-                  CAREERS@STRATIXSTUDIO.COM
-                </a>
               </div>
+              <a href="mailto:careers@stratixstudio.com" className="inline-block" style={{
+                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                fontWeight: 700,
+                fontSize: 'clamp(12px, 1.4vw, 14px)',
+                color: 'rgb(14, 22, 35)',
+                textDecoration: 'underline',
+                textUnderlineOffset: '4px',
+                wordBreak: 'break-word'
+              }}>
+                CAREERS@STRATIXSTUDIO.COM
+              </a>
+            </div>
 
-              {/* Location */}
+            {/* Location Card */}
+            <div className="md:col-span-2 lg:col-span-1 bg-[rgb(14,22,35)] rounded-3xl flex flex-col justify-between min-h-[300px]" style={{ padding: 'clamp(32px, 4vw, 56px)', paddingLeft: 'clamp(40px, 5vw, 72px)', paddingTop: 'clamp(40px, 5vw, 64px)' }}>
               <div>
+                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-6">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="10" r="3" stroke="rgb(14, 22, 35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
                 <p style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: '14px',
-                  letterSpacing: '2px',
-                  color: 'rgb(14, 22, 35)',
+                  fontSize: 'clamp(18px, 2vw, 24px)',
+                  color: 'white',
                   textTransform: 'uppercase',
-                  marginBottom: '12px'
+                  marginBottom: '12px',
+                  letterSpacing: '0.5px'
                 }}>
                   VISIT US
                 </p>
                 <p style={{
                   fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: '15px',
-                  lineHeight: '1.7',
-                  color: 'rgba(14, 22, 35, 0.7)'
+                  fontSize: 'clamp(14px, 1.5vw, 15px)',
+                  lineHeight: '1.6',
+                  color: 'rgba(255,255,255,0.8)'
                 }}>
                   Stratix House<br />
                   Addis Ababa, Ethiopia
@@ -1006,36 +1041,35 @@ export default function AboutPage() {
       </section>
 
       {/* Our Studio Section - Scrolls up to reveal footer */}
-      <div className="relative z-10 w-full" style={{ height: '100vh' }}>
-        <div className="absolute inset-0">
+      <div className="relative z-10 w-full bg-[#FAFAFA]" style={{ minHeight: '100vh', padding: 'clamp(24px, 4vw, 64px)' }}>
+        <div className="relative w-full h-full rounded-3xl overflow-hidden" style={{ minHeight: 'calc(100vh - clamp(48px, 8vw, 128px))' }}>
           <Image
             src="/images/hero-gen-5.png"
             alt="Stratix Studio"
             fill
-            className="object-cover"
+            className="object-cover rounded-3xl"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
+          <div className="absolute inset-0 bg-black/40 rounded-3xl"></div>
 
-        <div className="relative z-10 h-full flex flex-col justify-between p-8 lg:p-16">
+          <div className="relative z-10 h-full flex flex-col justify-between" style={{ padding: 'clamp(32px, 6vw, 80px)' }}>
           {/* Top Left */}
-          <div>
+          <div className="max-w-md">
             <p style={{
               fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
               fontWeight: 900,
-              fontSize: '14px',
+              fontSize: 'clamp(12px, 1.5vw, 14px)',
               letterSpacing: '2px',
               color: 'white',
               textTransform: 'uppercase',
-              marginBottom: '4px'
+              marginBottom: '8px'
             }}>
               OUR STUDIO
             </p>
             <p style={{
               fontFamily: 'Georgia, "Times New Roman", serif',
               fontStyle: 'italic',
-              fontSize: '18px',
+              fontSize: 'clamp(16px, 2vw, 20px)',
               color: 'white'
             }}>
               Stratix House
@@ -1043,209 +1077,57 @@ export default function AboutPage() {
           </div>
 
           {/* Middle Left */}
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <h2
-              className="uppercase tracking-tight mb-6"
+              className="uppercase tracking-tight mb-8"
               style={{
                 fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                 fontWeight: 900,
-                fontSize: 'clamp(32px, 5vw, 56px)',
-                lineHeight: '1',
+                fontSize: 'clamp(28px, 5vw, 64px)',
+                lineHeight: '1.1',
                 color: 'white',
-                letterSpacing: '-1px'
+                letterSpacing: 'clamp(-1px, -0.1vw, -2px)'
               }}>
               WE HAVE A KNACK FOR CRAFTING UNFORGETTABLE EXPERIENCES
             </h2>
             <p style={{
               fontFamily: '"American Grotesk", Arial, sans-serif',
-              fontSize: '14px',
-              lineHeight: '1.7',
-              color: 'rgba(255,255,255,0.8)',
-              maxWidth: '500px'
+              fontSize: 'clamp(14px, 1.6vw, 16px)',
+              lineHeight: '1.8',
+              color: 'rgba(255,255,255,0.9)',
+              maxWidth: '600px'
             }}>
               Our creative space in the heart of Addis Ababa is where ideas come to life. It&apos;s a hub for collaboration, innovation, and the crafting of brand experiences that make a lasting impact across Ethiopia and beyond.
             </p>
           </div>
 
           {/* Bottom Left */}
-          <div>
+          <div className="max-w-sm">
             <p style={{
               fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
               fontWeight: 700,
-              fontSize: '14px',
+              fontSize: 'clamp(13px, 1.5vw, 15px)',
               color: 'white',
-              marginBottom: '4px'
+              marginBottom: '8px'
             }}>
               Stratix House
             </p>
             <p style={{
               fontFamily: '"American Grotesk", Arial, sans-serif',
-              fontSize: '13px',
-              lineHeight: '1.6',
-              color: 'rgba(255,255,255,0.7)'
+              fontSize: 'clamp(12px, 1.4vw, 14px)',
+              lineHeight: '1.7',
+              color: 'rgba(255,255,255,0.8)'
             }}>
               Addis Ababa, Ethiopia<br />
               info@stratixstudio.com
             </p>
           </div>
+          </div>
         </div>
       </div>
 
-      {/* Footer Container - Sticky at bottom, revealed when content scrolls up */}
-      <div className="sticky z-0 bottom-0 left-0 w-full bg-[rgb(22,24,27)]">
-        {/* Main Footer CTA */}
-        <section className="min-h-screen relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
-            {/* Left Content */}
-            <div className="flex flex-col justify-between p-8 lg:p-16 py-16 lg:py-24">
-              {/* Top - Social Links & Tagline */}
-              <div className="flex flex-wrap items-center gap-6 lg:gap-12">
-                <a
-                  href="https://instagram.com/stratixstudio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:opacity-70 transition-opacity"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: '14px',
-                    letterSpacing: '2px',
-                    textTransform: 'uppercase'
-                  }}>
-                  INSTAGRAM
-                </a>
-                <a
-                  href="https://linkedin.com/company/stratixstudio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:opacity-70 transition-opacity"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: '14px',
-                    letterSpacing: '2px',
-                    textTransform: 'uppercase'
-                  }}>
-                  LINKEDIN
-                </a>
-                <div className="hidden lg:flex items-center gap-4 ml-auto">
-                  <span style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: '14px',
-                    letterSpacing: '1px',
-                    color: 'white',
-                    textTransform: 'uppercase'
-                  }}>
-                    WE ARE STRATIX
-                  </span>
-                  <span style={{
-                    fontFamily: 'Georgia, "Times New Roman", serif',
-                    fontStyle: 'italic',
-                    fontSize: '14px',
-                    color: 'rgba(255,255,255,0.7)'
-                  }}>
-                    A Design-Led Culture Agency
-                  </span>
-                </div>
-              </div>
-
-              {/* Middle - Big CTA */}
-              <div>
-                <h2
-                  className="uppercase tracking-tight mb-12"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: 'clamp(60px, 14vw, 180px)',
-                    lineHeight: '0.85',
-                    color: 'white',
-                    letterSpacing: '-2px'
-                  }}>
-                  READY TO TALK?<br />GET IN TOUCH
-                </h2>
-
-                <div className="mb-8">
-                  <p style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: '14px',
-                    letterSpacing: '2px',
-                    color: 'white',
-                    textTransform: 'uppercase',
-                    marginBottom: '16px'
-                  }}>
-                    ETHIOPIA / AFRICA / GLOBAL
-                  </p>
-
-                  <a
-                    href="mailto:info@stratixstudio.com"
-                    className="inline-flex items-center gap-3 text-white hover:opacity-70 transition-opacity mb-3"
-                    style={{
-                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                      fontWeight: 900,
-                      fontSize: 'clamp(16px, 2vw, 20px)',
-                      letterSpacing: '1px',
-                      textTransform: 'uppercase'
-                    }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    INFO@STRATIXSTUDIO.COM
-                  </a>
-
-                  <div>
-                    <a href="tel:+251911000000" className="block text-white/70 hover:text-white transition-colors" style={{
-                      fontFamily: '"American Grotesk", Arial, sans-serif',
-                      fontSize: '15px',
-                      textDecoration: 'underline',
-                      textUnderlineOffset: '3px'
-                    }}>
-                      +251 911 000 000
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom - Empty for alignment */}
-              <div></div>
-            </div>
-
-            {/* Right - Tilted Image */}
-            <div className="hidden lg:flex items-center justify-center p-8 lg:p-16">
-              <div
-                className="relative w-[400px] h-[600px] rounded-2xl overflow-hidden"
-                style={{ transform: 'rotate(6deg)' }}
-              >
-                <Image
-                  src="/carousel-3-wide.png"
-                  alt="Stratix Work"
-                  fill
-                  className="object-cover"
-                  sizes="400px"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Copyright Footer */}
-        <footer className="border-t border-white/10 px-8 lg:px-16 py-8">
-          <div className="max-w-7xl mx-auto">
-            <p style={{
-              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-              fontWeight: 900,
-              fontSize: '14px',
-              color: 'white',
-              letterSpacing: '1px'
-            }}>
-              © 2025 STRATIX STUDIO
-            </p>
-          </div>
-        </footer>
-      </div>
-
+      {/* Sticky Footer */}
+      <StickyFooter />
     </div>
   );
 }

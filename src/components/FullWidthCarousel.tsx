@@ -4,9 +4,8 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 interface CarouselSlide {
     image: string;
@@ -43,11 +42,8 @@ const slides: CarouselSlide[] = [
 export default function FullWidthCarousel() {
     const containerRef = useRef<HTMLDivElement>(null);
     const slidesRef = useRef<HTMLDivElement[]>([]);
-    const marqueeRefs = useRef<HTMLDivElement[]>([]);
     const [currentSlide, setCurrentSlide] = useState(0);
     const isInitializedRef = useRef(false);
-    const scrollVelocityRef = useRef(0);
-    const lastScrollYRef = useRef(0);
 
     // Auto-advance slides every 5 seconds
     useEffect(() => {
@@ -58,23 +54,7 @@ export default function FullWidthCarousel() {
         return () => clearInterval(interval);
     }, []);
 
-    // Track scroll velocity for marquee control
-    useEffect(() => {
-        let rafId: number;
 
-        const updateScrollVelocity = () => {
-            const currentScrollY = window.scrollY;
-            scrollVelocityRef.current = currentScrollY - lastScrollYRef.current;
-            lastScrollYRef.current = currentScrollY;
-            rafId = requestAnimationFrame(updateScrollVelocity);
-        };
-
-        rafId = requestAnimationFrame(updateScrollVelocity);
-
-        return () => {
-            if (rafId) cancelAnimationFrame(rafId);
-        };
-    }, []);
 
     // GSAP fade animation for slides
     useGSAP(() => {
@@ -128,102 +108,7 @@ export default function FullWidthCarousel() {
         return () => ctx.revert();
     }, { scope: containerRef, dependencies: [currentSlide] });
 
-    // Marquee slide transitions (vertical movement)
-    useGSAP(() => {
-        if (marqueeRefs.current.length === 0) return;
 
-        const ctx = gsap.context(() => {
-            marqueeRefs.current.forEach((marquee, index) => {
-                if (marquee) {
-                    if (index === currentSlide) {
-                        // Incoming: start from below, expand and rise
-                        gsap.fromTo(marquee,
-                            {
-                                y: 200,
-                                scaleY: 0.05,
-                                opacity: 0
-                            },
-                            {
-                                y: 0,
-                                scaleY: 1,
-                                opacity: 1,
-                                duration: 2,
-                                ease: "power4.out",
-                                delay: 0.3
-                            }
-                        );
-                    } else {
-                        // Outgoing: compress and move up
-                        gsap.to(marquee, {
-                            y: -200,
-                            scaleY: 0.05,
-                            opacity: 0,
-                            duration: 2,
-                            ease: "power4.in"
-                        });
-                    }
-                }
-            });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, { scope: containerRef, dependencies: [currentSlide] });
-
-    // Scroll-responsive marquee control
-    useGSAP(() => {
-        if (!containerRef.current || marqueeRefs.current.length === 0) return;
-
-        const ctx = gsap.context(() => {
-            let isInView = false;
-
-            ScrollTrigger.create({
-                trigger: containerRef.current,
-                start: "top bottom",
-                end: "bottom top",
-                onEnter: () => { isInView = true; },
-                onLeave: () => { isInView = false; },
-                onEnterBack: () => { isInView = true; },
-                onLeaveBack: () => { isInView = false; },
-                onUpdate: (self) => {
-                    if (!isInView) return;
-
-                    const velocity = scrollVelocityRef.current;
-                    const progress = self.progress;
-
-                    // Only control when carousel is somewhat centered (between 30% and 70% progress)
-                    if (progress > 0.3 && progress < 0.7) {
-                        marqueeRefs.current.forEach((marquee, index) => {
-                            if (marquee && index === currentSlide) {
-                                const marqueeInner = marquee.querySelector('.marquee-inner') as HTMLElement;
-                                if (marqueeInner) {
-                                    if (Math.abs(velocity) > 2) {
-                                        // User is scrolling - control direction and speed
-                                        const direction = velocity > 0 ? -1 : 1; // down = -1 (right to left), up = 1 (left to right)
-                                        const speed = Math.min(Math.abs(velocity) * 2, 100); // Increased multiplier and cap
-
-                                        // Pause the CSS animation and control with GSAP
-                                        marqueeInner.style.animationPlayState = 'paused';
-
-                                        gsap.to(marqueeInner, {
-                                            x: `+=${direction * speed}`,
-                                            duration: 0.3,
-                                            ease: "power1.out",
-                                            overwrite: "auto"
-                                        });
-                                    } else {
-                                        // Resume CSS animation when not scrolling
-                                        marqueeInner.style.animationPlayState = 'running';
-                                    }
-                                }
-                            }
-                        });
-                    }
-                }
-            });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, { scope: containerRef, dependencies: [currentSlide] });
 
     return (
         <section
@@ -286,68 +171,7 @@ export default function FullWidthCarousel() {
                                 </div>
                             </div>
 
-                            {/* Marquee Section - Middle of page */}
-                            <div
-                                ref={(el) => {
-                                    if (el) marqueeRefs.current[index] = el;
-                                }}
-                                className="absolute w-full overflow-hidden"
-                                style={{
-                                    top: '50%',
-                                    transform: 'translateY(-50%)',
-                                    opacity: index === 0 ? 1 : 0
-                                }}
-                            >
-                                <div
-                                    className="marquee-animate marquee-inner"
-                                    style={{
-                                        display: 'flex',
-                                        whiteSpace: 'nowrap',
-                                        width: 'fit-content'
-                                    }}
-                                >
-                                    {/* First set */}
-                                    {Array.from({ length: 10 }).map((_, i) => (
-                                        <span
-                                            key={`first-${i}`}
-                                            className="uppercase"
-                                            style={{
-                                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                                                fontWeight: 900,
-                                                fontSize: '333px',
-                                                lineHeight: '266px',
-                                                color: 'rgb(243, 243, 240)',
-                                                letterSpacing: '0.05em',
-                                                marginLeft: '3rem',
-                                                marginRight: '3rem',
-                                                display: 'inline-block'
-                                            }}
-                                        >
-                                            {slide.category}
-                                        </span>
-                                    ))}
-                                    {/* Second set for seamless loop */}
-                                    {Array.from({ length: 10 }).map((_, i) => (
-                                        <span
-                                            key={`second-${i}`}
-                                            className="uppercase"
-                                            style={{
-                                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                                                fontWeight: 900,
-                                                fontSize: '333px',
-                                                lineHeight: '266px',
-                                                color: 'rgb(243, 243, 240)',
-                                                letterSpacing: '0.05em',
-                                                marginLeft: '3rem',
-                                                marginRight: '3rem',
-                                                display: 'inline-block'
-                                            }}
-                                        >
-                                            {slide.category}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>

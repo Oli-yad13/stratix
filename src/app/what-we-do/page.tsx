@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
+import StickyFooter from "@/components/StickyFooter";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,6 +12,12 @@ gsap.registerPlugin(useGSAP);
 interface ProjectStats {
   label: string;
   value: string;
+}
+
+interface ProjectGallery {
+  title: string;
+  description?: string;
+  images: string[];
 }
 
 interface Project {
@@ -28,6 +35,7 @@ interface Project {
     result: string;
   };
   stats?: ProjectStats[];
+  galleries?: ProjectGallery[];
 }
 
 // Project data with all Stratix clients
@@ -35,7 +43,7 @@ const projects: Project[] = [
   {
     id: "pfl-africa",
     name: "PFL AFRICA",
-    color: "#FF4136",
+    color: "#2ECC40",
     year: "2024",
     category: "SPORTS MARKETING",
     description: "REDEFINING MMA IN AFRICA WITH A BOLD NEW IDENTITY.",
@@ -106,7 +114,28 @@ const projects: Project[] = [
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/49.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/50.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/51.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/52.png"
+      "/Copy of Copy of STRATIX Profile 3.3 Working filw/52.png",
+      "/ACS2/acs Welcome-01.jpg",
+      "/ACS2/acs the national--01.jpg",
+      "/ACS2/acs opening day-01.jpg",
+      "/ACS2/acs day1 natural based solution-01.jpg",
+      "/ACS2/acs happening now-01.jpg",
+      "/ACS2/acs UNSTOPPABLE-01.jpg",
+      "/ACS2/acs day2 FOCUS-01.jpg",
+      "/ACS2/Acs end today website2-01.jpg",
+      "/ACS2/acs day3 driving website-01.jpg",
+      "/ACS2/acs the closing for website-01.jpg",
+      "/ACS2/Acs the closing for website-01.jpg",
+      "/ACS2/acs THE CLOSING website-01.jpg",
+      "/ACS2/acs the final-01.jpg",
+      "/ACS2/Acs joint press website-01.jpg",
+      "/ACS2/acs the grand ethio dam-01.jpg",
+      "/ACS2/acs the grand ethio dam landscape-01.jpg",
+      "/ACS2/Acs  successfully adopted.-01-01-01.jpg",
+      "/ACS2/ETHIOPIAS NOC- for website-01.jpg",
+      "/ACS2/Acs why today-01.jpg",
+      "/ACS2/acs 9 days-01.jpg",
+      "/ACS2/Dr Abiy - for website-01.jpg"
     ],
   },
   {
@@ -138,7 +167,17 @@ const projects: Project[] = [
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/63.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/64.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/65.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/66.png"
+      "/Copy of Copy of STRATIX Profile 3.3 Working filw/66.png",
+      "/AMC Static (1)/AMC 10.png",
+      "/AMC Static (1)/AMC 13.png",
+      "/AMC Static (1)/AMC 15.png",
+      "/AMC Static (1)/AMC 18.png",
+      "/AMC Static (1)/AMC 18 (2).png",
+      "/AMC Static (1)/AMC 24.png",
+      "/AMC Static (1)/AMC 29.png",
+      "/AMC Static (1)/AMC 29 (2).png",
+      "/AMC Static (1)/AMC 31.png",
+      "/AMC Static (1)/AMC 32.png"
     ],
   },
   {
@@ -152,15 +191,160 @@ const projects: Project[] = [
     details: {
       ask: "PULA, an agricultural insurance provider, approached our agency to help expand its reach and influence in Ethiopia. They asked us to run market activation across 300 woredas to educate farmers about crop insurance and support sales. They also wanted assistance in forming a consortium of insurance companies focused on agriculture, along with stronger visibility through op-eds and events that would allow them to introduce themselves, build credibility, and create new partnerships.",
       response: "We delivered a full solution across all areas. Our team activated three million farmers in Amhara and Tigray within three months by deploying trained marketing agents at key distribution points, supported with speakers and branded banners. We also helped PULA create and formally inaugurate the agricultural insurance consortium. To enhance their visibility, we produced targeted op-eds and organized strategic events that positioned PULA effectively within the sector and strengthened their relationships with potential partners.",
-      result: "These efforts significantly boosted PULA’s market presence and grassroots reach. The farmer activations increased awareness and understanding of crop insurance at scale, while the consortium strengthened industry collaboration and credibility. The combined media exposure and stakeholder engagement positioned PULA as a leading agricultural insurance player in Ethiopia, driving trust and long-term adoption among farmers and partners."
+      result: "These efforts significantly boosted PULA's market presence and grassroots reach. The farmer activations increased awareness and understanding of crop insurance at scale, while the consortium strengthened industry collaboration and credibility. The combined media exposure and stakeholder engagement positioned PULA as a leading agricultural insurance player in Ethiopia, driving trust and long-term adoption among farmers and partners."
     },
     stats: [
       { label: "Farmers Reached", value: "3M" },
-      { label: "Activations", value: "3.4K" }
+      { label: "Activations", value: "3.4K" },
+      { label: "Woredas", value: "300" },
+      { label: "Regions", value: "2" }
     ],
     images: [
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/67.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/68.jpg"
+      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_1_2025-07-03_16-32-29.jpg",
+      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (1).jpeg",
+      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.47 PM.jpeg",
+      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM.jpeg"
+    ],
+    galleries: [
+      {
+        title: "Consortium Launch",
+        description: "Formal inauguration of the agricultural insurance consortium bringing together key industry players.",
+        images: [
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_1_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_2_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_3_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_4_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_5_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_6_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_7_2025-07-03_16-32-29.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_8_2025-07-03_16-32-29.jpg"
+        ]
+      },
+      {
+        title: "Farmer Sensitization",
+        description: "Direct engagement with farming communities across Amhara and Tigray regions.",
+        images: [
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.47 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.48 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.49 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.50 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.51 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.52 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.53 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.54 PM.jpeg"
+        ]
+      },
+      {
+        title: "Training Workshops",
+        description: "Capacity building sessions for marketing agents and local partners.",
+        images: [
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (1).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (2).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (3).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (1).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (2).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (3).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/3 (1).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/3 (2).jpeg"
+        ]
+      },
+      {
+        title: "Board Meetings",
+        description: "Strategic planning and stakeholder alignment sessions.",
+        images: [
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0096.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0097.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0098.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0099.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0100.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0101.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0102.jpg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0103.jpg"
+        ]
+      },
+      {
+        title: "Field Visits",
+        description: "On-the-ground documentation across farming communities in Amhara and Tigray.",
+        images: [
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM.jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (1).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (2).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (3).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (4).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (5).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (6).jpeg",
+          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (7).jpeg"
+        ]
+      },
+      {
+        title: "PULA at ACS2",
+        description: "PULA's participation and presence at the Africa Climate Summit 2, showcasing agricultural insurance solutions for climate resilience.",
+        images: [
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.02_1d00ae92.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.02_499ebee0.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.03_ef54d36d.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.04_3f4c5a33.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.05_062639de.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.05_25edf818.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.05_be730b09.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.05_daf3e923.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.06_617e5e4f.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.06_c8190c4b.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.06_f03e5b2c.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.07_7c5762e0.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.07_9f87d173.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.07_db9fca60.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.08_13da9d24.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.08_946396e4.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.08_ad00c3d1.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.08_c95d6b1a.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.08_e442faa8.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.09_5439f27f.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.09_c2062ca1.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.09_e3f97d76.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.09_ec3c0ac6.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.10_1bf444ad.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.10_95c6aabc.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.10_a9edff92.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.10_f72cb2fc.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.11_9b4791bf.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.11_d4a543e6.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.11_e33abc0f.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.11_eeccc775.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.12_8acc95f0.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.13_172fbe19.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.13_3cbed7f8.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.13_c56e91ee.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.14_4bd0dfcb.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.14_8fa3cb41.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.14_bc4eae5b.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.14_fc3c5d27.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.15_619de39c.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.15_bfb53586.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.15_da12f9cf.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.16_755f6933.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.16_87197dc2.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.17_2c4dcfc2.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.17_a32b95e1.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.18_1130ceae.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.18_a61df5d4.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_06870327.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_765c4f90.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_ba5a1c0a.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_d808d37a.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_d94a1654.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.19_da9fb855.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.20_42fea98b.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.20_7ffe6266.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.20_a1f8ee5e.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.21_37edd122.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.21_7112df75.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.21_833c43d5.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.22_3bd66d2d.jpg",
+          "/ACS2 Event/PULA ACS2 2025-09-10 at 10.36.22_f8d3b45e.jpg",
+          "/ACS2 Event/PULA ACS2 Image 2025-09-10 at 10.36.09_55bc8a18.jpg"
+        ]
+      }
     ]
   },
   {
@@ -183,19 +367,40 @@ const projects: Project[] = [
       { label: "Link Clicks", value: "367K" }
     ],
     images: [
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/69.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/70.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/71.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/72.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/73.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/74.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/75.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/76.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/77.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/78.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/79.jpg",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/80.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/81.jpg"
+      "/RADIANCE/RADIANCE POST 1.jpg",
+      "/RADIANCE/POST CAROUSEL-04.png",
+      "/RADIANCE/post 14-1-01.jpg",
+      "/RADIANCE/post 15 3-01-01-01.jpg",
+      "/RADIANCE/RADIANCE POST 2-02.jpg",
+      "/RADIANCE/RADIANCE POST 3-01.jpg",
+      "/RADIANCE/post  7-01.jpg",
+      "/RADIANCE/post 6-01-01.jpg",
+      "/RADIANCE/post   5-01.jpg",
+      "/RADIANCE/post  8 -2-01-01.jpg",
+      "/RADIANCE/post 10-2-01.jpg",
+      "/RADIANCE/post 9-5-01.jpg",
+      "/RADIANCE/post 13-01.jpg",
+      "/RADIANCE/post 11 --01.jpg",
+      "/RADIANCE/post 12 2-01.jpg",
+      "/RADIANCE/post 16-01.jpg",
+      "/RADIANCE/post 19 2-01.jpg",
+      "/RADIANCE/post 18-02-01.jpg",
+      "/RADIANCE/post 24-01-01.jpg",
+      "/RADIANCE/post 27-01-01-01.jpg",
+      "/RADIANCE/post 30-01-01-01.jpg",
+      "/RADIANCE/POST CAROUSEL heal-04.jpg",
+      "/RADIANCE/POST CAROUSEL heal-03.jpg",
+      "/RADIANCE/post 8 DAYS-01-01.jpg",
+      "/RADIANCE/post 43-01.jpg",
+      "/RADIANCE/Panelist spotlight-05.jpg",
+      "/RADIANCE/Panelist spotlight-01.jpg",
+      "/RADIANCE/post 38-01-01.jpg",
+      "/RADIANCE/post 35 Get Your Ticket-01-02.jpg",
+      "/RADIANCE/post 35 Get Your Ticket-01-01.jpg",
+      "/RADIANCE/post 34-01-01-01.jpg",
+      "/RADIANCE/post 33-01-01.jpg",
+      "/RADIANCE/post 15days-01-01-01.jpg",
+      "/RADIANCE/post 29-01-01-01-01.jpg"
     ],
   },
   {
@@ -487,6 +692,18 @@ export default function WhatWeDoPage() {
     }
   };
 
+  // Handle touch for mobile devices
+  const handleProjectTouchStart = (project: typeof projects[0], index: number) => {
+    handleProjectHover(project, index);
+  };
+
+  const handleProjectTouchEnd = () => {
+    // Delay to allow click event to fire first
+    setTimeout(() => {
+      handleProjectLeave();
+    }, 300);
+  };
+
   // Open project detail with dramatic animation
   const openProjectDetail = (project: typeof projects[0]) => {
     setSelectedProject(project);
@@ -510,61 +727,44 @@ export default function WhatWeDoPage() {
           "-=0.2"
         );
 
-        // Year and category
-        tl.fromTo(".detail-meta",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-          "-=0.2"
-        );
-
-        // Project name - letter by letter or dramatic reveal
-        tl.fromTo(".detail-title",
-          { y: 100, opacity: 0, skewY: 5 },
-          { y: 0, opacity: 1, skewY: 0, duration: 0.8, ease: "power4.out" },
+        // Hero image fade in
+        tl.fromTo(".detail-hero-image",
+          { scale: 1.1, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1, ease: "power2.out" },
           "-=0.3"
         );
 
-        // Description
+        // Project name and description
+        tl.fromTo(".detail-title",
+          { y: 50, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: "power4.out" },
+          "-=0.5"
+        );
+
         tl.fromTo(".detail-description",
           { y: 30, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
           "-=0.4"
         );
 
-        // Services
-        tl.fromTo(".detail-services",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-          "-=0.3"
-        );
-
-        // Stats
+        // Stats animate in
         tl.fromTo(".detail-stats",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
           "-=0.3"
         );
 
-        // Full Details (Ask, Response, Result)
-        tl.fromTo(".detail-full-content",
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-          "-=0.4"
-        );
-
-        // Images - staggered with 3D effect
-        tl.fromTo(".detail-image",
-          { y: 100, opacity: 0, rotateX: 15, scale: 0.9 },
-          {
-            y: 0,
-            opacity: 1,
-            rotateX: 0,
-            scale: 1,
-            duration: 0.8,
+        // Sections animate in with stagger
+        tl.fromTo(".detail-section",
+          { y: 60, opacity: 0 },
+          { 
+            y: 0, 
+            opacity: 1, 
+            duration: 0.8, 
             ease: "power3.out",
-            stagger: 0.15
+            stagger: 0.2
           },
-          "-=0.5"
+          "-=0.4"
         );
       }
     });
@@ -580,20 +780,13 @@ export default function WhatWeDoPage() {
         }
       });
 
-      tl.to(".detail-image", {
-        y: 50,
+      tl.to(".detail-section, .detail-stats, .detail-title, .detail-description", {
+        y: -30,
         opacity: 0,
         duration: 0.3,
         ease: "power2.in",
         stagger: 0.05
       });
-
-      tl.to(".detail-title, .detail-description, .detail-services, .detail-meta, .detail-stats, .detail-full-content", {
-        y: -30,
-        opacity: 0,
-        duration: 0.3,
-        ease: "power2.in",
-      }, "-=0.2");
 
       tl.to(detailRef.current, {
         opacity: 0,
@@ -620,93 +813,89 @@ export default function WhatWeDoPage() {
 
         // Animate new content in
         requestAnimationFrame(() => {
-          gsap.fromTo(".detail-meta",
-            { y: direction === 'next' ? 20 : -20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }
-          );
           gsap.fromTo(".detail-title",
-            { y: direction === 'next' ? 60 : -60, opacity: 0, skewY: direction === 'next' ? 3 : -3 },
-            { y: 0, opacity: 1, skewY: 0, duration: 0.6, ease: "power4.out", delay: 0.1 }
+            { y: direction === 'next' ? 60 : -60, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, ease: "power4.out", delay: 0.1 }
           );
           gsap.fromTo(".detail-description",
             { y: direction === 'next' ? 30 : -30, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", delay: 0.2 }
           );
-          gsap.fromTo(".detail-services",
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", delay: 0.3 }
-          );
           gsap.fromTo(".detail-stats",
             { y: 20, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", delay: 0.3 }
           );
-          gsap.fromTo(".detail-full-content",
-            { y: direction === 'next' ? 30 : -30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", delay: 0.3 }
-          );
-          gsap.fromTo(".detail-image",
-            { y: direction === 'next' ? 80 : -80, opacity: 0, scale: 0.95 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "power3.out", stagger: 0.1, delay: 0.2 }
+          gsap.fromTo(".detail-section",
+            { y: direction === 'next' ? 40 : -40, opacity: 0 },
+            { 
+              y: 0, 
+              opacity: 1, 
+              duration: 0.6, 
+              ease: "power3.out", 
+              stagger: 0.15, 
+              delay: 0.3 
+            }
           );
         });
       }
     });
 
     // Animate out
-    tl.to(".detail-image", {
-      y: direction === 'next' ? -50 : 50,
-      opacity: 0,
-      duration: 0.25,
-      ease: "power2.in",
-      stagger: 0.03
-    });
-    tl.to(".detail-title, .detail-description, .detail-services, .detail-meta, .detail-stats, .detail-full-content", {
+    tl.to(".detail-section, .detail-stats, .detail-title, .detail-description", {
       y: direction === 'next' ? -20 : 20,
       opacity: 0,
       duration: 0.2,
       ease: "power2.in",
+      stagger: 0.03
     }, "-=0.15");
   };
 
   const currentColor = activeProject?.color || "#ffffff";
 
   return (
-    <div ref={pageRef} className="h-screen bg-[#0a0a0a] text-white overflow-hidden">
-      {/* Noise texture overlay */}
-      <div className="noise-overlay" />
+    <div ref={pageRef} className="min-h-screen bg-[#0a0a0a] text-white">
+      {/* Main Content Wrapper */}
+      <div className="relative z-10 min-h-screen">
+        {/* Noise texture overlay */}
+        <div className="noise-overlay" />
 
       {/* Navbar */}
-      <div className="fixed top-0 left-0 right-0 z-40 px-2 sm:px-4 lg:px-6 pt-4">
+      <div className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 lg:px-6 pt-2 sm:pt-3 lg:pt-4">
         <Navbar variant="dark" />
       </div>
 
       {/* Main content - Split screen */}
-      <div className="flex h-screen pt-16 lg:pt-20">
+      <div className="flex flex-col lg:flex-row min-h-screen pt-20 sm:pt-24 md:pt-28 lg:pt-32 relative z-0">
         {/* Left Panel - Company names stacked */}
         <div 
-          className="w-full lg:w-[55%] flex flex-col justify-center relative z-10 overflow-y-auto scrollbar-hide" 
+          className="w-full lg:w-[55%] flex flex-col justify-center relative z-0 overflow-y-auto scrollbar-hide" 
           style={{ 
-            paddingLeft: 'clamp(24px, 5vw, 100px)', 
-            paddingRight: '16px',
-            height: 'calc(100vh - 5rem)',
-            paddingTop: '1rem',
-            paddingBottom: '1rem'
+            paddingLeft: 'clamp(16px, 4vw, 100px)', 
+            paddingRight: 'clamp(16px, 4vw, 32px)',
+            minHeight: 'calc(100vh - 4rem)',
+            paddingTop: 'clamp(4rem, 8vw, 6rem)',
+            paddingBottom: 'clamp(1rem, 3vw, 2rem)'
           }}
         >
           <p
-            className="hero-title uppercase tracking-[0.3em] text-[9px] sm:text-[10px] lg:text-[11px] text-white/40 mb-2 lg:mb-4 flex-shrink-0"
-            style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
+            className="hero-title uppercase tracking-[0.3em] text-white/40 mb-2 sm:mb-3 lg:mb-4 flex-shrink-0"
+            style={{ 
+              fontFamily: '"American Grotesk", Arial, sans-serif',
+              fontSize: 'clamp(8px, 1.2vw, 11px)'
+            }}
           >
             — HOVER THE NAMES —
           </p>
 
-          <div className="flex-1 flex flex-col justify-center min-h-0">
+          <div className="flex-1 flex flex-col justify-center min-h-0 gap-1 sm:gap-2">
             {projects.map((project, index) => (
               <div
                 key={project.id}
                 className="project-name group cursor-pointer overflow-hidden flex-shrink-0"
                 onMouseEnter={() => handleProjectHover(project, index)}
                 onMouseLeave={handleProjectLeave}
+                onTouchStart={() => handleProjectTouchStart(project, index)}
+                onTouchEnd={handleProjectTouchEnd}
                 onClick={() => openProjectDetail(project)}
               >
                 <h2
@@ -714,13 +903,16 @@ export default function WhatWeDoPage() {
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(24px, calc((100vh - 10rem) / 16), 70px)",
+                    fontSize: "clamp(24px, 6vw, 70px)",
                     lineHeight: 1.1,
-                    letterSpacing: "-1px",
+                    letterSpacing: "clamp(-1.5px, -0.5vw, -1px)",
                     color: hoveredIndex === index ? project.color : "white",
                     transform: hoveredIndex === index ? "translateX(16px)" : "translateX(0)",
                     opacity: hoveredIndex !== null && hoveredIndex !== index ? 0.3 : 1,
                     transition: "all 0.3s ease",
+                    WebkitFontSmoothing: "antialiased",
+                    MozOsxFontSmoothing: "grayscale",
+                    textRendering: "optimizeLegibility"
                   }}
                 >
                   {project.name}
@@ -729,13 +921,13 @@ export default function WhatWeDoPage() {
             ))}
           </div>
 
-          <div className="mt-auto pt-2 flex items-center gap-3 flex-shrink-0">
+          <div className="mt-auto pt-2 sm:pt-4 flex items-center gap-3 flex-shrink-0">
             <div className="h-[1px] w-8 bg-white/30" />
             <p
               className="text-white/40"
               style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
-                fontSize: "11px",
+                fontSize: "clamp(10px, 1.2vw, 11px)",
                 letterSpacing: "0.1em",
               }}
             >
@@ -745,7 +937,7 @@ export default function WhatWeDoPage() {
         </div>
 
         {/* Right Panel - Placeholder animation */}
-        <div className="hidden lg:flex w-[50%] items-center justify-center relative overflow-hidden">
+        <div className="flex w-full lg:w-[50%] items-center justify-center relative overflow-hidden py-8 lg:py-0 min-h-[300px] lg:min-h-0">
           <div
             className="absolute inset-0 transition-all duration-700"
             style={{
@@ -755,8 +947,10 @@ export default function WhatWeDoPage() {
 
           <div
             ref={circleRef}
-            className="right-circle relative w-[300px] h-[300px] xl:w-[400px] xl:h-[400px] rounded-full flex items-center justify-center"
+            className="right-circle relative rounded-full flex items-center justify-center"
             style={{
+              width: 'clamp(150px, 40vw, 400px)',
+              height: 'clamp(150px, 40vw, 400px)',
               border: `2px solid ${currentColor}40`,
               transition: "border-color 0.5s ease",
             }}
@@ -769,7 +963,7 @@ export default function WhatWeDoPage() {
               }}
             />
             <div
-              className="w-4 h-4 rounded-full transition-all duration-500"
+              className="w-3 h-3 lg:w-4 lg:h-4 rounded-full transition-all duration-500"
               style={{
                 backgroundColor: currentColor,
                 boxShadow: `0 0 30px ${currentColor}80`,
@@ -790,33 +984,36 @@ export default function WhatWeDoPage() {
             </div>
           </div>
 
-          <div className="absolute top-20 right-20">
-            <div className="right-line w-20 h-[1px] mb-3 origin-right" style={{ backgroundColor: `${currentColor}50` }} />
-            <div className="right-line w-12 h-[1px] origin-right" style={{ backgroundColor: `${currentColor}30` }} />
+          {/* Decorative lines - hidden on mobile, visible on desktop */}
+          <div className="hidden lg:block absolute top-10 sm:top-16 lg:top-20 right-8 sm:right-12 lg:right-20">
+            <div className="right-line h-[1px] mb-3 origin-right" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
+            <div className="right-line h-[1px] origin-right" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
           </div>
 
-          <div className="absolute bottom-20 left-20">
-            <div className="right-line w-12 h-[1px] mb-3 origin-left" style={{ backgroundColor: `${currentColor}30` }} />
-            <div className="right-line w-20 h-[1px] origin-left" style={{ backgroundColor: `${currentColor}50` }} />
+          <div className="hidden lg:block absolute bottom-10 sm:bottom-16 lg:bottom-20 left-8 sm:left-12 lg:left-20">
+            <div className="right-line h-[1px] mb-3 origin-left" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
+            <div className="right-line h-[1px] origin-left" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
           </div>
 
+          {/* Selected project info - visible on mobile too */}
           {activeProject && (
-            <div className="absolute bottom-20 right-20 text-right">
-              <p className="text-white/30 mb-1" style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: "11px", letterSpacing: "0.2em" }}>
+            <div className="absolute bottom-4 sm:bottom-6 lg:bottom-10 sm:bottom-16 lg:bottom-20 right-4 sm:right-6 lg:right-8 sm:right-12 lg:right-20 text-right">
+              <p className="text-white/30 mb-1" style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: "clamp(9px, 1vw, 11px)", letterSpacing: "0.2em" }}>
                 SELECTED
               </p>
-              <p style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: "24px", color: currentColor, letterSpacing: "-0.5px" }}>
+              <p style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: "clamp(14px, 3vw, 24px)", color: currentColor, letterSpacing: "-0.5px" }}>
                 {activeProject.name}
               </p>
             </div>
           )}
 
+          {/* Large number - visible on mobile but smaller */}
           <div
-            className="absolute top-1/2 right-16 -translate-y-1/2 pointer-events-none transition-opacity duration-300"
+            className="absolute top-1/2 left-1/2 lg:left-auto lg:right-8 sm:lg:right-12 lg:right-16 -translate-x-1/2 lg:translate-x-0 -translate-y-1/2 pointer-events-none transition-opacity duration-300"
             style={{
               fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
               fontWeight: 900,
-              fontSize: "200px",
+              fontSize: "clamp(60px, 15vw, 200px)",
               color: `${currentColor}08`,
               lineHeight: 1,
               opacity: hoveredIndex !== null ? 1 : 0.3,
@@ -831,20 +1028,20 @@ export default function WhatWeDoPage() {
       {isDetailOpen && selectedProject && (
         <div
           ref={detailRef}
-          className="fixed inset-0 z-50 bg-[#0a0a0a]"
+          className="fixed inset-0 z-50 bg-[#0a0a0a] w-full h-full"
           style={{ opacity: 0 }}
         >
           {/* Top Navigation Bar - Black strip */}
           <div className="detail-nav-bar fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a] border-b border-white/10">
-            <div className="grid grid-cols-3 items-center px-8 lg:px-12 py-5 lg:py-6">
+            <div className="grid grid-cols-3 items-center px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 lg:py-6 gap-2 sm:gap-4">
               {/* CLOSE - Left */}
               <button
                 onClick={closeProjectDetail}
-                className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase justify-self-start"
+                className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase justify-self-start text-left"
                 style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: "clamp(18px, 2vw, 24px)",
+                  fontSize: "clamp(14px, 2vw, 24px)",
                   letterSpacing: "0.05em",
                 }}
               >
@@ -852,14 +1049,14 @@ export default function WhatWeDoPage() {
               </button>
 
               {/* PREV & NEXT - Center */}
-              <div className="flex items-center justify-center gap-10 lg:gap-14">
+              <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-10 lg:gap-14">
                 <button
                   onClick={() => navigateProject('prev')}
                   className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(18px, 2vw, 24px)",
+                    fontSize: "clamp(14px, 2vw, 24px)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -871,7 +1068,7 @@ export default function WhatWeDoPage() {
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(18px, 2vw, 24px)",
+                    fontSize: "clamp(14px, 2vw, 24px)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -884,160 +1081,575 @@ export default function WhatWeDoPage() {
             </div>
           </div>
 
-          {/* Split Content */}
-          <div className="flex h-full">
-            {/* Left Side - Fixed Text Content */}
-            <div className="w-full lg:w-[45%] h-full flex flex-col px-8 lg:px-12 xl:px-20 pt-32 lg:pt-40 overflow-y-auto scrollbar-hide">
-              {/* Year & Category */}
-              <div className="detail-meta mb-4 text-center lg:text-left">
-                <span
-                  className="text-white/50"
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: "12px",
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  {selectedProject.year}
-                </span>
-                <span className="text-white/30 mx-3">—</span>
-                <span
-                  className="text-white/50"
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: "12px",
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  {selectedProject.category}
-                </span>
+          {/* Single Column Scrollable Content */}
+          <div className="h-full w-full overflow-y-auto scrollbar-hide">
+            <div className="w-full mx-auto">
+
+              {/* Hero Section - Modern Full-Width Design */}
+              <div className="relative min-h-screen flex flex-col justify-center py-32 sm:py-40">
+                {/* Background Image with Overlay */}
+                {selectedProject.images[0] && (
+                  <div className="absolute inset-0 z-0">
+                    <Image
+                      src={selectedProject.images[0]}
+                      alt={`${selectedProject.name} - Hero`}
+                      fill
+                      className="object-cover"
+                      sizes="100vw"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/80 to-[#0a0a0a]" />
+                  </div>
+                )}
+
+                {/* Content - Pushed from Left Edge */}
+                <div className="relative z-10 w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                  <div className="mb-6 sm:mb-8">
+                    <span
+                      className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer"
+                      style={{
+                        fontFamily: '"American Grotesk", Arial, sans-serif',
+                        fontSize: "clamp(11px, 1.1vw, 13px)",
+                        fontWeight: 500,
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                        padding: '16px 28px',
+                        color: 'white'
+                      }}
+                    >
+                      {selectedProject.year} — {selectedProject.category}
+                    </span>
+                  </div>
+
+                  <h1
+                    className="detail-title mb-8 sm:mb-10 transition-all duration-1200 max-w-6xl"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "clamp(48px, 8vw, 160px)",
+                      lineHeight: 1,
+                      letterSpacing: "clamp(-3px, -0.5vw, -6px)",
+                      color: "white",
+                      textShadow: "0 4px 40px rgba(0,0,0,0.5)",
+                    }}
+                  >
+                    {selectedProject.name}
+                  </h1>
+
+                  <p
+                    className="detail-description max-w-4xl text-white/90 mb-12 sm:mb-16 transition-all duration-1200"
+                    style={{
+                      fontFamily: '"American Grotesk", Arial, sans-serif',
+                      fontSize: "clamp(18px, 2vw, 32px)",
+                      lineHeight: 1.5,
+                      fontWeight: 400,
+                      textShadow: "0 2px 20px rgba(0,0,0,0.5)",
+                    }}
+                  >
+                    {selectedProject.description}
+                  </p>
+
+                  {/* Services Tags - Full Size Buttons */}
+                  <div className="flex flex-wrap gap-4 sm:gap-5">
+                    {selectedProject.services.slice(0, 4).map((service, index) => (
+                      <span
+                        key={index}
+                        className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer whitespace-nowrap"
+                        style={{
+                          color: "white",
+                          fontFamily: '"American Grotesk", Arial, sans-serif',
+                          fontSize: "clamp(12px, 1.2vw, 14px)",
+                          fontWeight: 500,
+                          letterSpacing: '0.1em',
+                          textTransform: 'uppercase',
+                          padding: '16px 28px'
+                        }}
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Scroll Indicator */}
+                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-white/40 to-transparent animate-pulse" />
+                    <p
+                      className="text-white/40 uppercase tracking-[0.2em] text-xs"
+                      style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
+                    >
+                      Scroll
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              {/* Project Name */}
-              <h1
-                className="detail-title text-center lg:text-left mb-8"
-                style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontWeight: 900,
-                  fontSize: "clamp(50px, 12vw, 160px)",
-                  lineHeight: 0.85,
-                  letterSpacing: "-4px",
-                  color: "white",
-                }}
-              >
-                {selectedProject.name}
-              </h1>
-
-              {/* Description */}
-              <p
-                className="detail-description text-white/80 max-w-lg text-center lg:text-left mx-auto lg:mx-0 font-medium"
-                style={{
-                  fontFamily: '"American Grotesk", Arial, sans-serif',
-                  fontSize: "16px",
-                  lineHeight: 1.6,
-                  letterSpacing: "0.01em",
-                }}
-              >
-                {selectedProject.description}
-              </p>
-
-              {/* Stats */}
+              {/* Stats Section - Modern Centered Design */}
               {selectedProject.stats && (
-                <div className="detail-stats mt-12 border-t border-b border-white/10 py-8">
-                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-8">
-                    {selectedProject.stats.map((stat, i) => (
-                      <div key={i} className="text-center lg:text-left">
-                        <p className="text-4xl lg:text-5xl font-bold text-white mb-2" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif' }}>{stat.value}</p>
-                        <p className="text-xs text-white/50 uppercase tracking-widest">{stat.label}</p>
-                      </div>
-                    ))}
+                <div className="detail-stats py-24 sm:py-36 bg-gradient-to-b from-[#0a0a0a] via-[#0E1623] to-[#0a0a0a]" style={{ marginBottom: 'clamp(120px, 15vw, 280px)' }}>
+                  <div className="w-full px-6 sm:px-12 lg:px-16 flex flex-col items-center">
+                    <h2
+                      className="text-white/40 uppercase tracking-[0.3em] mb-16 sm:mb-24 text-center transition-all duration-700"
+                      style={{
+                        fontFamily: '"American Grotesk", Arial, sans-serif',
+                        fontSize: "clamp(12px, 1.5vw, 16px)",
+                        fontWeight: 600,
+                      }}
+                    >
+                      Impact & Results
+                    </h2>
+                    <div 
+                      className="grid gap-6 sm:gap-8 lg:gap-10 justify-center w-full max-w-6xl"
+                      style={{
+                        gridTemplateColumns: `repeat(${Math.min(selectedProject.stats.length, 4)}, minmax(180px, 280px))`,
+                      }}
+                    >
+                      {selectedProject.stats.map((stat, i) => (
+                        <div
+                          key={i}
+                          className="text-center py-12 sm:py-16 px-8 sm:px-12 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group"
+                        >
+                          <p
+                            className="font-bold mb-4 sm:mb-6 group-hover:scale-105 transition-transform duration-500"
+                            style={{
+                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                              fontSize: 'clamp(56px, 8vw, 100px)',
+                              color: selectedProject.color,
+                              lineHeight: 0.9,
+                              letterSpacing: '-0.02em',
+                            }}
+                          >
+                            {stat.value}
+                          </p>
+                          <p
+                            className="text-white/70 uppercase tracking-[0.2em]"
+                            style={{
+                              fontFamily: '"American Grotesk", Arial, sans-serif',
+                              fontSize: 'clamp(12px, 1.2vw, 16px)',
+                              fontWeight: 500,
+                              lineHeight: 1.4,
+                            }}
+                          >
+                            {stat.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
 
-              {/* Full Details: Ask, Response, Result */}
-              <div className="detail-full-content mt-12 space-y-10 pb-16">
-                <div className="bg-white/5 rounded-lg p-6 lg:p-8">
-                  <h3 className="text-white text-lg font-bold uppercase mb-4 flex items-center gap-3" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', letterSpacing: '0.1em' }}>
-                    <span className="w-3 h-3 rounded-full bg-[#FF4136]"></span>
-                    The Ask
-                  </h3>
-                  <p className="text-white/70 text-sm leading-relaxed">{selectedProject.details.ask}</p>
-                </div>
-                <div className="bg-white/5 rounded-lg p-6 lg:p-8">
-                  <h3 className="text-white text-lg font-bold uppercase mb-4 flex items-center gap-3" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', letterSpacing: '0.1em' }}>
-                    <span className="w-3 h-3 rounded-full bg-[#0074D9]"></span>
-                    The Response
-                  </h3>
-                  <p className="text-white/70 text-sm leading-relaxed">{selectedProject.details.response}</p>
-                </div>
-                <div className="bg-white/5 rounded-lg p-6 lg:p-8">
-                  <h3 className="text-white text-lg font-bold uppercase mb-4 flex items-center gap-3" style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', letterSpacing: '0.1em' }}>
-                    <span className="w-3 h-3 rounded-full bg-[#2ECC40]"></span>
-                    The Result
-                  </h3>
-                  <p className="text-white/70 text-sm leading-relaxed">{selectedProject.details.result}</p>
-                </div>
-              </div>
+              {/* Content Sections with Interspersed Images */}
+              <div className="pb-20 sm:pb-32" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(100px, 12vw, 200px)' }}>
 
-              {/* Services */}
-              <div className="detail-services mt-auto pb-10 border-t border-white/10 pt-6">
-                <p
-                  className="text-white/40 uppercase tracking-widest mb-2"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontSize: "12px",
-                    fontWeight: 700,
-                  }}
-                >
-                  STACK
-                </p>
-                <p
-                  className="text-white/80"
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: "14px",
-                  }}
-                >
-                  {selectedProject.services.join(' / ')}
-                </p>
-              </div>
-            </div>
-
-            {/* Right Side - Scrollable Images */}
-            <div className="hidden lg:block w-[55%] h-full overflow-y-auto scrollbar-hide" style={{ perspective: "1000px" }}>
-              <div className="pt-32 pb-24 px-8 space-y-8">
-                {selectedProject.images.map((image, index) => (
-                  <div
-                    key={index}
-                    className="detail-image relative w-full overflow-hidden"
-                    style={{
-                      aspectRatio: "16/10",
-                      transformStyle: "preserve-3d",
-                    }}
-                  >
-                    {/* Sharp corners - no border radius */}
-                    <Image
-                      src={image}
-                      alt={`${selectedProject.name} - Image ${index + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="55vw"
-                    />
-                    {/* Subtle shadow */}
-                    <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.05)",
-                      }}
-                    />
+                {/* The Challenge */}
+                <section className="detail-section w-full">
+                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
+                      <div className="lg:col-span-5 order-2 lg:order-1">
+                        <div className="mb-8 sm:mb-10">
+                          <div
+                            className="w-12 h-[2px] mb-6 transition-all duration-700"
+                            style={{ backgroundColor: selectedProject.color }}
+                          />
+                          <h2
+                            className="text-white uppercase mb-6"
+                            style={{
+                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                              fontWeight: 900,
+                              fontSize: "clamp(28px, 4vw, 56px)",
+                              letterSpacing: "0.05em",
+                              lineHeight: 1.1,
+                            }}
+                          >
+                            The Challenge
+                          </h2>
+                        </div>
+                        <p
+                          className="text-white/70 leading-relaxed"
+                          style={{
+                            fontFamily: '"American Grotesk", Arial, sans-serif',
+                            fontSize: "clamp(16px, 1.8vw, 20px)",
+                            lineHeight: 1.8,
+                            fontWeight: 400,
+                          }}
+                        >
+                          {selectedProject.details.ask}
+                        </p>
+                      </div>
+                      {selectedProject.images[1] && (
+                        <div className="lg:col-span-7 order-1 lg:order-2 mb-16 lg:mb-0">
+                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
+                            <Image
+                              src={selectedProject.images[1]}
+                              alt={`${selectedProject.name} - Challenge`}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              sizes="(max-width: 1024px) 100vw, 60vw"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                ))}
+                </section>
+
+                {/* Our Approach */}
+                <section className="detail-section w-full">
+                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
+                      {selectedProject.images[2] && (
+                        <div className="lg:col-span-7 order-1 mb-16 lg:mb-0">
+                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
+                            <Image
+                              src={selectedProject.images[2]}
+                              alt={`${selectedProject.name} - Approach`}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              sizes="(max-width: 1024px) 100vw, 60vw"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                          </div>
+                        </div>
+                      )}
+                      <div className="lg:col-span-5 order-2">
+                        <div className="mb-8 sm:mb-10">
+                          <div
+                            className="w-12 h-[2px] mb-6 transition-all duration-700"
+                            style={{ backgroundColor: selectedProject.color }}
+                          />
+                          <h2
+                            className="text-white uppercase mb-6"
+                            style={{
+                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                              fontWeight: 900,
+                              fontSize: "clamp(28px, 4vw, 56px)",
+                              letterSpacing: "0.05em",
+                              lineHeight: 1.1,
+                            }}
+                          >
+                            Our Approach
+                          </h2>
+                        </div>
+                        <p
+                          className="text-white/70 leading-relaxed"
+                          style={{
+                            fontFamily: '"American Grotesk", Arial, sans-serif',
+                            fontSize: "clamp(16px, 1.8vw, 20px)",
+                            lineHeight: 1.8,
+                            fontWeight: 400,
+                          }}
+                        >
+                          {selectedProject.details.response}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* The Impact */}
+                <section className="detail-section w-full">
+                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
+                      <div className="lg:col-span-5 order-2 lg:order-1">
+                        <div className="mb-8 sm:mb-10">
+                          <div
+                            className="w-12 h-[2px] mb-6 transition-all duration-700"
+                            style={{ backgroundColor: selectedProject.color }}
+                          />
+                          <h2
+                            className="text-white uppercase mb-6"
+                            style={{
+                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                              fontWeight: 900,
+                              fontSize: "clamp(28px, 4vw, 56px)",
+                              letterSpacing: "0.05em",
+                              lineHeight: 1.1,
+                            }}
+                          >
+                            The Impact
+                          </h2>
+                        </div>
+                        <p
+                          className="text-white/70 leading-relaxed"
+                          style={{
+                            fontFamily: '"American Grotesk", Arial, sans-serif',
+                            fontSize: "clamp(16px, 1.8vw, 20px)",
+                            lineHeight: 1.8,
+                            fontWeight: 400,
+                          }}
+                        >
+                          {selectedProject.details.result}
+                        </p>
+                      </div>
+                      {selectedProject.images[3] && (
+                        <div className="lg:col-span-7 order-1 lg:order-2 mb-16 lg:mb-0">
+                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
+                            <Image
+                              src={selectedProject.images[3]}
+                              alt={`${selectedProject.name} - Impact`}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              sizes="(max-width: 1024px) 100vw, 60vw"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </section>
+
+                {/* Image Gallery - Modern Grid */}
+                {selectedProject.images.length > 4 && (
+                  <section className="detail-section w-full">
+                    <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                      <div className="mb-12 sm:mb-16">
+                        <div
+                          className="w-12 h-[2px] mb-6"
+                          style={{ backgroundColor: selectedProject.color }}
+                        />
+                        <h2
+                          className="text-white uppercase"
+                          style={{
+                            fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                            fontWeight: 900,
+                            fontSize: "clamp(28px, 4vw, 56px)",
+                            letterSpacing: "0.05em",
+                            lineHeight: 1.1,
+                          }}
+                        >
+                          Visual Gallery
+                        </h2>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 lg:gap-16">
+                        {selectedProject.images.slice(4).map((image, index) => (
+                          <div
+                            key={index}
+                            className="relative w-full group cursor-pointer rounded-2xl overflow-hidden shadow-2xl"
+                            style={{ aspectRatio: "4/3" }}
+                          >
+                            <Image
+                              src={image}
+                              alt={`${selectedProject.name} - Gallery ${index + 1}`}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-110"
+                              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* Activity Galleries - Horizontal Scrolling Sections */}
+                {selectedProject.galleries && selectedProject.galleries.length > 0 && (
+                  <section className="detail-section w-full">
+                    {/* Section Header */}
+                    <div className="w-full mb-16 sm:mb-20" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                      <div className="mb-8">
+                        <div
+                          className="w-16 h-[3px] mb-8"
+                          style={{ backgroundColor: selectedProject.color }}
+                        />
+                        <h2
+                          className="text-white uppercase mb-4"
+                          style={{
+                            fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                            fontWeight: 900,
+                            fontSize: "clamp(36px, 5vw, 72px)",
+                            letterSpacing: "0.02em",
+                            lineHeight: 1,
+                          }}
+                        >
+                          Project Activities
+                        </h2>
+                        <p
+                          className="text-white/50 max-w-2xl"
+                          style={{
+                            fontFamily: '"American Grotesk", Arial, sans-serif',
+                            fontSize: "clamp(16px, 1.5vw, 20px)",
+                            lineHeight: 1.6,
+                          }}
+                        >
+                          A visual journey through the key moments and milestones of this campaign.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Gallery Sections */}
+                    {selectedProject.galleries.map((gallery, galleryIndex) => (
+                      <div key={galleryIndex} className="mb-40 sm:mb-52">
+                        {/* Gallery Header */}
+                        <div className="w-full mb-24 sm:mb-32" style={{ paddingLeft: 'clamp(40px, 6vw, 120px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                          <div className="flex items-end justify-between border-b border-white/10 pb-10">
+                            <div>
+                              <span
+                                className="text-white/40 uppercase tracking-[0.3em] text-sm mb-4 block"
+                                style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontWeight: 600 }}
+                              >
+                                {String(galleryIndex + 1).padStart(2, '0')}
+                              </span>
+                              <h3
+                                className="text-white uppercase mb-4"
+                                style={{
+                                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                                  fontWeight: 900,
+                                  fontSize: "clamp(28px, 4vw, 48px)",
+                                  letterSpacing: "0.03em",
+                                  lineHeight: 1,
+                                }}
+                              >
+                                {gallery.title}
+                              </h3>
+                              {gallery.description && (
+                                <p
+                                  className="text-white/60 max-w-xl"
+                                  style={{
+                                    fontFamily: '"American Grotesk", Arial, sans-serif',
+                                    fontSize: "clamp(14px, 1.3vw, 18px)",
+                                    lineHeight: 1.7,
+                                  }}
+                                >
+                                  {gallery.description}
+                                </p>
+                              )}
+                            </div>
+                            <span
+                              className="text-white/10 hidden sm:block"
+                              style={{
+                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                                fontWeight: 900,
+                                fontSize: "clamp(80px, 10vw, 140px)",
+                                lineHeight: 0.8,
+                              }}
+                            >
+                              {String(galleryIndex + 1).padStart(2, '0')}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Horizontal Scrolling Gallery */}
+                        <div
+                          className="flex gap-8 overflow-x-auto pb-8 scrollbar-hide cursor-grab active:cursor-grabbing"
+                          style={{
+                            paddingLeft: 'clamp(80px, 12vw, 240px)',
+                            paddingRight: 'clamp(60px, 8vw, 160px)',
+                            scrollSnapType: 'x mandatory',
+                          }}
+                        >
+                          {gallery.images.map((image, imageIndex) => (
+                            <div
+                              key={imageIndex}
+                              className="flex-shrink-0 group relative overflow-hidden rounded-xl shadow-2xl"
+                              style={{
+                                width: 'clamp(300px, 35vw, 500px)',
+                                aspectRatio: '4/3',
+                                scrollSnapAlign: 'start',
+                              }}
+                            >
+                              <Image
+                                src={image}
+                                alt={`${gallery.title} - Image ${imageIndex + 1}`}
+                                fill
+                                className="object-cover transition-all duration-700 group-hover:scale-110"
+                                sizes="(max-width: 768px) 300px, 35vw"
+                              />
+                              {/* Overlay on hover */}
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
+                              {/* Image number */}
+                              <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                                <span
+                                  className="text-white/80"
+                                  style={{
+                                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                                    fontWeight: 700,
+                                    fontSize: "clamp(12px, 1.5vw, 16px)",
+                                    letterSpacing: "0.1em",
+                                  }}
+                                >
+                                  {String(imageIndex + 1).padStart(2, '0')} / {String(gallery.images.length).padStart(2, '0')}
+                                </span>
+                              </div>
+                              {/* Color accent line */}
+                              <div
+                                className="absolute bottom-0 left-0 right-0 h-1 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"
+                                style={{ backgroundColor: selectedProject.color }}
+                              />
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Scroll hint */}
+                        <div className="w-full mt-6 flex justify-center">
+                          <div className="flex items-center gap-3 text-white/30">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M5 12H19M12 5L19 12L12 19" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            <span
+                              className="uppercase tracking-[0.2em] text-xs"
+                              style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
+                            >
+                              Drag to explore
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </section>
+                )}
+
+                {/* Services - Modern Full-Width Section */}
+                <section className="detail-section w-full pt-20 sm:pt-32">
+                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
+                    <div className="border-t border-white/10 pt-16 sm:pt-20">
+                      <h2
+                        className="text-white/40 uppercase tracking-[0.3em] mb-12 sm:mb-16"
+                        style={{
+                          fontFamily: '"American Grotesk", Arial, sans-serif',
+                          fontSize: "clamp(11px, 1.2vw, 14px)",
+                          fontWeight: 600,
+                        }}
+                      >
+                        Services Delivered
+                      </h2>
+                      <div className="flex flex-wrap gap-4 sm:gap-5">
+                        {selectedProject.services.map((service, index) => (
+                          <span
+                            key={index}
+                            className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer whitespace-nowrap"
+                            style={{
+                              color: "white",
+                              fontFamily: '"American Grotesk", Arial, sans-serif',
+                              fontSize: "clamp(12px, 1.2vw, 14px)",
+                              fontWeight: 500,
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                              padding: '16px 28px'
+                            }}
+                          >
+                            {service}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
               </div>
             </div>
           </div>
         </div>
       )}
+      </div>
+
+      {/* Sticky Footer - Hidden when detail overlay is open */}
+      {!isDetailOpen && <StickyFooter />}
     </div>
   );
 }
+ 

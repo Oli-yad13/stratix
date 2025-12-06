@@ -2,7 +2,13 @@
 
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ProjectStats {
     label: string;
@@ -19,6 +25,7 @@ interface Project {
     year: string;
     location: string;
     size: 'small' | 'medium' | 'large';
+    gridArea?: string;
     details: {
         ask: string;
         response: string;
@@ -38,6 +45,7 @@ const projects: Project[] = [
         year: "2024",
         location: "Africa",
         size: "large",
+        gridArea: "1 / 1 / 3 / 2",
         details: {
             ask: "PFL Africa engaged STRATIX as they prepared to enter the African market with a full-season series of events. Their plan included hosting fights in Cape Town, Johannesburg, Rwanda, and later Benin for the finals. They asked STRATIX to drive ticket sales across these markets and to provide creative and post-production support for all marketing, broadcast, and promotional materials.",
             response: "STRATIX executed a targeted advertising strategy across each market, beginning with broad awareness campaigns and moving into conversion-focused campaigns as fight week approached. This approach consistently drove strong demand and contributed to selling out arenas in every location. Beyond marketing, STRATIX supported PFL’s creative needs by producing post-production materials for TV, radio, digital channels, and out-of-home placements. The team also designed arena visuals for fight week and travelled on-site to each city to provide live production, post-production, and real-time content support, including going live on TikTok during events.",
@@ -195,7 +203,7 @@ const projects: Project[] = [
         title: "RADIANCE FEST",
         category: "Beauty & Wellness Festival",
         description: "Ethiopia's premier celebration of beauty and wellness.",
-        src: "/images/hero-gen-3.png",
+        src: "/RADIANCE/post 14-1-01.jpg",
         year: "2025",
         location: "Ethiopia",
         size: "small",
@@ -231,7 +239,7 @@ const projects: Project[] = [
         title: "PULA",
         category: "Agricultural Insurance",
         description: "Expanding agricultural insurance reach in Ethiopia.",
-        src: "/Copy of Copy of STRATIX Profile 3.3 Working filw/67.jpg",
+        src: "/WhatsApp Image 2025-07-25 at 12.19.55 PM (1).jpeg",
         year: "2024",
         location: "Ethiopia",
         size: "medium",
@@ -397,7 +405,7 @@ const projects: Project[] = [
 
 const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: Project; isOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    
+
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden';
@@ -424,7 +432,7 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
             >
                 {/* Full screen dark background */}
                 <div className="absolute inset-0 bg-black" />
-                
+
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -496,7 +504,7 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                                 <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 mb-16">
                                     {project.stats.map((stat, index) => (
                                         <div key={index} className="text-center">
-                                            <p 
+                                            <p
                                                 className="text-3xl md:text-4xl font-black text-white mb-1"
                                                 style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
                                             >
@@ -575,6 +583,56 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
     );
 };
 
+// Bento Grid Card for Off+Brand style
+const BentoCard = ({ project, onClick, className = '' }: { project: Project; onClick: () => void; className?: string }) => {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className={`group relative overflow-hidden rounded-2xl cursor-pointer ${className}`}
+            onClick={onClick}
+        >
+            {/* Background Image */}
+            <Image
+                src={project.src}
+                alt={project.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-300" />
+
+            {/* Content - Positioned bottom-right with more spacing */}
+            <div className="absolute bottom-8 right-8 md:bottom-12 md:right-12 flex items-end gap-4">
+                <h3
+                    className="text-white text-base md:text-lg lg:text-xl font-black uppercase tracking-wide leading-tight text-right"
+                    style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                >
+                    {project.title}
+                </h3>
+
+                {/* Plus Icon */}
+                <div className="w-10 h-10 flex items-center justify-center text-white opacity-70 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            {/* Decorative line elements (like Off+Brand) */}
+            <div className="absolute inset-0 pointer-events-none opacity-10">
+                <svg className="w-full h-full" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="200" cy="400" r="300" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-white/30" />
+                    <circle cx="200" cy="400" r="350" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-white/20" />
+                </svg>
+            </div>
+        </motion.div>
+    );
+};
+
 const ProjectCard = ({ project, onClick }: { project: Project; onClick: () => void }) => {
     const getImageHeight = () => {
         switch (project.size) {
@@ -650,109 +708,304 @@ const ProjectCard = ({ project, onClick }: { project: Project; onClick: () => vo
 
 export default function WorkShowcase() {
     const containerRef = useRef(null);
+    const gridRef = useRef(null);
+    const router = useRouter();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ['start start', 'end start']
     });
 
-    const logoY = useTransform(scrollYProgress, [0, 1], [0, 300]);
-    const logoOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.15, 0.1, 0.05]);
+    // Featured projects for the bento grid (first 8)
+    const featuredProjects = projects.slice(0, 8);
+
+    // GSAP animations inspired by Off+Brand
+    useGSAP(() => {
+        if (!gridRef.current) return;
+
+        const cards = gsap.utils.toArray('.bento-card');
+
+        // Set initial state - cards hidden
+        gsap.set(cards, {
+            opacity: 0,
+            scale: 0.85,
+            y: 80
+        });
+
+        // Random staggered fade-in - cards appear in random order
+        gsap.to(cards, {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            stagger: {
+                amount: 1.2,
+                from: 'random',
+                ease: 'power2.inOut'
+            },
+            scrollTrigger: {
+                trigger: gridRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // Two-phase scroll: Phase 1 - Rising convergence, Phase 2 - Normal scroll
+        cards.forEach((card: any, index: number) => {
+            const cardElement = card as HTMLElement;
+
+            // Staggered starting positions - creates wave effect
+            const startOffset = (index % 4) * 25; // 0, 25, 50, 75px pattern
+
+            // Set initial staggered position
+            gsap.set(cardElement, {
+                y: startOffset
+            });
+
+            // Phase 1: Rising animation - cards converge from staggered to aligned
+            gsap.fromTo(cardElement,
+                {
+                    y: startOffset // Start staggered
+                },
+                {
+                    y: 0, // All converge to 0 (aligned position)
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: gridRef.current,
+                        start: 'top 60%',
+                        end: 'top 20%',
+                        scrub: 1,
+                        onLeave: () => {
+                            // Phase 2: After convergence, disable animation - normal scroll
+                            ScrollTrigger.getById(cardElement.id)?.kill();
+                        }
+                    }
+                }
+            );
+
+            // Hover effect
+            cardElement.addEventListener('mouseenter', () => {
+                gsap.to(cardElement, {
+                    scale: 1.02,
+                    duration: 0.4,
+                    ease: 'power2.out'
+                });
+            });
+
+            cardElement.addEventListener('mouseleave', () => {
+                gsap.to(cardElement, {
+                    scale: 1,
+                    duration: 0.4,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Sidebar animations - set initial state then animate
+        gsap.set('.sidebar-logo', { opacity: 0, x: -50 });
+        gsap.to('.sidebar-logo', {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        gsap.set('.sidebar-featured', { opacity: 0, x: -30 });
+        gsap.to('.sidebar-featured', {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            delay: 0.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+    }, { scope: containerRef });
 
     return (
-        <section ref={containerRef} className="relative bg-[#F5F3EE] min-h-screen overflow-hidden">
-            {/* Interactive Glass Logo with Parallax */}
-            <motion.div
-                style={{ y: logoY, opacity: logoOpacity }}
-                className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vh] pointer-events-none z-0 transition-all duration-500 group"
-            >
-                <div className="relative w-full h-full backdrop-blur-sm bg-white/5 rounded-3xl border border-white/10 shadow-2xl">
-                    <Image
-                        src="/STRATIX_LOGO_BLACK_ON_WHITE.svg"
-                        alt="Stratix Logo"
-                        fill
-                        className="object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
-                    />
-                </div>
-            </motion.div>
+        <section ref={containerRef} className="relative bg-[#FAFAFA] overflow-hidden pt-16 md:pt-24 lg:pt-32 pb-48 md:pb-64 lg:pb-80">
+            {/* Decorative curved lines background */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <svg className="absolute w-full h-full opacity-[0.03]" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="960" cy="1400" r="800" fill="none" stroke="#1a1a2e" strokeWidth="1" />
+                    <circle cx="960" cy="1400" r="900" fill="none" stroke="#1a1a2e" strokeWidth="1" />
+                    <circle cx="960" cy="1400" r="1000" fill="none" stroke="#1a1a2e" strokeWidth="1" />
+                    <circle cx="960" cy="1400" r="1100" fill="none" stroke="#1a1a2e" strokeWidth="1" />
+                </svg>
+            </div>
 
-            <div className="relative z-10">
-                {/* Refined Typographic Header */}
-                <div className="min-h-screen flex flex-col items-center justify-center px-6 py-20">
+            <div className="relative z-10 flex flex-col lg:flex-row">
+                {/* Left Sidebar - Sticky */}
+                <div className="lg:w-[420px] xl:w-[480px] lg:flex-shrink-0 py-8 lg:py-12 lg:sticky lg:top-0 lg:h-screen pr-6 px-6 lg:px-0" style={{ paddingLeft: 'clamp(48px, 6vw, 96px)' }}>
+                    {/* Logo */}
                     <motion.div
-                        initial={{ opacity: 0, y: 50 }}
+                        initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="max-w-5xl text-center"
+                        transition={{ duration: 0.6 }}
+                        className="mb-16 lg:mb-24 sidebar-logo"
+                    >
+                        <h2
+                            className="text-[#1a1a2e] text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none"
+                            style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                        >
+                            STRATIX<span className="text-[#FF6B35]">.</span>
+                        </h2>
+                    </motion.div>
+
+                    {/* Featured Work Section */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        className="space-y-6 sidebar-featured"
                     >
                         <p
-                            className="text-xl md:text-2xl font-medium uppercase tracking-wider mb-6 text-[#1a1a2e]/70"
+                            className="text-[#1a1a2e]/60 text-xs md:text-sm font-bold uppercase tracking-[0.2em]"
                             style={{ fontFamily: 'var(--font-american-grotesk)' }}
                         >
-                            WE CREATE AND AMPLIFY THE
+                            FEATURED WORK
                         </p>
 
-                        <h1
-                            className="text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8 text-[#1a1a2e]"
-                            style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                        {/* All Work Button */}
+                        <a
+                            href="/what-we-do"
+                            className="inline-flex items-center justify-center gap-3 border border-[#1a1a2e] rounded-lg bg-transparent hover:bg-[#1a1a2e] hover:text-white transition-all duration-300 group"
+                            style={{
+                                fontFamily: 'var(--font-american-grotesk)',
+                                fontSize: 'clamp(12px, 1.2vw, 14px)',
+                                fontWeight: 500,
+                                letterSpacing: '0.1em',
+                                textTransform: 'uppercase',
+                                padding: '16px 28px',
+                                color: '#1a1a2e'
+                            }}
                         >
-                            WORLD&apos;S MOST<br />
-                            TALKED-ABOUT
-                        </h1>
-
-                        <p
-                            className="text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-wide text-[#1a1a2e]"
-                            style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
-                        >
-                            BRANDS, DESTINATIONS + EXPERIENCES
-                        </p>
+                            <span>ALL WORK</span>
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                className="transition-transform duration-300 group-hover:translate-x-1"
+                            >
+                                <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
                     </motion.div>
                 </div>
 
-                {/* Masonry Projects Grid - Scattered Layout - COMMENTED OUT
-                <div className="px-4 md:px-8 lg:px-12 pb-32">
-                    <div className="w-full pr-4 md:pr-8 lg:pr-12">
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-12 md:mb-16">
-                            <div className="md:col-span-4 md:col-start-1">
-                                <ProjectCard project={projects[1]} onClick={() => setSelectedProject(projects[1])} />
-                            </div>
-                            <div className="md:col-span-7 md:col-start-6">
-                                <ProjectCard project={projects[0]} onClick={() => setSelectedProject(projects[0])} />
-                            </div>
-                        </div>
-                        <div className="max-w-[1600px] mx-auto">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                                {projects.slice(2).map((project) => (
-                                    <ProjectCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
-                                ))}
-                            </div>
-                        </div>
+                {/* Main Content - Bento Grid */}
+                <div className="flex-1 md:p-4 lg:p-6 lg:pr-10 pb-48 md:pb-64 lg:pb-96 mt-8 md:mt-0" style={{ paddingLeft: 'clamp(24px, 5vw, 32px)', paddingRight: 'clamp(24px, 5vw, 32px)', paddingTop: '24px' }}>
+                    {/* Bento Grid Layout */}
+                    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-3 lg:gap-4 auto-rows-[400px] lg:auto-rows-[480px]">
+                        {/* Large card - spans 2 rows */}
+                        <BentoCard
+                            project={featuredProjects[0]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[0].id}`)}
+                            className="md:row-span-2 h-full bento-card"
+                        />
+
+                        {/* Medium card */}
+                        <BentoCard
+                            project={featuredProjects[1]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[1].id}`)}
+                            className="h-full bento-card"
+                        />
+
+                        {/* Small card */}
+                        <BentoCard
+                            project={featuredProjects[2]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[2].id}`)}
+                            className="h-full bento-card"
+                        />
+
+                        {/* Large horizontal card - spans 2 columns */}
+                        <BentoCard
+                            project={featuredProjects[3]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[3].id}`)}
+                            className="md:col-span-2 h-full bento-card"
+                        />
+
+                        {/* RADIANCE FEST - row-span-2 */}
+                        <BentoCard
+                            project={featuredProjects[4]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[4].id}`)}
+                            className="h-full md:row-span-2 bento-card"
+                        />
+
+                        {/* PULA */}
+                        <BentoCard
+                            project={featuredProjects[5]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[5].id}`)}
+                            className="h-full bento-card"
+                        />
+
+                        {/* ETHIOPIA */}
+                        <BentoCard
+                            project={featuredProjects[6]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[6].id}`)}
+                            className="h-full bento-card"
+                        />
+
+                        {/* DEREJA */}
+                        <BentoCard
+                            project={featuredProjects[7]}
+                            onClick={() => router.push(`/what-we-do#${featuredProjects[7].id}`)}
+                            className="h-full bento-card"
+                        />
+
+                        {/* Tagline Text Card - on the right of DEREJA, centered between DEREJA and edge */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="h-full bg-[#FAFAFA] rounded-2xl p-8 flex flex-col justify-center bento-card"
+                            style={{ marginLeft: 'clamp(16px, 3vw, 48px)' }}
+                        >
+                            <p
+                                className="text-[#1a1a2e]/50 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3"
+                                style={{ fontFamily: 'var(--font-american-grotesk)' }}
+                            >
+                                WE CREATE AND AMPLIFY THE
+                            </p>
+
+                            <h2
+                                className="text-[#1a1a2e] text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight leading-[0.95]"
+                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                            >
+                                WORLD&apos;S MOST<br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B35] via-[#E85D04] to-[#DC2F02]">
+                                    TALKED-ABOUT
+                                </span>
+                            </h2>
+
+                            <p
+                                className="text-[#1a1a2e]/80 text-xs md:text-sm lg:text-base font-bold uppercase tracking-wide mt-3"
+                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
+                            >
+                                BRANDS, DESTINATIONS + EXPERIENCES
+                            </p>
+                        </motion.div>
                     </div>
+
+                    {/* Spacer to push footer down */}
+                    <div className="h-48 md:h-64 lg:h-96"></div>
                 </div>
-                */}
             </div>
 
-            {/* Project Modal */}
-            {selectedProject && (
-                <ProjectModal
-                    project={selectedProject}
-                    isOpen={!!selectedProject}
-                    onClose={() => setSelectedProject(null)}
-                    onPrev={() => {
-                        const currentIndex = projects.findIndex(p => p.id === selectedProject.id);
-                        if (currentIndex > 0) {
-                            setSelectedProject(projects[currentIndex - 1]);
-                        }
-                    }}
-                    onNext={() => {
-                        const currentIndex = projects.findIndex(p => p.id === selectedProject.id);
-                        if (currentIndex < projects.length - 1) {
-                            setSelectedProject(projects[currentIndex + 1]);
-                        }
-                    }}
-                />
-            )}
         </section>
     );
 }
