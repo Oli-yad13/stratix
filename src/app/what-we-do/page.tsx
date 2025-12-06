@@ -117,7 +117,7 @@ const projects: Project[] = [
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/52.png",
       "/ACS2/acs Welcome-01.jpg",
       "/ACS2/acs the national--01.jpg",
-      "/ACS2/acs opening day-01.jpg",
+      "/ACS2/acs opening day-01-v2.jpg",
       "/ACS2/acs day1 natural based solution-01.jpg",
       "/ACS2/acs happening now-01.jpg",
       "/ACS2/acs UNSTOPPABLE-01.jpg",

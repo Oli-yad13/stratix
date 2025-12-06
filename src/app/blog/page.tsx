@@ -38,7 +38,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "How we delivered end-to-end communications support for ACS2, generating 8.5 million impressions and 200% follower growth through strategic content and real-time coverage.",
     category: ["Digital", "Strategy"],
     slug: "africa-climate-summit-digital-strategy",
-    image: "/ACS2/acs opening day-01.jpg"
+    image: "/ACS2/acs opening day-01-v2.jpg"
   },
   {
     id: "3",

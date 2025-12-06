@@ -74,7 +74,7 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "How we delivered end-to-end communications support for ACS2, generating 8.5 million impressions and 200% follower growth through strategic content and real-time coverage.",
     category: ["Digital", "Strategy"],
     slug: "africa-climate-summit-digital-strategy",
-    image: "/ACS2/acs opening day-01.jpg",
+    image: "/ACS2/acs opening day-01-v2.jpg",
     content: {
       introduction: "The Second Africa Climate Summit (ACS2) brought together heads of state, climate experts, and stakeholders from across the continent to address Africa's most pressing environmental challenges. As the digital communications partner, STRATIX was responsible for creating and managing all content across the summit's official platforms—before, during, and after the event.",
       sections: [
