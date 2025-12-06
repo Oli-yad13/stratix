@@ -56,7 +56,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "How STRATIX activated three million farmers across 300 woredas in three months. A case study in large-scale field marketing and community engagement.",
     category: ["Campaigns", "Strategy"],
     slug: "grassroots-marketing-ethiopian-farmers",
-    image: "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.23 PM (5).jpeg"
+    image: "/Ethiopia-Marketing-Activity-Album/Field Visit/WhatsApp Image 2025-07-25 at 12.00.23 PM (5).jpeg"
   },
   {
     id: "5",
@@ -92,7 +92,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "Practical lessons from activating thousands of farmers across Ethiopia. What works in rural marketing, from training agents to measuring impact.",
     category: ["Campaigns"],
     slug: "rural-activation-scale-field-marketing",
-    image: "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.40 PM (15).jpeg"
+    image: "/Ethiopia-Marketing-Activity-Album/Field Visit/WhatsApp Image 2025-07-25 at 12.57.40 PM (15).jpeg"
   }
 ];
 

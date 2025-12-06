@@ -200,80 +200,80 @@ const projects: Project[] = [
       { label: "Regions", value: "2" }
     ],
     images: [
-      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_1_2025-07-03_16-32-29.jpg",
-      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (1).jpeg",
-      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.47 PM.jpeg",
-      "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM.jpeg"
+      "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-001.jpg",
+      "/Ethiopia-Marketing-Activity-Album/workshops/workshops-001.jpeg",
+      "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-001.jpeg",
+      "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-001.jpeg"
     ],
     galleries: [
       {
         title: "Consortium Launch",
         description: "Formal inauguration of the agricultural insurance consortium bringing together key industry players.",
         images: [
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_1_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_2_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_3_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_4_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_5_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_6_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_7_2025-07-03_16-32-29.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Consortium Launch Pictures/photo_8_2025-07-03_16-32-29.jpg"
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-001.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-019.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-028.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-036.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-044.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-052.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-060.jpg",
+          "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-068.jpg"
         ]
       },
       {
         title: "Farmer Sensitization",
         description: "Direct engagement with farming communities across Amhara and Tigray regions.",
         images: [
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.47 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.48 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.49 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.50 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.51 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.52 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.53 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Farmer sensitization event/WhatsApp Image 2025-07-04 at 5.33.54 PM.jpeg"
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-001.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-002.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-003.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-004.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-005.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-006.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-007.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-008.jpeg"
         ]
       },
       {
         title: "Training Workshops",
         description: "Capacity building sessions for marketing agents and local partners.",
         images: [
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (1).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (2).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/1 (3).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (1).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (2).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/2 (3).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/3 (1).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Workshop Pictures/3 (2).jpeg"
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-001.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-004.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-005.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-012.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-023.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-025.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-032.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/workshops/workshops-043.jpeg"
         ]
       },
       {
         title: "Board Meetings",
         description: "Strategic planning and stakeholder alignment sessions.",
         images: [
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0096.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0097.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0098.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0099.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0100.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0101.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0102.jpg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Board Meeting/IMG-20250726-WA0103.jpg"
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-001.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-002.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-003.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-004.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-005.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-006.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-007.jpg",
+          "/Ethiopia-Marketing-Activity-Album/board-meetings/board-meetings-008.jpg"
         ]
       },
       {
         title: "Field Visits",
         description: "On-the-ground documentation across farming communities in Amhara and Tigray.",
         images: [
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM.jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (1).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (2).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (3).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (4).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (5).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (6).jpeg",
-          "/Ethiopia Marketing Activity Album -20251203T114035Z-1-001/Ethiopia Marketing Activity Album/Field Visit/WhatsApp Image 2025-07-25 at 12.19.55 PM (7).jpeg"
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-001.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-002.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-003.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-004.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-005.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-006.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-007.jpeg",
+          "/Ethiopia-Marketing-Activity-Album/field-visit/field-visit-008.jpeg"
         ]
       },
       {
@@ -1653,3 +1653,4 @@ export default function WhatWeDoPage() {
   );
 }
  
+
