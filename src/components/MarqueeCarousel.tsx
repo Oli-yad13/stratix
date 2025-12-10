@@ -30,12 +30,12 @@ export default function MarqueeCarousel() {
             // We need to ensure we have enough content to scroll
             // The track contains [Img1, Img2, Img3, Img1, Img2, Img3]
 
-            gsap.to(track, {
-                xPercent: -50, // Move halfway (since we doubled the content)
-                ease: "none",
-                duration: 20,
-                repeat: -1,
-            });
+            // gsap.to(track, {
+            //     xPercent: -50, // Move halfway (since we doubled the content)
+            //     ease: "none",
+            //     duration: 20,
+            //     repeat: -1,
+            // });
 
             // 2. Expand on Scroll
             // Start with height 60vh (visible from home), expand to 100vh

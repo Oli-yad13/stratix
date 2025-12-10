@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect, memo } from "react";
 import Navbar from "@/components/Navbar";
 import StickyFooter from "@/components/StickyFooter";
 import Image from "next/image";
@@ -10,6 +10,70 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// Scramble Text Component
+const ScrambleText = memo(function ScrambleText({ text }: { text: string }) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const isAnimatingRef = useRef(false);
+  const widthRef = useRef<number | null>(null);
+  const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  // Capture width on first render
+  useEffect(() => {
+    if (containerRef.current && widthRef.current === null) {
+      widthRef.current = containerRef.current.offsetWidth;
+      containerRef.current.style.width = `${widthRef.current}px`;
+    }
+  }, []);
+
+  const handleMouseEnter = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isAnimatingRef.current || !textRef.current) return;
+    isAnimatingRef.current = true;
+    
+    let iteration = 0;
+    const maxIterations = 8;
+    const span = textRef.current;
+    const originalText = text;
+    
+    const interval = setInterval(() => {
+      const scrambled = originalText
+        .split("")
+        .map((char, index) => {
+          if (char === " ") return " ";
+          if (iteration >= maxIterations) return originalText[index];
+          return characters[Math.floor(Math.random() * characters.length)];
+        })
+        .join("");
+      
+      span.textContent = scrambled;
+      iteration++;
+      
+      if (iteration > maxIterations) {
+        clearInterval(interval);
+        span.textContent = originalText;
+        isAnimatingRef.current = false;
+      }
+    }, 35);
+  };
+
+  return (
+    <span
+      ref={containerRef}
+      onMouseEnter={handleMouseEnter}
+      className="text-[#1a1a2e] hover:text-[#1a1a2e] transition-colors duration-300 cursor-pointer"
+      style={{ 
+        display: 'inline-block',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        contain: 'layout style',
+      }}
+    >
+      <span ref={textRef}>{text}</span>
+    </span>
+  );
+});
 
 interface BlogPost {
   id: string;
@@ -366,67 +430,113 @@ export default function BlogPage() {
           </div>
 
           {/* Blog Grid */}
-          <div className="blog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 md:gap-y-20 lg:gap-y-24" style={{ paddingBottom: 'clamp(80px, 10vw, 160px)' }}>
+          <div className="blog-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20 md:gap-y-28 lg:gap-y-32" style={{ paddingBottom: 'clamp(80px, 10vw, 160px)' }}>
             {filteredPosts.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
                 className="blog-card group block"
               >
-                {/* Image */}
-                <div className="aspect-[4/3] relative overflow-hidden rounded-2xl mb-6">
+                {/* Image with Overlay Title */}
+                <div className="aspect-[4/3] relative overflow-hidden rounded-2xl mb-8">
                   <Image
                     src={post.image}
                     alt={post.title}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
+                  {/* Large Title Overlay on Image */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                    <h3
+                      className="text-white uppercase mb-0 group-hover:opacity-90 transition-opacity"
+                      style={{
+                        fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                        fontWeight: 900,
+                        fontSize: 'clamp(32px, 5vw, 72px)',
+                        lineHeight: '0.9',
+                        letterSpacing: '-1px',
+                        textShadow: '0 2px 20px rgba(0,0,0,0.5)',
+                        transform: 'translateY(0)',
+                        transition: 'transform 0.3s ease'
+                      }}
+                    >
+                      {post.title.split(':')[0].split('–')[0].trim()}
+                    </h3>
+                  </div>
                 </div>
 
-                {/* Date */}
-                <p
-                  className="mb-3"
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: 'clamp(11px, 1.1vw, 13px)',
-                    fontWeight: 500,
-                    letterSpacing: '1px',
-                    textTransform: 'uppercase',
-                    color: '#1a1a2e',
-                    opacity: 0.5
-                  }}
-                >
-                  {post.date}
-                </p>
+                {/* Content Below Image */}
+                <div className="space-y-6">
+                  {/* Date */}
+                  <p
+                    style={{
+                      fontFamily: '"American Grotesk", Arial, sans-serif',
+                      fontSize: 'clamp(12px, 1.2vw, 14px)',
+                      fontWeight: 500,
+                      letterSpacing: '1px',
+                      textTransform: 'uppercase',
+                      color: '#1a1a2e',
+                      opacity: 0.5,
+                      marginBottom: 'clamp(16px, 2vw, 24px)'
+                    }}
+                  >
+                    {post.date}
+                  </p>
 
-                {/* Title */}
-                <h3
-                  className="mb-4 group-hover:opacity-70 transition-opacity"
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontWeight: 400,
-                    fontSize: 'clamp(22px, 2.5vw, 32px)',
-                    lineHeight: '1.25',
-                    letterSpacing: '-0.01em',
-                    color: '#1a1a2e'
-                  }}
-                >
-                  {post.title}
-                </h3>
+                  {/* Title */}
+                  <h3
+                    className="group-hover:opacity-70 transition-opacity"
+                    style={{
+                      fontFamily: '"American Grotesk", Arial, sans-serif',
+                      fontWeight: 400,
+                      fontSize: 'clamp(24px, 3vw, 40px)',
+                      lineHeight: '1.2',
+                      letterSpacing: '-0.01em',
+                      color: '#1a1a2e',
+                      marginBottom: 'clamp(20px, 2.5vw, 32px)'
+                    }}
+                  >
+                    {post.title}
+                  </h3>
 
-                {/* Excerpt */}
-                <p
-                  style={{
-                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                    fontSize: 'clamp(15px, 1.6vw, 18px)',
-                    lineHeight: '1.6',
-                    color: '#1a1a2e',
-                    opacity: 0.7
-                  }}
-                >
-                  {post.excerpt}
-                </p>
+                  {/* Excerpt */}
+                  <p
+                    style={{
+                      fontFamily: '"American Grotesk", Arial, sans-serif',
+                      fontSize: 'clamp(16px, 1.8vw, 20px)',
+                      lineHeight: '1.7',
+                      color: '#1a1a2e',
+                      opacity: 0.7,
+                      marginBottom: 'clamp(24px, 3vw, 32px)'
+                    }}
+                  >
+                    {post.excerpt}
+                  </p>
+
+                  {/* Learn More Link */}
+                  <div className="inline-flex items-center gap-2 group-hover:gap-3 transition-all duration-300">
+                    <ScrambleText text="LEARN MORE" />
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="group-hover:translate-x-1 transition-transform duration-300"
+                    >
+                      <path
+                        d="M5 12H19M19 12L12 5M19 12L12 19"
+                        stroke="#1a1a2e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>

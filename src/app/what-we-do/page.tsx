@@ -6,8 +6,14 @@ import StickyFooter from "@/components/StickyFooter";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import HaosShowcase from "@/components/tech-solutions-hero-section";
+import { Component as RaycastBackground } from "@/components/raycast-animated-blue-background";
+import CampaignHeroBella from "@/components/campaign-hero-bella";
+import CampaignStorySection from "@/components/campaign-story-section";
+import CampaignImageGalleryNew from "@/components/campaign-image-gallery-new";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface ProjectStats {
   label: string;
@@ -766,6 +772,38 @@ export default function WhatWeDoPage() {
           },
           "-=0.4"
         );
+
+        // Animate number badges and content sections on scroll
+        setTimeout(() => {
+          // Animate number badges
+          gsap.from(".detail-number-badge", {
+            scale: 0,
+            rotation: -180,
+            duration: 0.8,
+            ease: "back.out(1.7)",
+            stagger: 0.15,
+            scrollTrigger: {
+              trigger: ".detail-section",
+              start: "top 85%",
+            }
+          });
+
+          // Animate content sections sliding in
+          const sections = gsap.utils.toArray(".detail-section") as HTMLElement[];
+          sections.forEach((section, index) => {
+            gsap.from(section, {
+              x: -100,
+              opacity: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 85%",
+                toggleActions: "play none none none"
+              }
+            });
+          });
+        }, 500);
       }
     });
   };
@@ -861,7 +899,7 @@ export default function WhatWeDoPage() {
 
       {/* Navbar */}
       <div className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 lg:px-6 pt-2 sm:pt-3 lg:pt-4">
-        <Navbar variant="dark" />
+        <Navbar variant="dark" backgroundColor="#0a0a0a" />
       </div>
 
       {/* Main content - Split screen */}
@@ -1031,9 +1069,53 @@ export default function WhatWeDoPage() {
           className="fixed inset-0 z-50 bg-[#0a0a0a] w-full h-full"
           style={{ opacity: 0 }}
         >
-          {/* Top Navigation Bar - Black strip */}
-          <div className="detail-nav-bar fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a] border-b border-white/10">
-            <div className="grid grid-cols-3 items-center px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 lg:py-6 gap-2 sm:gap-4">
+          {/* Top Navigation Bar - No border, blended */}
+          <div className="detail-nav-bar fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]">
+            {/* Mobile Layout */}
+            <div className="lg:hidden flex items-center justify-between px-4 py-4">
+              <button
+                onClick={closeProjectDetail}
+                className="text-white hover:text-white/70 transition-colors uppercase"
+                style={{
+                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                  fontWeight: 900,
+                  fontSize: "18px",
+                  letterSpacing: "0.05em",
+                }}
+              >
+                CLOSE
+              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => navigateProject('prev')}
+                  className="text-white hover:text-white/70 transition-colors uppercase"
+                  style={{
+                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                    fontWeight: 900,
+                    fontSize: "18px",
+                    letterSpacing: "0.05em",
+                  }}
+                >
+                  PREV
+                </button>
+                <span className="text-white/30">|</span>
+                <button
+                  onClick={() => navigateProject('next')}
+                  className="text-white hover:text-white/70 transition-colors uppercase"
+                  style={{
+                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                    fontWeight: 900,
+                    fontSize: "18px",
+                    letterSpacing: "0.05em",
+                  }}
+                >
+                  NEXT
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop Layout */}
+            <div className="hidden lg:grid grid-cols-3 items-center px-12 py-10 gap-4">
               {/* CLOSE - Left */}
               <button
                 onClick={closeProjectDetail}
@@ -1041,7 +1123,7 @@ export default function WhatWeDoPage() {
                 style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: "clamp(14px, 2vw, 24px)",
+                  fontSize: "clamp(18px, 2.5vw, 32px)",
                   letterSpacing: "0.05em",
                 }}
               >
@@ -1049,14 +1131,14 @@ export default function WhatWeDoPage() {
               </button>
 
               {/* PREV & NEXT - Center */}
-              <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-10 lg:gap-14">
+              <div className="flex items-center justify-center gap-16">
                 <button
                   onClick={() => navigateProject('prev')}
                   className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(14px, 2vw, 24px)",
+                    fontSize: "clamp(18px, 2.5vw, 32px)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -1068,7 +1150,7 @@ export default function WhatWeDoPage() {
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
-                    fontSize: "clamp(14px, 2vw, 24px)",
+                    fontSize: "clamp(18px, 2.5vw, 32px)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -1082,563 +1164,99 @@ export default function WhatWeDoPage() {
           </div>
 
           {/* Single Column Scrollable Content */}
-          <div className="h-full w-full overflow-y-auto scrollbar-hide">
-            <div className="w-full mx-auto">
+          <div className="h-full w-full overflow-y-auto scrollbar-hide bg-[#0a0a0a]">
+            <div className="w-full mx-auto bg-[#0a0a0a]">
 
-              {/* Hero Section - Modern Full-Width Design */}
-              <div className="relative min-h-screen flex flex-col justify-center py-32 sm:py-40">
-                {/* Background Image with Overlay */}
-                {selectedProject.images[0] && (
-                  <div className="absolute inset-0 z-0">
-                    <Image
-                      src={selectedProject.images[0]}
-                      alt={`${selectedProject.name} - Hero`}
-                      fill
-                      className="object-cover"
-                      sizes="100vw"
-                      priority
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/80 to-[#0a0a0a]" />
-                  </div>
-                )}
-
-                {/* Content - Pushed from Left Edge */}
-                <div className="relative z-10 w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                  <div className="mb-6 sm:mb-8">
-                    <span
-                      className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer"
-                      style={{
-                        fontFamily: '"American Grotesk", Arial, sans-serif',
-                        fontSize: "clamp(11px, 1.1vw, 13px)",
-                        fontWeight: 500,
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        padding: '16px 28px',
-                        color: 'white'
-                      }}
-                    >
-                      {selectedProject.year} — {selectedProject.category}
-                    </span>
+              {/* Hero Section - Bella Style Campaign Showcase */}
+              <div className="relative w-full">
+                <CampaignHeroBella
+                  projectName={selectedProject.name}
+                  category={selectedProject.category}
+                  year={selectedProject.year}
+                  client={selectedProject.name}
+                  services={selectedProject.services}
+                  description={selectedProject.description}
+                  heroImage={selectedProject.images?.[0]}
+                  accentColor={selectedProject.color}
+                  stats={selectedProject.stats}
+                  className="detail-hero-section"
+                />
                   </div>
 
-                  <h1
-                    className="detail-title mb-8 sm:mb-10 transition-all duration-1200 max-w-6xl"
-                    style={{
-                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                      fontWeight: 900,
-                      fontSize: "clamp(48px, 8vw, 160px)",
-                      lineHeight: 1,
-                      letterSpacing: "clamp(-3px, -0.5vw, -6px)",
-                      color: "white",
-                      textShadow: "0 4px 40px rgba(0,0,0,0.5)",
-                    }}
-                  >
-                    {selectedProject.name}
-                  </h1>
+              {/* Story Sections - Bella Style */}
+              <div className="campaign-story-container bg-[#0a0a0a]">
 
-                  <p
-                    className="detail-description max-w-4xl text-white/90 mb-12 sm:mb-16 transition-all duration-1200"
-                    style={{
-                      fontFamily: '"American Grotesk", Arial, sans-serif',
-                      fontSize: "clamp(18px, 2vw, 32px)",
-                      lineHeight: 1.5,
-                      fontWeight: 400,
-                      textShadow: "0 2px 20px rgba(0,0,0,0.5)",
-                    }}
-                  >
-                    {selectedProject.description}
-                  </p>
+                {/* THE CLIENT REQUEST */}
+                <CampaignStorySection
+                  label="THE CLIENT REQUEST"
+                  description={selectedProject.details.ask}
+                  image={selectedProject.images?.[1]}
+                  imagePosition="right"
+                  accentColor={selectedProject.color}
+                />
 
-                  {/* Services Tags - Full Size Buttons */}
-                  <div className="flex flex-wrap gap-4 sm:gap-5">
-                    {selectedProject.services.slice(0, 4).map((service, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer whitespace-nowrap"
-                        style={{
-                          color: "white",
-                          fontFamily: '"American Grotesk", Arial, sans-serif',
-                          fontSize: "clamp(12px, 1.2vw, 14px)",
-                          fontWeight: 500,
-                          letterSpacing: '0.1em',
-                          textTransform: 'uppercase',
-                          padding: '16px 28px'
-                        }}
-                      >
-                        {service}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                {/* THE OBJECTIVE */}
+                <CampaignStorySection
+                  label="THE OBJECTIVE"
+                  title={selectedProject.description}
+                  description={selectedProject.details.response}
+                  accentColor={selectedProject.color}
+                />
 
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10">
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-white/40 to-transparent animate-pulse" />
-                    <p
-                      className="text-white/40 uppercase tracking-[0.2em] text-xs"
-                      style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
-                    >
-                      Scroll
-                    </p>
-                  </div>
-                </div>
-              </div>
+                {/* OUR APPROACH */}
+                <CampaignStorySection
+                  label="OUR APPROACH"
+                  description={selectedProject.details.response}
+                  image={selectedProject.images?.[3]}
+                  imagePosition="left"
+                  accentColor={selectedProject.color}
+                />
 
-              {/* Stats Section - Modern Centered Design */}
-              {selectedProject.stats && (
-                <div className="detail-stats py-24 sm:py-36 bg-gradient-to-b from-[#0a0a0a] via-[#0E1623] to-[#0a0a0a]" style={{ marginBottom: 'clamp(120px, 15vw, 280px)' }}>
-                  <div className="w-full px-6 sm:px-12 lg:px-16 flex flex-col items-center">
-                    <h2
-                      className="text-white/40 uppercase tracking-[0.3em] mb-16 sm:mb-24 text-center transition-all duration-700"
-                      style={{
-                        fontFamily: '"American Grotesk", Arial, sans-serif',
-                        fontSize: "clamp(12px, 1.5vw, 16px)",
-                        fontWeight: 600,
-                      }}
-                    >
-                      Impact & Results
-                    </h2>
-                    <div 
-                      className="grid gap-6 sm:gap-8 lg:gap-10 justify-center w-full max-w-6xl"
-                      style={{
-                        gridTemplateColumns: `repeat(${Math.min(selectedProject.stats.length, 4)}, minmax(180px, 280px))`,
-                      }}
-                    >
-                      {selectedProject.stats.map((stat, i) => (
-                        <div
-                          key={i}
-                          className="text-center py-12 sm:py-16 px-8 sm:px-12 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group"
-                        >
-                          <p
-                            className="font-bold mb-4 sm:mb-6 group-hover:scale-105 transition-transform duration-500"
-                            style={{
-                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                              fontSize: 'clamp(56px, 8vw, 100px)',
-                              color: selectedProject.color,
-                              lineHeight: 0.9,
-                              letterSpacing: '-0.02em',
-                            }}
-                          >
-                            {stat.value}
-                          </p>
-                          <p
-                            className="text-white/70 uppercase tracking-[0.2em]"
-                            style={{
-                              fontFamily: '"American Grotesk", Arial, sans-serif',
-                              fontSize: 'clamp(12px, 1.2vw, 16px)',
-                              fontWeight: 500,
-                              lineHeight: 1.4,
-                            }}
-                          >
-                            {stat.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
+                {/* THE IMPACT */}
+                <CampaignStorySection
+                  label="THE IMPACT"
+                  description={selectedProject.details.result}
+                  image={selectedProject.images?.[4]}
+                  imagePosition="right"
+                  accentColor={selectedProject.color}
+                />
 
-              {/* Content Sections with Interspersed Images */}
-              <div className="pb-20 sm:pb-32" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(100px, 12vw, 200px)' }}>
-
-                {/* The Challenge */}
-                <section className="detail-section w-full">
-                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
-                      <div className="lg:col-span-5 order-2 lg:order-1">
-                        <div className="mb-8 sm:mb-10">
-                          <div
-                            className="w-12 h-[2px] mb-6 transition-all duration-700"
-                            style={{ backgroundColor: selectedProject.color }}
-                          />
-                          <h2
-                            className="text-white uppercase mb-6"
-                            style={{
-                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                              fontWeight: 900,
-                              fontSize: "clamp(28px, 4vw, 56px)",
-                              letterSpacing: "0.05em",
-                              lineHeight: 1.1,
-                            }}
-                          >
-                            The Challenge
-                          </h2>
-                        </div>
-                        <p
-                          className="text-white/70 leading-relaxed"
-                          style={{
-                            fontFamily: '"American Grotesk", Arial, sans-serif',
-                            fontSize: "clamp(16px, 1.8vw, 20px)",
-                            lineHeight: 1.8,
-                            fontWeight: 400,
-                          }}
-                        >
-                          {selectedProject.details.ask}
-                        </p>
-                      </div>
-                      {selectedProject.images[1] && (
-                        <div className="lg:col-span-7 order-1 lg:order-2 mb-16 lg:mb-0">
-                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
-                            <Image
-                              src={selectedProject.images[1]}
-                              alt={`${selectedProject.name} - Challenge`}
-                              fill
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                              sizes="(max-width: 1024px) 100vw, 60vw"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </section>
-
-                {/* Our Approach */}
-                <section className="detail-section w-full">
-                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
-                      {selectedProject.images[2] && (
-                        <div className="lg:col-span-7 order-1 mb-16 lg:mb-0">
-                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
-                            <Image
-                              src={selectedProject.images[2]}
-                              alt={`${selectedProject.name} - Approach`}
-                              fill
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                              sizes="(max-width: 1024px) 100vw, 60vw"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                          </div>
-                        </div>
-                      )}
-                      <div className="lg:col-span-5 order-2">
-                        <div className="mb-8 sm:mb-10">
-                          <div
-                            className="w-12 h-[2px] mb-6 transition-all duration-700"
-                            style={{ backgroundColor: selectedProject.color }}
-                          />
-                          <h2
-                            className="text-white uppercase mb-6"
-                            style={{
-                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                              fontWeight: 900,
-                              fontSize: "clamp(28px, 4vw, 56px)",
-                              letterSpacing: "0.05em",
-                              lineHeight: 1.1,
-                            }}
-                          >
-                            Our Approach
-                          </h2>
-                        </div>
-                        <p
-                          className="text-white/70 leading-relaxed"
-                          style={{
-                            fontFamily: '"American Grotesk", Arial, sans-serif',
-                            fontSize: "clamp(16px, 1.8vw, 20px)",
-                            lineHeight: 1.8,
-                            fontWeight: 400,
-                          }}
-                        >
-                          {selectedProject.details.response}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* The Impact */}
-                <section className="detail-section w-full">
-                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                    <div className="grid lg:grid-cols-12 gap-20 lg:gap-28 items-center">
-                      <div className="lg:col-span-5 order-2 lg:order-1">
-                        <div className="mb-8 sm:mb-10">
-                          <div
-                            className="w-12 h-[2px] mb-6 transition-all duration-700"
-                            style={{ backgroundColor: selectedProject.color }}
-                          />
-                          <h2
-                            className="text-white uppercase mb-6"
-                            style={{
-                              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                              fontWeight: 900,
-                              fontSize: "clamp(28px, 4vw, 56px)",
-                              letterSpacing: "0.05em",
-                              lineHeight: 1.1,
-                            }}
-                          >
-                            The Impact
-                          </h2>
-                        </div>
-                        <p
-                          className="text-white/70 leading-relaxed"
-                          style={{
-                            fontFamily: '"American Grotesk", Arial, sans-serif',
-                            fontSize: "clamp(16px, 1.8vw, 20px)",
-                            lineHeight: 1.8,
-                            fontWeight: 400,
-                          }}
-                        >
-                          {selectedProject.details.result}
-                        </p>
-                      </div>
-                      {selectedProject.images[3] && (
-                        <div className="lg:col-span-7 order-1 lg:order-2 mb-16 lg:mb-0">
-                          <div className="relative w-full rounded-2xl overflow-hidden group shadow-2xl" style={{ aspectRatio: "16/11" }}>
-                            <Image
-                              src={selectedProject.images[3]}
-                              alt={`${selectedProject.name} - Impact`}
-                              fill
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                              sizes="(max-width: 1024px) 100vw, 60vw"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </section>
-
-                {/* Image Gallery - Modern Grid */}
-                {selectedProject.images.length > 4 && (
-                  <section className="detail-section w-full">
-                    <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                      <div className="mb-12 sm:mb-16">
-                        <div
-                          className="w-12 h-[2px] mb-6"
-                          style={{ backgroundColor: selectedProject.color }}
-                        />
-                        <h2
-                          className="text-white uppercase"
-                          style={{
-                            fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                            fontWeight: 900,
-                            fontSize: "clamp(28px, 4vw, 56px)",
-                            letterSpacing: "0.05em",
-                            lineHeight: 1.1,
-                          }}
-                        >
-                          Visual Gallery
-                        </h2>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 lg:gap-16">
-                        {selectedProject.images.slice(4).map((image, index) => (
-                          <div
-                            key={index}
-                            className="relative w-full group cursor-pointer rounded-2xl overflow-hidden shadow-2xl"
-                            style={{ aspectRatio: "4/3" }}
-                          >
-                            <Image
-                              src={image}
-                              alt={`${selectedProject.name} - Gallery ${index + 1}`}
-                              fill
-                              className="object-cover transition-transform duration-700 group-hover:scale-110"
-                              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </section>
-                )}
-
-                {/* Activity Galleries - Horizontal Scrolling Sections */}
-                {selectedProject.galleries && selectedProject.galleries.length > 0 && (
-                  <section className="detail-section w-full">
-                    {/* Section Header */}
-                    <div className="w-full mb-16 sm:mb-20" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                      <div className="mb-8">
-                        <div
-                          className="w-16 h-[3px] mb-8"
-                          style={{ backgroundColor: selectedProject.color }}
-                        />
-                        <h2
-                          className="text-white uppercase mb-4"
-                          style={{
-                            fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                            fontWeight: 900,
-                            fontSize: "clamp(36px, 5vw, 72px)",
-                            letterSpacing: "0.02em",
-                            lineHeight: 1,
-                          }}
-                        >
-                          Project Activities
-                        </h2>
-                        <p
-                          className="text-white/50 max-w-2xl"
-                          style={{
-                            fontFamily: '"American Grotesk", Arial, sans-serif',
-                            fontSize: "clamp(16px, 1.5vw, 20px)",
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          A visual journey through the key moments and milestones of this campaign.
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Gallery Sections */}
-                    {selectedProject.galleries.map((gallery, galleryIndex) => (
-                      <div key={galleryIndex} className="mb-40 sm:mb-52">
-                        {/* Gallery Header */}
-                        <div className="w-full mb-24 sm:mb-32" style={{ paddingLeft: 'clamp(40px, 6vw, 120px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                          <div className="flex items-end justify-between border-b border-white/10 pb-10">
-                            <div>
-                              <span
-                                className="text-white/40 uppercase tracking-[0.3em] text-sm mb-4 block"
-                                style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontWeight: 600 }}
-                              >
-                                {String(galleryIndex + 1).padStart(2, '0')}
-                              </span>
-                              <h3
-                                className="text-white uppercase mb-4"
-                                style={{
-                                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                                  fontWeight: 900,
-                                  fontSize: "clamp(28px, 4vw, 48px)",
-                                  letterSpacing: "0.03em",
-                                  lineHeight: 1,
-                                }}
-                              >
-                                {gallery.title}
-                              </h3>
-                              {gallery.description && (
-                                <p
-                                  className="text-white/60 max-w-xl"
-                                  style={{
-                                    fontFamily: '"American Grotesk", Arial, sans-serif',
-                                    fontSize: "clamp(14px, 1.3vw, 18px)",
-                                    lineHeight: 1.7,
-                                  }}
-                                >
-                                  {gallery.description}
-                                </p>
-                              )}
-                            </div>
-                            <span
-                              className="text-white/10 hidden sm:block"
-                              style={{
-                                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                                fontWeight: 900,
-                                fontSize: "clamp(80px, 10vw, 140px)",
-                                lineHeight: 0.8,
-                              }}
-                            >
-                              {String(galleryIndex + 1).padStart(2, '0')}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Horizontal Scrolling Gallery */}
-                        <div
-                          className="flex gap-8 overflow-x-auto pb-8 scrollbar-hide cursor-grab active:cursor-grabbing"
-                          style={{
-                            paddingLeft: 'clamp(80px, 12vw, 240px)',
-                            paddingRight: 'clamp(60px, 8vw, 160px)',
-                            scrollSnapType: 'x mandatory',
-                          }}
-                        >
-                          {gallery.images.map((image, imageIndex) => (
-                            <div
-                              key={imageIndex}
-                              className="flex-shrink-0 group relative overflow-hidden rounded-xl shadow-2xl"
-                              style={{
-                                width: 'clamp(300px, 35vw, 500px)',
-                                aspectRatio: '4/3',
-                                scrollSnapAlign: 'start',
-                              }}
-                            >
-                              <Image
-                                src={image}
-                                alt={`${gallery.title} - Image ${imageIndex + 1}`}
-                                fill
-                                className="object-cover transition-all duration-700 group-hover:scale-110"
-                                sizes="(max-width: 768px) 300px, 35vw"
-                              />
-                              {/* Overlay on hover */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
-                              {/* Image number */}
-                              <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                                <span
-                                  className="text-white/80"
-                                  style={{
-                                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                                    fontWeight: 700,
-                                    fontSize: "clamp(12px, 1.5vw, 16px)",
-                                    letterSpacing: "0.1em",
-                                  }}
-                                >
-                                  {String(imageIndex + 1).padStart(2, '0')} / {String(gallery.images.length).padStart(2, '0')}
-                                </span>
-                              </div>
-                              {/* Color accent line */}
-                              <div
-                                className="absolute bottom-0 left-0 right-0 h-1 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"
-                                style={{ backgroundColor: selectedProject.color }}
-                              />
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Scroll hint */}
-                        <div className="w-full mt-6 flex justify-center">
-                          <div className="flex items-center gap-3 text-white/30">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <path d="M5 12H19M12 5L19 12L12 19" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                            <span
-                              className="uppercase tracking-[0.2em] text-xs"
-                              style={{ fontFamily: '"American Grotesk", Arial, sans-serif' }}
-                            >
-                              Drag to explore
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </section>
-                )}
-
-                {/* Services - Modern Full-Width Section */}
-                <section className="detail-section w-full pt-20 sm:pt-32">
-                  <div className="w-full" style={{ paddingLeft: 'clamp(80px, 12vw, 240px)', paddingRight: 'clamp(60px, 8vw, 160px)' }}>
-                    <div className="border-t border-white/10 pt-16 sm:pt-20">
-                      <h2
-                        className="text-white/40 uppercase tracking-[0.3em] mb-12 sm:mb-16"
-                        style={{
-                          fontFamily: '"American Grotesk", Arial, sans-serif',
-                          fontSize: "clamp(11px, 1.2vw, 14px)",
-                          fontWeight: 600,
-                        }}
-                      >
-                        Services Delivered
-                      </h2>
-                      <div className="flex flex-wrap gap-4 sm:gap-5">
-                        {selectedProject.services.map((service, index) => (
-                          <span
-                            key={index}
-                            className="inline-flex items-center justify-center border border-white/50 rounded-lg bg-transparent hover:bg-white/10 hover:border-white transition-all duration-300 cursor-pointer whitespace-nowrap"
-                            style={{
-                              color: "white",
-                              fontFamily: '"American Grotesk", Arial, sans-serif',
-                              fontSize: "clamp(12px, 1.2vw, 14px)",
-                              fontWeight: 500,
-                              letterSpacing: '0.1em',
-                              textTransform: 'uppercase',
-                              padding: '16px 28px'
-                            }}
-                          >
-                            {service}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </section>
+                {/* Image Gallery - Simple Grid */}
+                {selectedProject.galleries && selectedProject.galleries.length > 0 && (() => {
+                  // Collect all images from all galleries
+                  const allImages = selectedProject.galleries.flatMap(gallery => gallery.images);
+                  // Bento box style layout - matching the demo structure
+                  const bentoSpans = [
+                    "col-span-1",                      // 0 - small
+                    "sm:col-span-2",                   // 1 - wide
+                    "col-span-1",                      // 2 - small
+                    "col-span-1",                      // 3 - small
+                    "col-span-1",                      // 4 - small
+                    "sm:col-span-2",                   // 5 - wide
+                    "col-span-1",                      // 6 - small
+                    "col-span-1",                      // 7 - small
+                    "col-span-1",                      // 8 - small
+                    "col-span-1",                      // 9 - small
+                    "col-span-1",                      // 10 - small
+                    "sm:col-span-2",                   // 11 - wide
+                    "col-span-1",                      // 12 - small
+                    "col-span-1",                      // 13 - small
+                    "col-span-1",                      // 14 - small
+                    "sm:col-span-2",                   // 15 - wide (bottom)
+                  ];
+                  
+                  const galleryData = allImages.slice(0, 16).map((img, index) => ({
+                    id: index + 1,
+                    src: img,
+                    alt: `Image ${index + 1}`,
+                    title: `Image ${String(index + 1).padStart(2, '0')}`,
+                    span: bentoSpans[index] || "col-span-1"
+                  }));
+                  
+                  return (
+                    <CampaignImageGalleryNew images={galleryData} />
+                  );
+                })()}
 
               </div>
             </div>

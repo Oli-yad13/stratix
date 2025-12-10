@@ -276,7 +276,8 @@ export default function StickyFooter() {
             {/* Navigation Links Column */}
             <div className="flex flex-col gap-3 md:gap-4">
               <NavLink href="/" label="Home" />
-              <NavLink href="/what-we-do" label="What We Do" />
+              <NavLink href="/what-we-do" label="Works" />
+              <NavLink href="/services" label="Services" />
               <NavLink href="/about" label="About" />
               <NavLink href="/blog" label="Blog" />
               <NavLink href="mailto:careers@stratixstudio.com" label="Careers" isExternal />

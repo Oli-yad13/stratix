@@ -4,26 +4,14 @@ import Navbar from "@/components/Navbar";
 import StickyFooter from "@/components/StickyFooter";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
-import Floating, { FloatingElement } from "@/components/fancy/image/parallax-floating";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Floating images for hero
-const floatingImages = [
-  "/ACS2/acs Welcome-01.jpg",
-  "/AMC Static (1)/AMC 10.png",
-  "/RADIANCE/post 14-1-01.jpg",
-  "/Copy of Copy of STRATIX Profile 3.3 Working filw/22.png",
-  "/Copy of Copy of STRATIX Profile 3.3 Working filw/110.png",
-  "/images/alx_clean.png",
-  "/naano_banana_clean.png",
-  "/ACS2/acs happening now-01.jpg",
-];
 
 // Client logos for the marquee
 const clientLogos = [
@@ -188,145 +176,71 @@ export default function AboutPage() {
   }, { scope: container });
 
   return (
-    <div ref={container} className="min-h-screen bg-[#FAFAFA] overflow-x-hidden">
+    <div ref={container} className="min-h-screen bg-white overflow-x-hidden">
       <div style={{ paddingTop: '0.5rem' }}>
-        <Navbar />
+        <Navbar backgroundColor="#FFFFFF" />
       </div>
 
-      {/* Hero Section with Floating Images */}
-      <section className="relative flex items-center justify-center px-4 lg:px-8 overflow-hidden"
-        style={{ paddingTop: 'clamp(4rem, 10vh, 8rem)', paddingBottom: 'clamp(2rem, 5vh, 4rem)', minHeight: '85vh', background: '#FAFAFA' }}>
+      {/* Hero Section */}
+      <section className="relative flex items-center justify-center px-4 lg:px-8"
+        style={{ paddingTop: 'clamp(4rem, 10vh, 8rem)', paddingBottom: 'clamp(2rem, 5vh, 4rem)', minHeight: '85vh', background: '#FFFFFF', overflow: 'visible' }}>
 
-        {/* Floating Images Background */}
-        <Floating sensitivity={-1} className="overflow-hidden pointer-events-none">
-          <FloatingElement depth={0.5} className="top-[8%] left-[5%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <Image
-                src={floatingImages[0]}
-                alt=""
-                width={200}
-                height={200}
-                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={1} className="top-[12%] left-[82%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <Image
-                src={floatingImages[1]}
-                alt=""
-                width={220}
-                height={220}
-                className="w-36 h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={2} className="top-[3%] left-[42%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Image
-                src={floatingImages[2]}
-                alt=""
-                width={180}
-                height={180}
-                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={1} className="top-[35%] left-[2%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <Image
-                src={floatingImages[3]}
-                alt=""
-                width={200}
-                height={200}
-                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={1.5} className="top-[38%] left-[88%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <Image
-                src={floatingImages[4]}
-                alt=""
-                width={200}
-                height={200}
-                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={2} className="top-[68%] left-[6%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <Image
-                src={floatingImages[5]}
-                alt=""
-                width={220}
-                height={220}
-                className="w-36 h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 object-cover rounded-lg opacity-60 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={1} className="top-[72%] left-[85%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
-            >
-              <Image
-                src={floatingImages[6]}
-                alt=""
-                width={180}
-                height={180}
-                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-70 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-
-          <FloatingElement depth={0.8} className="top-[82%] left-[45%]">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-            >
-              <Image
-                src={floatingImages[7]}
-                alt=""
-                width={180}
-                height={180}
-                className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-cover rounded-lg opacity-50 hover:opacity-100 hover:scale-105 duration-200 transition-all shadow-lg"
-              />
-            </motion.div>
-          </FloatingElement>
-        </Floating>
+        {/* Subtle Background Pattern - Wide Spaced Concentric Circles (extends beyond hero) */}
+        <div 
+          className="absolute pointer-events-none"
+          style={{
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '200vw',
+            height: '200vh',
+            zIndex: 0
+          }}
+        >
+          {/* Concentric circles - very wide and far apart, fading out */}
+          <div className="relative w-full h-full" style={{ position: 'relative' }}>
+            <div 
+              className="absolute rounded-full"
+              style={{
+                width: 'clamp(400px, 40vw, 800px)',
+                height: 'clamp(400px, 40vw, 800px)',
+                border: '1px solid rgba(14, 22, 35, 0.1)',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                opacity: 1
+              }}
+            />
+            <div 
+              className="absolute rounded-full"
+              style={{
+                width: 'clamp(800px, 80vw, 1600px)',
+                height: 'clamp(800px, 80vw, 1600px)',
+                border: '1px solid rgba(14, 22, 35, 0.1)',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                opacity: 1,
+                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.4) 80%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.4) 80%, transparent 100%)'
+              }}
+            />
+            <div 
+              className="absolute rounded-full"
+              style={{
+                width: 'clamp(1200px, 120vw, 2400px)',
+                height: 'clamp(1200px, 120vw, 2400px)',
+                border: '1px solid rgba(14, 22, 35, 0.1)',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                opacity: 1,
+                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 75%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 75%, transparent 100%)'
+              }}
+            />
+          </div>
+        </div>
 
         {/* Text Content */}
         <motion.div
@@ -427,17 +341,17 @@ export default function AboutPage() {
               {clientLogos.map((logo, index) => (
                 <div
                   key={`logo-1-${index}`}
-                  className="relative flex-shrink-0"
+                  className="group relative flex-shrink-0 cursor-pointer transition-transform duration-300 hover:scale-105"
                   style={{ padding: '16px' }}
                 >
-                  {/* Corner Brackets - Rounded corners */}
-                  <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-[#0E1623]/40 rounded-tl-sm"></div>
-                  <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-[#0E1623]/40 rounded-tr-sm"></div>
-                  <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-[#0E1623]/40 rounded-bl-sm"></div>
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-[#0E1623]/40 rounded-br-sm"></div>
+                  {/* Corner Brackets - Rounded corners with hover effect */}
+                  <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-tl-sm transition-colors duration-300"></div>
+                  <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-tr-sm transition-colors duration-300"></div>
+                  <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-bl-sm transition-colors duration-300"></div>
+                  <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-br-sm transition-colors duration-300"></div>
 
                   {/* Logo Container - Bigger */}
-                  <div className="h-12 w-32 lg:h-16 lg:w-40 relative flex items-center justify-center">
+                  <div className="h-12 w-32 lg:h-16 lg:w-40 relative flex items-center justify-center transition-opacity duration-300 group-hover:opacity-80">
                     <Image
                       src={logo.src}
                       alt={logo.alt}
@@ -452,17 +366,17 @@ export default function AboutPage() {
               {clientLogos.map((logo, index) => (
                 <div
                   key={`logo-2-${index}`}
-                  className="relative flex-shrink-0"
+                  className="group relative flex-shrink-0 cursor-pointer transition-transform duration-300 hover:scale-105"
                   style={{ padding: '16px' }}
                 >
-                  {/* Corner Brackets - Rounded corners */}
-                  <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-[#0E1623]/40 rounded-tl-sm"></div>
-                  <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-[#0E1623]/40 rounded-tr-sm"></div>
-                  <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-[#0E1623]/40 rounded-bl-sm"></div>
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-[#0E1623]/40 rounded-br-sm"></div>
+                  {/* Corner Brackets - Rounded corners with hover effect */}
+                  <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-tl-sm transition-colors duration-300"></div>
+                  <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-tr-sm transition-colors duration-300"></div>
+                  <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-bl-sm transition-colors duration-300"></div>
+                  <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-[#0E1623]/40 group-hover:border-[#0E1623] rounded-br-sm transition-colors duration-300"></div>
 
                   {/* Logo Container - Bigger */}
-                  <div className="h-12 w-32 lg:h-16 lg:w-40 relative flex items-center justify-center">
+                  <div className="h-12 w-32 lg:h-16 lg:w-40 relative flex items-center justify-center transition-opacity duration-300 group-hover:opacity-80">
                     <Image
                       src={logo.src}
                       alt={logo.alt}
@@ -557,7 +471,7 @@ export default function AboutPage() {
                         <path d="M5 12L12 5L19 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <span className="relative">
-                        WHAT WE DO
+                        WORKS
                         <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white group-hover:w-full transition-all duration-300"></span>
                       </span>
                     </Link>

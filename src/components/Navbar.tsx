@@ -4,9 +4,10 @@ import { useState, useEffect } from 'react';
 
 interface NavbarProps {
   variant?: 'light' | 'dark';
+  backgroundColor?: string;
 }
 
-export default function Navbar({ variant = 'light' }: NavbarProps) {
+export default function Navbar({ variant = 'light', backgroundColor }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -15,6 +16,7 @@ export default function Navbar({ variant = 'light' }: NavbarProps) {
   const textColor = isDark ? 'text-white' : 'text-[#1a1a2e]';
   const bgColor = isDark ? 'bg-white' : 'bg-[#1a1a2e]';
   const underlineColor = isDark ? 'bg-white' : 'bg-[#1a1a2e]';
+  const navbarBg = backgroundColor || (isDark ? '#0E1623' : '#FAFAFA');
 
   // Handle scroll
   useEffect(() => {
@@ -61,7 +63,8 @@ export default function Navbar({ variant = 'light' }: NavbarProps) {
   const menuLinks = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
-    { href: '/what-we-do', label: 'What We Do' },
+    { href: '/what-we-do', label: 'Works' },
+    { href: '/services', label: 'Services' },
     { href: '/blog', label: 'Blog' },
   ];
 
@@ -138,7 +141,7 @@ export default function Navbar({ variant = 'light' }: NavbarProps) {
         className={`fixed top-0 left-0 right-0 z-[100] transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
         style={{
           paddingTop: '0.75rem',
-          backgroundColor: isDark ? '#0E1623' : '#FAFAFA',
+          backgroundColor: navbarBg,
           boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
         }}
       >
@@ -177,7 +180,7 @@ export default function Navbar({ variant = 'light' }: NavbarProps) {
                       <a
                         key={link.href}
                         href={link.href}
-                        className={`text-3xl ${textColor} transition-all duration-300 relative group inline-block py-2 px-1 pb-3 ${link.label === 'What We Do' ? 'whitespace-nowrap' : ''}`}
+                        className={`text-3xl ${textColor} transition-all duration-300 relative group inline-block py-2 px-1 pb-3 ${link.label === 'Works' ? 'whitespace-nowrap' : ''}`}
                         style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontWeight: 400, fontSize: 'clamp(22px, 2.2vw, 33px)', lineHeight: '1.2' }}
                       >
                         <span className="relative z-10">{link.label}</span>

@@ -404,23 +404,15 @@ const projects: Project[] = [
 ];
 
 const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: Project; isOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) => {
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [isHoveringKey, setIsHoveringKey] = useState(false);
 
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-            setCurrentImageIndex(0);
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
+        if (isOpen) document.body.style.overflow = 'hidden';
+        else document.body.style.overflow = 'unset';
+        return () => { document.body.style.overflow = 'unset'; };
     }, [isOpen]);
 
     if (!isOpen) return null;
-
-    const allImages = [project.src, ...project.gallery.filter(img => img !== project.src)];
 
     return (
         <AnimatePresence>
@@ -428,156 +420,122 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50"
+                className="fixed inset-0 z-50 bg-[#111111] text-white overflow-hidden"
             >
-                {/* Full screen dark background */}
-                <div className="absolute inset-0 bg-black" />
+                {/* Navbar Area */}
+                <div className="absolute top-0 left-0 right-0 p-8 flex justify-between items-start z-30">
+                    <button onClick={onClose} className="text-white text-sm font-bold uppercase tracking-widest hover:text-gray-300">
+                        CLOSE
+                    </button>
 
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="relative w-full h-full flex"
-                >
-                    {/* Top Navigation Bar */}
-                    <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-4">
-                        <button
-                            onClick={onClose}
-                            className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
-                            style={{ fontFamily: 'var(--font-american-grotesk)' }}
+                    <div className="flex gap-8">
+                        {onPrev && <button onClick={onPrev} className="text-white text-sm font-bold uppercase tracking-widest hover:text-gray-300">PREV</button>}
+                        {onNext && <button onClick={onNext} className="text-white text-sm font-bold uppercase tracking-widest hover:text-gray-300">NEXT</button>}
+                    </div>
+                </div>
+
+                {/* Main Content Layout */}
+                <div className="relative w-full h-full flex">
+
+                    {/* LEFT SIDE: Metadata - strictly following reference spacing */}
+                    <div className="hidden lg:flex flex-col justify-center pl-20 pr-8 w-1/3 h-full pb-20 space-y-12 z-20">
+
+                        {/* Client */}
+                        <div className="space-y-2">
+                            <h4 className="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Client</h4>
+                            <p className="text-lg font-medium text-white uppercase tracking-wider">{project.category}</p>
+                        </div>
+
+                        {/* Services List */}
+                        <div className="space-y-2">
+                            <h4 className="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Services</h4>
+                            <div className="flex flex-col gap-1">
+                                {project.stats?.map((stat, i) => (
+                                    <span key={i} className="text-[11px] font-bold text-white uppercase tracking-wider">
+                                        {stat.label}
+                                    </span>
+                                )) || (
+                                        <>
+                                            <span className="text-[11px] font-bold text-white uppercase tracking-wider">Strategy</span>
+                                            <span className="text-[11px] font-bold text-white uppercase tracking-wider">Design</span>
+                                            <span className="text-[11px] font-bold text-white uppercase tracking-wider">Development</span>
+                                        </>
+                                    )}
+                            </div>
+                        </div>
+
+                        {/* Year */}
+                        <div className="space-y-2">
+                            <h4 className="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Year</h4>
+                            <p className="text-lg font-medium text-white uppercase tracking-wider">{project.year}</p>
+                        </div>
+
+                        {/* Highlight/Impact - if available */}
+                        {project.stats && project.stats.length > 0 && (
+                            <div className="space-y-1 pt-4">
+                                <h4 className="text-[10px] text-[#ff4d00] uppercase tracking-[0.2em] mb-3">IMPACT</h4>
+                                {project.stats.slice(0, 3).map((stat, i) => (
+                                    <div key={i}>
+                                        <span className="text-3xl font-black text-[#ff4d00]" style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}>
+                                            {stat.value}
+                                        </span>
+                                        <p className="text-[9px] text-gray-500 uppercase tracking-widest">{stat.label}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* RIGHT SIDE: Large Image Area */}
+                    <div className="absolute top-[10vh] bottom-[10vh] right-[5vw] w-[60vw] z-10">
+                        {/* Blue/Custom Background Block behind image - visible on edges if ratio differs */}
+                        <div className="absolute inset-0 bg-[#3b82f6] rounded-3xl transform rotate-1 opacity-20 scale-105" />
+
+                        <div className="relative w-full h-full rounded-2xl overflow-hidden bg-gray-800 shadow-2xl">
+                            <Image
+                                src={project.src}
+                                alt={project.title}
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
+                    </div>
+
+                    {/* OVERLAPPING LARGE TITLE */}
+                    <div className="absolute top-1/2 left-[25vw] transform -translate-y-1/2 z-30 pointer-events-none mix-blend-difference">
+                        <h1
+                            className="text-[12vw] leading-[0.85] font-black uppercase text-white break-words w-[70vw]"
+                            style={{
+                                fontFamily: 'var(--font-american-grotesk-compressed)',
+                                letterSpacing: '-0.04em'
+                            }}
                         >
-                            CLOSE
-                        </button>
-                        <div className="flex items-center gap-8">
-                            {onPrev && (
-                                <button
-                                    onClick={onPrev}
-                                    className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
-                                    style={{ fontFamily: 'var(--font-american-grotesk)' }}
-                                >
-                                    PREV
-                                </button>
-                            )}
-                            {onNext && (
-                                <button
-                                    onClick={onNext}
-                                    className="text-white text-sm font-medium uppercase tracking-widest hover:opacity-70 transition-opacity"
-                                    style={{ fontFamily: 'var(--font-american-grotesk)' }}
-                                >
-                                    NEXT
-                                </button>
-                            )}
-                        </div>
+                            {project.title}
+                        </h1>
                     </div>
+                </div>
 
-                    {/* Left Side - Content */}
-                    <div className="w-full lg:w-1/2 h-full overflow-y-auto bg-black text-white">
-                        <div className="min-h-full flex flex-col justify-center px-8 md:px-16 py-24">
-                            {/* Year & Category */}
-                            <div className="text-center mb-8">
-                                <p className="text-xs uppercase tracking-[0.3em] text-white/60 mb-1">
-                                    {project.year}
-                                </p>
-                                <p className="text-xs uppercase tracking-[0.3em] text-white/60">
-                                    {project.category}
-                                </p>
+                {/* Mobile Fallback (Simplified) */}
+                <div className="lg:hidden absolute inset-0 pt-24 px-6 overflow-y-auto">
+                    <h1 className="text-6xl font-black uppercase mb-8" style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}>{project.title}</h1>
+                    <div className="w-full aspect-square relative rounded-xl overflow-hidden mb-8">
+                        <Image src={project.src} alt={project.title} fill className="object-cover" />
+                    </div>
+                    <div className="space-y-8 pb-20">
+                        <div>
+                            <h4 className="text-xs text-gray-500 uppercase tracking-widest mb-2">Description</h4>
+                            <p className="text-sm leading-relaxed text-gray-300">{project.description}</p>
+                        </div>
+                        {project.stats?.map((stat, i) => (
+                            <div key={i} className="flex justify-between items-center border-b border-gray-800 pb-2">
+                                <span className="text-xs text-gray-500 uppercase tracking-widest">{stat.label}</span>
+                                <span className="text-xl font-bold text-white">{stat.value}</span>
                             </div>
-
-                            {/* Title */}
-                            <h1
-                                className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-center mb-12 leading-[0.9]"
-                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
-                            >
-                                {project.title}
-                            </h1>
-
-                            {/* Description */}
-                            <p
-                                className="text-sm md:text-base leading-relaxed text-center max-w-lg mx-auto text-white/80 uppercase tracking-wide mb-16"
-                                style={{ fontFamily: 'var(--font-american-grotesk)' }}
-                            >
-                                {project.description}
-                            </p>
-
-                            {/* Stats - Clean horizontal layout */}
-                            {project.stats && project.stats.length > 0 && (
-                                <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 mb-16">
-                                    {project.stats.map((stat, index) => (
-                                        <div key={index} className="text-center">
-                                            <p
-                                                className="text-3xl md:text-4xl font-black text-white mb-1"
-                                                style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
-                                            >
-                                                {stat.value}
-                                            </p>
-                                            <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
-                                                {stat.label}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-
-                            {/* Stack / Services */}
-                            <div className="text-center border-t border-white/10 pt-8">
-                                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">
-                                    STACK
-                                </p>
-                                <p className="text-xs uppercase tracking-[0.15em] text-white/70">
-                                    {project.category.split(' ').join(' / ')}
-                                </p>
-                            </div>
-                        </div>
+                        ))}
                     </div>
+                </div>
 
-                    {/* Right Side - Gallery */}
-                    <div className="hidden lg:block w-1/2 h-full overflow-y-auto bg-black">
-                        <div className="space-y-1">
-                            {allImages.map((img, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{ delay: index * 0.1 }}
-                                    className="relative w-full aspect-[4/3] cursor-pointer group"
-                                    onClick={() => setCurrentImageIndex(index)}
-                                >
-                                    <Image
-                                        src={img}
-                                        alt={`${project.title} ${index + 1}`}
-                                        fill
-                                        className="object-cover transition-all duration-500 group-hover:brightness-110"
-                                    />
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Mobile Gallery - Horizontal scroll */}
-                    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-sm py-4">
-                        <div className="flex gap-2 overflow-x-auto px-4 scrollbar-hide">
-                            {allImages.slice(0, 5).map((img, index) => (
-                                <div
-                                    key={index}
-                                    className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden"
-                                >
-                                    <Image
-                                        src={img}
-                                        alt={`${project.title} ${index + 1}`}
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                            ))}
-                            {allImages.length > 5 && (
-                                <div className="flex items-center justify-center w-20 h-20 flex-shrink-0 rounded-lg bg-white/10 text-white text-xs">
-                                    +{allImages.length - 5}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </motion.div>
             </motion.div>
         </AnimatePresence>
     );

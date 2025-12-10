@@ -108,6 +108,8 @@ export default function Home() {
   const heroImages1 = [
     '/IMG-20250726-WA0111.jpg',
     '/images/alx_clean.png',
+    '/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-003.jpg',
+    '/Copy of Copy of STRATIX Profile 3.3 Working filw/33.jpg',
   ];
 
   useGSAP(() => {

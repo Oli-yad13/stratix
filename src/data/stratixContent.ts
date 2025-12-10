@@ -39,7 +39,7 @@ export const stratixContent: StratixContentSection[] = [
       "Our comprehensive services span PPC Campaign Management, Bespoke Presentation Design, Media Coverage, Print Design, Logo Design, Website Development, and Production.",
       "We deliver end-to-end solutions that drive business growth, amplify brand recognition, and create lasting impact in competitive markets."
     ],
-    smallLabel: "WHAT WE DO"
+    smallLabel: "WORKS"
   },
   {
     id: 4,
