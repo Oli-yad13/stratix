@@ -206,6 +206,7 @@ const projects: Project[] = [
       { label: "Regions", value: "2" }
     ],
     images: [
+      "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-hero.jpg",
       "/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-001.jpg",
       "/Ethiopia-Marketing-Activity-Album/workshops/workshops-001.jpeg",
       "/Ethiopia-Marketing-Activity-Album/farmer-sensitization/farmer-sensitization-001.jpeg",
