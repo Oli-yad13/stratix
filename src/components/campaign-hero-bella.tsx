@@ -17,6 +17,30 @@ interface CampaignHeroBellaProps {
   className?: string;
 }
 
+// Helper function to format project names with controlled line breaks
+function formatProjectName(name: string): React.ReactNode {
+  const lineBreakMap: Record<string, string[]> = {
+    'RADIANCE FEST': ['RADIANCE', 'FEST'],
+    'OPEN SOCIETY': ['OPEN', 'SOCIETY'],
+    'ETHIOPIAN TOURISM': ['ETHIOPIAN', 'TOURISM'],
+    'DEREJA': ['DEREJA'],
+  };
+
+  if (lineBreakMap[name]) {
+    return (
+      <>
+        {lineBreakMap[name].map((word, index) => (
+          <span key={index} style={{ display: 'block', whiteSpace: 'nowrap' }}>
+            {word}
+          </span>
+        ))}
+      </>
+    );
+  }
+
+  return name;
+}
+
 export default function CampaignHeroBella({
   projectName,
   category,
@@ -30,12 +54,12 @@ export default function CampaignHeroBella({
   className,
 }: CampaignHeroBellaProps) {
   return (
-    <section className={cn("relative w-full min-h-screen flex text-white overflow-hidden", className)}>
+    <section className={cn("relative w-full flex text-white", className)} style={{ height: '100vh', minHeight: '100vh', overflow: 'visible' }}>
 
       {/* Desktop Layout */}
       {/* MAIN IMAGE: Extends to right edge, touches bottom, rounded left corners */}
       {/* Large Desktop */}
-      <div className="hidden xl:block absolute top-[12%] bottom-0 right-0 w-[72%] z-10">
+      <div className="hidden xl:block absolute bottom-0 right-0 z-10" style={{ top: 'clamp(80px, 12vh, 120px)', width: 'clamp(45%, 55vw, 60%)' }}>
         <div className="relative w-full h-full overflow-hidden rounded-l-2xl">
           {heroImage ? (
             <Image
@@ -54,7 +78,7 @@ export default function CampaignHeroBella({
       </div>
 
       {/* Medium Desktop (1024px - 1279px) */}
-      <div className="hidden lg:block xl:hidden absolute top-[12%] bottom-0 right-0 w-[70%] z-10">
+      <div className="hidden lg:block xl:hidden absolute bottom-0 right-0 z-10" style={{ top: 'clamp(70px, 12vh, 110px)', width: 'clamp(42%, 52vw, 58%)' }}>
         <div className="relative w-full h-full overflow-hidden rounded-l-2xl">
           {heroImage ? (
             <Image
@@ -74,65 +98,78 @@ export default function CampaignHeroBella({
 
       {/* OVERLAPPING LARGE TITLE - positioned in upper area */}
       {/* Large Desktop (1280px - 1599px) */}
-      <div className="hidden xl:block 2xl:hidden absolute left-[8%] z-40 pointer-events-none mix-blend-difference" style={{ top: 'clamp(100px, 20vh, 180px)' }}>
+      <div className="hidden xl:block 2xl:hidden absolute left-[8%] z-40 pointer-events-none" style={{ top: 'clamp(120px, 18vh, 200px)' }}>
         <h1
-          className="text-[13vw] leading-[0.85] font-black uppercase text-white break-words tracking-tighter"
+          className="font-black uppercase text-white tracking-tighter"
           style={{
             fontFamily: 'var(--font-american-grotesk-compressed)',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-            maxWidth: '82vw'
+            fontSize: 'clamp(64px, 10vw, 160px)',
+            lineHeight: '0.9',
+            maxWidth: 'clamp(400px, 45vw, 800px)',
+            width: 'fit-content',
+            wordBreak: 'keep-all',
+            overflowWrap: 'normal',
+            overflow: 'visible'
           }}
         >
-          {projectName}
+          {formatProjectName(projectName)}
         </h1>
       </div>
 
       {/* Extra Large Desktop (1600px+) */}
-      <div className="hidden 2xl:block absolute left-[8%] z-40 pointer-events-none mix-blend-difference" style={{ top: 'clamp(120px, 20vh, 200px)' }}>
+      <div className="hidden 2xl:block absolute left-[8%] z-40 pointer-events-none" style={{ top: 'clamp(140px, 20vh, 240px)' }}>
         <h1
-          className="text-[15vw] leading-[0.85] font-black uppercase text-white break-words max-w-[85vw] tracking-tighter"
+          className="font-black uppercase text-white tracking-tighter"
           style={{
             fontFamily: 'var(--font-american-grotesk-compressed)',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
+            fontSize: 'clamp(72px, 9vw, 180px)',
+            lineHeight: '0.9',
+            maxWidth: 'clamp(450px, 48vw, 900px)',
+            width: 'fit-content',
+            wordBreak: 'keep-all',
+            overflowWrap: 'normal',
+            overflow: 'visible'
           }}
         >
-          {projectName}
+          {formatProjectName(projectName)}
         </h1>
       </div>
 
       {/* Medium Desktop (1024px - 1279px) */}
-      <div className="hidden lg:block xl:hidden absolute left-[6%] z-40 pointer-events-none mix-blend-difference" style={{ top: 'clamp(100px, 20vh, 180px)' }}>
+      <div className="hidden lg:block xl:hidden absolute left-[6%] z-40 pointer-events-none" style={{ top: 'clamp(100px, 15vh, 180px)' }}>
         <h1
-          className="text-[10vw] leading-[0.85] font-black uppercase text-white break-words tracking-tighter"
+          className="font-black uppercase text-white tracking-tighter"
           style={{
             fontFamily: 'var(--font-american-grotesk-compressed)',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-            maxWidth: '82vw'
+            fontSize: 'clamp(52px, 8vw, 128px)',
+            lineHeight: '0.9',
+            maxWidth: 'clamp(350px, 45vw, 650px)',
+            width: 'fit-content',
+            wordBreak: 'keep-all',
+            overflowWrap: 'normal',
+            overflow: 'visible'
           }}
         >
-          {projectName}
+          {formatProjectName(projectName)}
         </h1>
       </div>
 
       {/* METADATA: Vertically stacked in left column, below title area - Bella style */}
       {/* Medium Desktop (1024px - 1279px) */}
-      <div className="hidden lg:flex xl:hidden flex-col absolute left-[6%] z-30 gap-4 max-w-[240px]" style={{ bottom: 'clamp(40px, 6vh, 60px)' }}>
+      <div className="hidden lg:flex xl:hidden flex-col absolute left-[6%] z-30 gap-3" style={{ top: 'clamp(300px, 50vh, 600px)', maxWidth: 'clamp(180px, 22vw, 280px)' }}>
         {/* Client */}
         {client && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(8px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(8px, 0.8vw, 12px)' }}
             >
               Client
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider break-words"
-              style={{ 
-                fontSize: 'clamp(14px, 1.5vw, 22px)',
+              style={{
+                fontSize: 'clamp(12px, 1.4vw, 24px)',
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
                 lineHeight: '1.2'
@@ -146,19 +183,19 @@ export default function CampaignHeroBella({
         {/* Services List - stacked vertically */}
         {services.length > 0 && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(8px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(8px, 0.8vw, 12px)' }}
             >
               Services
             </h4>
             <div className="flex flex-col gap-0.5">
               {services.map((service, i) => (
-                <span 
-                  key={i} 
+                <span
+                  key={i}
                   className="font-bold text-white uppercase tracking-wider leading-tight break-words"
-                  style={{ 
-                    fontSize: 'clamp(10px, 1vw, 14px)',
+                  style={{
+                    fontSize: 'clamp(10px, 1.1vw, 16px)',
                     wordBreak: 'break-word',
                     overflowWrap: 'break-word',
                     lineHeight: '1.3'
@@ -174,15 +211,15 @@ export default function CampaignHeroBella({
         {/* Year */}
         {year && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(8px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(8px, 0.8vw, 12px)' }}
             >
               Year
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider"
-              style={{ fontSize: 'clamp(14px, 1.5vw, 22px)' }}
+              style={{ fontSize: 'clamp(12px, 1.4vw, 24px)' }}
             >
               {year}
             </p>
@@ -192,29 +229,29 @@ export default function CampaignHeroBella({
         {/* Impact Stats - stacked vertically */}
         {stats && stats.length > 0 && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-2"
-              style={{ fontSize: 'clamp(8px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(8px, 0.8vw, 12px)' }}
             >
               Impact
             </h4>
             <div className="flex flex-col gap-1.5">
               {stats.slice(0, 4).map((stat, i) => (
                 <div key={i} className="flex items-baseline gap-2 flex-wrap">
-                  <span 
+                  <span
                     className="font-black leading-none shrink-0"
-                    style={{ 
-                      fontFamily: 'var(--font-american-grotesk-compressed)', 
+                    style={{
+                      fontFamily: 'var(--font-american-grotesk-compressed)',
                       color: accentColor,
-                      fontSize: 'clamp(20px, 2.5vw, 32px)'
+                      fontSize: 'clamp(18px, 2.5vw, 38px)'
                     }}
                   >
                     {stat.value}
                   </span>
-                  <p 
+                  <p
                     className="text-gray-500 uppercase tracking-[0.15em] break-words"
-                    style={{ 
-                      fontSize: 'clamp(9px, 0.85vw, 12px)',
+                    style={{
+                      fontSize: 'clamp(9px, 0.9vw, 13px)',
                       wordBreak: 'break-word',
                       overflowWrap: 'break-word',
                       lineHeight: '1.3'
@@ -230,20 +267,20 @@ export default function CampaignHeroBella({
       </div>
 
       {/* Large Desktop (1280px - 1599px) */}
-      <div className="hidden xl:flex 2xl:hidden flex-col absolute left-[8%] z-30 gap-5 max-w-[240px]" style={{ bottom: 'clamp(40px, 6vh, 60px)' }}>
+      <div className="hidden xl:flex 2xl:hidden flex-col absolute left-[8%] z-30 gap-4" style={{ top: 'clamp(350px, 55vh, 650px)', maxWidth: 'clamp(220px, 26vw, 320px)' }}>
         {/* Client */}
         {client && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(9px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(9px, 0.85vw, 13px)' }}
             >
               Client
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider break-words"
-              style={{ 
-                fontSize: 'clamp(14px, 1.3vw, 20px)',
+              style={{
+                fontSize: 'clamp(14px, 1.6vw, 28px)',
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
                 lineHeight: '1.2'
@@ -257,19 +294,19 @@ export default function CampaignHeroBella({
         {/* Services List - stacked vertically */}
         {services.length > 0 && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(9px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(9px, 0.85vw, 13px)' }}
             >
               Services
             </h4>
             <div className="flex flex-col gap-0.5">
               {services.map((service, i) => (
-                <span 
-                  key={i} 
+                <span
+                  key={i}
                   className="font-bold text-white uppercase tracking-wider leading-tight break-words"
-                  style={{ 
-                    fontSize: 'clamp(11px, 0.95vw, 14px)',
+                  style={{
+                    fontSize: 'clamp(11px, 1.2vw, 18px)',
                     wordBreak: 'break-word',
                     overflowWrap: 'break-word',
                     lineHeight: '1.3'
@@ -285,15 +322,15 @@ export default function CampaignHeroBella({
         {/* Year */}
         {year && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-1.5"
-              style={{ fontSize: 'clamp(9px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(9px, 0.85vw, 13px)' }}
             >
               Year
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider"
-              style={{ fontSize: 'clamp(14px, 1.3vw, 20px)' }}
+              style={{ fontSize: 'clamp(14px, 1.6vw, 28px)' }}
             >
               {year}
             </p>
@@ -303,29 +340,29 @@ export default function CampaignHeroBella({
         {/* Impact Stats - stacked vertically */}
         {stats && stats.length > 0 && (
           <div>
-            <h4 
+            <h4
               className="text-gray-500 uppercase tracking-[0.25em] mb-2"
-              style={{ fontSize: 'clamp(9px, 0.75vw, 11px)' }}
+              style={{ fontSize: 'clamp(9px, 0.85vw, 13px)' }}
             >
               Impact
             </h4>
             <div className="flex flex-col gap-1.5">
               {stats.slice(0, 4).map((stat, i) => (
                 <div key={i} className="flex items-baseline gap-2.5 flex-wrap">
-                  <span 
+                  <span
                     className="font-black leading-none shrink-0"
-                    style={{ 
-                      fontFamily: 'var(--font-american-grotesk-compressed)', 
+                    style={{
+                      fontFamily: 'var(--font-american-grotesk-compressed)',
                       color: accentColor,
-                      fontSize: 'clamp(20px, 2.2vw, 30px)'
+                      fontSize: 'clamp(22px, 3vw, 44px)'
                     }}
                   >
                     {stat.value}
                   </span>
-                  <p 
+                  <p
                     className="text-gray-500 uppercase tracking-[0.15em] break-words"
-                    style={{ 
-                      fontSize: 'clamp(9px, 0.8vw, 12px)',
+                    style={{
+                      fontSize: 'clamp(10px, 1vw, 14px)',
                       wordBreak: 'break-word',
                       overflowWrap: 'break-word',
                       lineHeight: '1.3'
@@ -341,20 +378,20 @@ export default function CampaignHeroBella({
       </div>
 
       {/* Extra Large Desktop (1600px+) */}
-      <div className="hidden 2xl:flex flex-col absolute left-[8%] z-30 gap-7 max-w-[280px]" style={{ bottom: 'clamp(40px, 6vh, 80px)' }}>
+      <div className="hidden 2xl:flex flex-col absolute left-[8%] z-30 gap-5" style={{ top: 'clamp(400px, 60vh, 700px)', maxWidth: 'clamp(260px, 28vw, 360px)' }}>
         {/* Client */}
         {client && (
           <div>
-            <h4 
-              className="text-gray-500 uppercase tracking-[0.3em] mb-2"
-              style={{ fontSize: 'clamp(10px, 0.8vw, 13px)' }}
+            <h4
+              className="text-gray-500 uppercase tracking-[0.3em] mb-2.5"
+              style={{ fontSize: 'clamp(12px, 1.2vw, 16px)' }}
             >
               Client
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider break-words"
-              style={{ 
-                fontSize: 'clamp(16px, 1.5vw, 26px)',
+              style={{
+                fontSize: 'clamp(22px, 2.5vw, 38px)',
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
                 lineHeight: '1.2'
@@ -368,19 +405,19 @@ export default function CampaignHeroBella({
         {/* Services List - stacked vertically */}
         {services.length > 0 && (
           <div>
-            <h4 
-              className="text-gray-500 uppercase tracking-[0.3em] mb-2"
-              style={{ fontSize: 'clamp(10px, 0.8vw, 13px)' }}
+            <h4
+              className="text-gray-500 uppercase tracking-[0.3em] mb-2.5"
+              style={{ fontSize: 'clamp(12px, 1.2vw, 16px)' }}
             >
               Services
             </h4>
-            <div className="flex flex-col gap-0.5">
+            <div className="flex flex-col gap-1.5">
               {services.map((service, i) => (
-                <span 
-                  key={i} 
+                <span
+                  key={i}
                   className="font-bold text-white uppercase tracking-wider leading-tight break-words"
-                  style={{ 
-                    fontSize: 'clamp(13px, 1.15vw, 18px)',
+                  style={{
+                    fontSize: 'clamp(16px, 1.6vw, 24px)',
                     wordBreak: 'break-word',
                     overflowWrap: 'break-word',
                     lineHeight: '1.3'
@@ -396,15 +433,15 @@ export default function CampaignHeroBella({
         {/* Year */}
         {year && (
           <div>
-            <h4 
-              className="text-gray-500 uppercase tracking-[0.3em] mb-2"
-              style={{ fontSize: 'clamp(10px, 0.8vw, 13px)' }}
+            <h4
+              className="text-gray-500 uppercase tracking-[0.3em] mb-2.5"
+              style={{ fontSize: 'clamp(12px, 1.2vw, 16px)' }}
             >
               Year
             </h4>
-            <p 
+            <p
               className="font-bold text-white uppercase tracking-wider"
-              style={{ fontSize: 'clamp(16px, 1.5vw, 26px)' }}
+              style={{ fontSize: 'clamp(22px, 2.5vw, 38px)' }}
             >
               {year}
             </p>
@@ -414,29 +451,29 @@ export default function CampaignHeroBella({
         {/* Impact Stats - stacked vertically */}
         {stats && stats.length > 0 && (
           <div>
-            <h4 
-              className="text-gray-500 uppercase tracking-[0.3em] mb-2.5"
-              style={{ fontSize: 'clamp(10px, 0.8vw, 13px)' }}
+            <h4
+              className="text-gray-500 uppercase tracking-[0.3em] mb-3"
+              style={{ fontSize: 'clamp(12px, 1.2vw, 16px)' }}
             >
               Impact
             </h4>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2.5">
               {stats.slice(0, 4).map((stat, i) => (
-                <div key={i} className="flex items-baseline gap-3 flex-wrap">
-                  <span 
+                <div key={i} className="flex items-baseline gap-3.5 flex-wrap">
+                  <span
                     className="font-black leading-none shrink-0"
-                    style={{ 
-                      fontFamily: 'var(--font-american-grotesk-compressed)', 
+                    style={{
+                      fontFamily: 'var(--font-american-grotesk-compressed)',
                       color: accentColor,
-                      fontSize: 'clamp(22px, 2.5vw, 36px)'
+                      fontSize: 'clamp(36px, 4.5vw, 56px)'
                     }}
                   >
                     {stat.value}
                   </span>
-                  <p 
+                  <p
                     className="text-gray-500 uppercase tracking-[0.2em] break-words"
-                    style={{ 
-                      fontSize: 'clamp(10px, 0.85vw, 13px)',
+                    style={{
+                      fontSize: 'clamp(13px, 1.3vw, 18px)',
                       wordBreak: 'break-word',
                       overflowWrap: 'break-word',
                       lineHeight: '1.3'
@@ -453,10 +490,18 @@ export default function CampaignHeroBella({
 
       {/* Description overlay - Desktop */}
       {description && (
-        <div className="hidden lg:block absolute left-[26%] xl:left-[28%] right-6 xl:right-8 z-20" style={{ bottom: 'clamp(30px, 4vh, 50px)' }}>
-          <p 
-            className="uppercase tracking-wider text-white/60 max-w-xl"
-            style={{ fontSize: 'clamp(8px, 0.7vw, 10px)' }}
+        <div className="hidden lg:block absolute z-20" style={{ 
+          left: 'clamp(24%, 26vw, 30%)', 
+          right: 'clamp(24px, 3vw, 48px)', 
+          bottom: 'clamp(30px, 4vh, 60px)' 
+        }}>
+          <p
+            className="uppercase tracking-wider text-white/60"
+            style={{ 
+              fontSize: 'clamp(9px, 0.8vw, 12px)',
+              maxWidth: 'clamp(300px, 40vw, 600px)',
+              lineHeight: '1.5'
+            }}
           >
             {description}
           </p>
@@ -465,9 +510,9 @@ export default function CampaignHeroBella({
 
       {/* Tablet Layout */}
       <div className="hidden md:block lg:hidden w-full pt-24 px-6 sm:px-8 pb-16 relative z-20">
-        <h1 
-          className="font-black uppercase mb-8 break-words" 
-          style={{ 
+        <h1
+          className="font-black uppercase mb-8 break-words"
+          style={{
             fontFamily: 'var(--font-american-grotesk-compressed)',
             fontSize: 'clamp(42px, 7vw, 64px)',
             lineHeight: '1.1',
@@ -476,7 +521,7 @@ export default function CampaignHeroBella({
             paddingRight: 'clamp(16px, 3vw, 24px)'
           }}
         >
-          {projectName}
+          {formatProjectName(projectName)}
         </h1>
         <div className="w-full aspect-[16/10] relative rounded-xl overflow-hidden mb-8">
           {heroImage && <Image src={heroImage} alt={projectName} fill className="object-cover" priority />}
@@ -484,7 +529,7 @@ export default function CampaignHeroBella({
         <div className="space-y-8">
           {description && (
             <div>
-              <p 
+              <p
                 className="leading-relaxed text-gray-300 max-w-2xl"
                 style={{ fontSize: 'clamp(14px, 1.8vw, 16px)' }}
               >
@@ -495,10 +540,10 @@ export default function CampaignHeroBella({
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             {stats?.slice(0, 4).map((stat, i) => (
               <div key={i} className="border-l-2 pl-3 sm:pl-4" style={{ borderColor: accentColor }}>
-                <span 
-                  className="font-black block mb-1" 
-                  style={{ 
-                    color: accentColor, 
+                <span
+                  className="font-black block mb-1"
+                  style={{
+                    color: accentColor,
                     fontFamily: 'var(--font-american-grotesk-compressed)',
                     fontSize: 'clamp(20px, 3.5vw, 32px)',
                     lineHeight: '1.1'
@@ -506,9 +551,9 @@ export default function CampaignHeroBella({
                 >
                   {stat.value}
                 </span>
-                <span 
+                <span
                   className="text-gray-500 uppercase tracking-widest block break-words"
-                  style={{ 
+                  style={{
                     fontSize: 'clamp(9px, 1.1vw, 11px)',
                     wordBreak: 'break-word',
                     overflowWrap: 'break-word',
@@ -524,15 +569,15 @@ export default function CampaignHeroBella({
             <div className="pt-4 space-y-4">
               {client && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.3em] mb-1"
                     style={{ fontSize: 'clamp(9px, 1.1vw, 11px)' }}
                   >
                     Client
                   </h4>
-                  <p 
+                  <p
                     className="font-bold text-white uppercase break-words"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(14px, 2vw, 18px)',
                       wordBreak: 'break-word',
                       overflowWrap: 'break-word'
@@ -544,7 +589,7 @@ export default function CampaignHeroBella({
               )}
               {services.length > 0 && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.3em] mb-1"
                     style={{ fontSize: 'clamp(9px, 1.1vw, 11px)' }}
                   >
@@ -552,10 +597,10 @@ export default function CampaignHeroBella({
                   </h4>
                   <div className="flex flex-col gap-1">
                     {services.map((service, i) => (
-                      <span 
-                        key={i} 
+                      <span
+                        key={i}
                         className="font-bold text-white uppercase break-words"
-                        style={{ 
+                        style={{
                           fontSize: 'clamp(12px, 1.6vw, 15px)',
                           wordBreak: 'break-word',
                           overflowWrap: 'break-word'
@@ -569,13 +614,13 @@ export default function CampaignHeroBella({
               )}
               {year && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.3em] mb-1"
                     style={{ fontSize: 'clamp(9px, 1.1vw, 11px)' }}
                   >
                     Year
                   </h4>
-                  <p 
+                  <p
                     className="font-bold text-white uppercase"
                     style={{ fontSize: 'clamp(14px, 2vw, 18px)' }}
                   >
@@ -589,17 +634,17 @@ export default function CampaignHeroBella({
       </div>
 
       {/* Mobile Layout */}
-      <div 
+      <div
         className="md:hidden w-full pb-12 relative z-20"
-        style={{ 
+        style={{
           paddingTop: 'clamp(100px, 15vw, 120px)',
           paddingLeft: 'clamp(20px, 5vw, 24px)',
           paddingRight: 'clamp(20px, 5vw, 24px)'
         }}
       >
-        <h1 
-          className="font-black uppercase mb-8" 
-          style={{ 
+        <h1
+          className="font-black uppercase mb-8"
+          style={{
             fontFamily: 'var(--font-american-grotesk-compressed)',
             fontSize: 'clamp(36px, 10vw, 52px)',
             lineHeight: '1.1',
@@ -608,9 +653,9 @@ export default function CampaignHeroBella({
             overflowWrap: 'break-word'
           }}
         >
-          {projectName}
+          {formatProjectName(projectName)}
         </h1>
-        <div 
+        <div
           className="aspect-[4/3] relative rounded-xl overflow-hidden mb-10"
           style={{
             width: '100%',
@@ -622,9 +667,9 @@ export default function CampaignHeroBella({
         <div className="space-y-7 sm:space-y-8">
           {description && (
             <div>
-              <p 
+              <p
                 className="leading-relaxed text-gray-300"
-                style={{ 
+                style={{
                   fontSize: 'clamp(15px, 4vw, 17px)',
                   lineHeight: '1.6',
                   wordBreak: 'break-word'
@@ -637,18 +682,18 @@ export default function CampaignHeroBella({
           {stats && stats.length > 0 && (
             <div className="grid grid-cols-2 gap-4 sm:gap-5">
               {stats.slice(0, 4).map((stat, i) => (
-                <div 
-                  key={i} 
-                  className="border-l-2" 
-                  style={{ 
+                <div
+                  key={i}
+                  className="border-l-2"
+                  style={{
                     borderColor: accentColor,
                     paddingLeft: 'clamp(12px, 3vw, 16px)'
                   }}
                 >
-                  <span 
-                    className="font-black block mb-1 sm:mb-1.5" 
-                    style={{ 
-                      color: accentColor, 
+                  <span
+                    className="font-black block mb-1 sm:mb-1.5"
+                    style={{
+                      color: accentColor,
                       fontFamily: 'var(--font-american-grotesk-compressed)',
                       fontSize: 'clamp(22px, 6vw, 28px)',
                       lineHeight: '1.1'
@@ -656,9 +701,9 @@ export default function CampaignHeroBella({
                   >
                     {stat.value}
                   </span>
-                  <span 
+                  <span
                     className="text-gray-500 uppercase tracking-widest leading-tight block"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(10px, 2.5vw, 12px)',
                       lineHeight: '1.3'
                     }}
@@ -673,18 +718,18 @@ export default function CampaignHeroBella({
             <div className="pt-9 sm:pt-10 space-y-6 sm:space-y-7 border-t border-white/10" style={{ marginTop: 'clamp(24px, 6vw, 32px)' }}>
               {client && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2 sm:mb-2.5"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(10px, 2.5vw, 12px)',
                       lineHeight: '1.4'
                     }}
                   >
                     Client
                   </h4>
-                  <p 
+                  <p
                     className="font-bold text-white uppercase"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(16px, 4.5vw, 20px)',
                       lineHeight: '1.3',
                       wordBreak: 'break-word'
@@ -696,9 +741,9 @@ export default function CampaignHeroBella({
               )}
               {services.length > 0 && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2 sm:mb-2.5"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(10px, 2.5vw, 12px)',
                       lineHeight: '1.4'
                     }}
@@ -707,10 +752,10 @@ export default function CampaignHeroBella({
                   </h4>
                   <div className="flex flex-col gap-2 sm:gap-2.5">
                     {services.map((service, i) => (
-                      <span 
-                        key={i} 
+                      <span
+                        key={i}
                         className="font-bold text-white uppercase"
-                        style={{ 
+                        style={{
                           fontSize: 'clamp(14px, 3.5vw, 16px)',
                           lineHeight: '1.4',
                           wordBreak: 'break-word'
@@ -724,18 +769,18 @@ export default function CampaignHeroBella({
               )}
               {year && (
                 <div>
-                  <h4 
+                  <h4
                     className="text-gray-500 uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2 sm:mb-2.5"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(10px, 2.5vw, 12px)',
                       lineHeight: '1.4'
                     }}
                   >
                     Year
                   </h4>
-                  <p 
+                  <p
                     className="font-bold text-white uppercase"
-                    style={{ 
+                    style={{
                       fontSize: 'clamp(16px, 4.5vw, 20px)',
                       lineHeight: '1.3'
                     }}

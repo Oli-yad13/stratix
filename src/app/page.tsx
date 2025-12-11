@@ -309,7 +309,7 @@ export default function Home() {
         </div>
 
         {/* Hero Section */}
-        <section className="hero-section-mobile relative flex items-start px-4 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(2rem, 6vh, 6rem)', paddingBottom: 'clamp(6rem, 15vh, 10rem)', minHeight: '60vh' }}>
+        <section className="hero-section-mobile relative flex items-start px-4 sm:px-4 lg:px-4" style={{ paddingTop: 'clamp(6rem, 12vh, 12rem)', paddingBottom: 'clamp(6rem, 15vh, 10rem)', minHeight: '60vh' }}>
           <div className="w-full">
             <div className="relative" style={{ paddingLeft: 'clamp(0.75rem, 3vw, 4rem)', paddingRight: 'clamp(0.75rem, 3vw, 2rem)' }}>
               {/* Large Typography with custom layout */}

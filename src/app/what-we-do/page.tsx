@@ -1169,7 +1169,7 @@ export default function WhatWeDoPage() {
             <div className="w-full mx-auto bg-[#0a0a0a]">
 
               {/* Hero Section - Bella Style Campaign Showcase */}
-              <div className="relative w-full">
+              <div className="relative w-full" style={{ height: '100vh', minHeight: '100vh' }}>
                 <CampaignHeroBella
                   projectName={selectedProject.name}
                   category={selectedProject.category}
@@ -1182,7 +1182,7 @@ export default function WhatWeDoPage() {
                   stats={selectedProject.stats}
                   className="detail-hero-section"
                 />
-                  </div>
+              </div>
 
               {/* Story Sections - Bella Style */}
               <div className="campaign-story-container bg-[#0a0a0a]">
@@ -1222,28 +1222,29 @@ export default function WhatWeDoPage() {
                   accentColor={selectedProject.color}
                 />
 
-                {/* Image Gallery - Simple Grid */}
+                {/* Image Gallery - Bento Box Layout */}
                 {selectedProject.galleries && selectedProject.galleries.length > 0 && (() => {
                   // Collect all images from all galleries
                   const allImages = selectedProject.galleries.flatMap(gallery => gallery.images);
-                  // Bento box style layout - matching the demo structure
+                  // Bento box style layout - pattern ensures no gaps
+                  // Pattern: 4 columns, wide items span 2 columns, all items are 1 row tall
                   const bentoSpans = [
                     "col-span-1",                      // 0 - small
-                    "sm:col-span-2",                   // 1 - wide
+                    "col-span-1 md:col-span-2",        // 1 - wide (takes 2 cols on md+)
                     "col-span-1",                      // 2 - small
                     "col-span-1",                      // 3 - small
                     "col-span-1",                      // 4 - small
-                    "sm:col-span-2",                   // 5 - wide
+                    "col-span-1 md:col-span-2",        // 5 - wide
                     "col-span-1",                      // 6 - small
                     "col-span-1",                      // 7 - small
                     "col-span-1",                      // 8 - small
                     "col-span-1",                      // 9 - small
                     "col-span-1",                      // 10 - small
-                    "sm:col-span-2",                   // 11 - wide
+                    "col-span-1 md:col-span-2",        // 11 - wide
                     "col-span-1",                      // 12 - small
                     "col-span-1",                      // 13 - small
                     "col-span-1",                      // 14 - small
-                    "sm:col-span-2",                   // 15 - wide (bottom)
+                    "col-span-1 md:col-span-2",        // 15 - wide
                   ];
                   
                   const galleryData = allImages.slice(0, 16).map((img, index) => ({
@@ -1251,7 +1252,7 @@ export default function WhatWeDoPage() {
                     src: img,
                     alt: `Image ${index + 1}`,
                     title: `Image ${String(index + 1).padStart(2, '0')}`,
-                    span: bentoSpans[index] || "col-span-1"
+                    span: bentoSpans[index] || "col-span-1 row-span-1"
                   }));
                   
                   return (

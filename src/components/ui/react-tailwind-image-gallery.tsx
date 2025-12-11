@@ -16,14 +16,22 @@ interface GalleryProps {
 }
 
 export function Gallery({ data, onImageClick }: GalleryProps) {
+  // Determine aspect ratio based on span class
+  const getAspectRatio = (span: string) => {
+    if (span.includes('row-span-2')) return 'aspect-[2/3]'; // Tall portrait
+    if (span.includes('col-span-2') && !span.includes('row-span-2')) return 'aspect-[2/1]'; // Wide landscape
+    if (span.includes('col-span-2') && span.includes('row-span-2')) return 'aspect-[4/3]'; // Large square-ish
+    return 'aspect-square'; // Default square
+  };
+
   return (
-    <section id="portfolio" className="py-12 sm:py-16 md:py-20 bg-[#0a0a0a] w-full">
-      <div className="w-full flex justify-center px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 max-w-[1600px] mx-auto w-full">
+    <section id="portfolio" className="py-4 sm:py-6 md:py-8 bg-[#0a0a0a] w-full">
+      <div className="w-full flex justify-center px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 max-w-[1600px] mx-auto w-full" style={{ gridAutoFlow: 'row dense' }}>
           {data.map((img) => (
             <div
               key={img.id}
-              className={`group cursor-pointer relative overflow-hidden rounded-lg aspect-square ${img.span}`}
+              className={`group cursor-pointer relative overflow-hidden rounded-lg ${getAspectRatio(img.span)} ${img.span}`}
               onClick={() => onImageClick(img.src)}
             >
               <img

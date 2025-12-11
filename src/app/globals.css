@@ -652,7 +652,7 @@ a {
   position: relative;
   width: 100%;
   background-color: #0a0a0a !important;
-  padding: clamp(40px, 5vw, 60px) 0;
+  padding: clamp(24px, 4vw, 60px) 0;
   margin-top: clamp(-40px, -4vw, -20px);
   display: flex;
   align-items: flex-start;
@@ -684,10 +684,10 @@ a {
   max-width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: clamp(30px, 4vw, 60px);
+  grid-template-columns: clamp(120px, 15vw, 220px) 1fr;
+  gap: clamp(24px, 4vw, 60px);
   align-items: start;
-  padding: clamp(40px, 5vw, 60px) clamp(100px, 12vw, 240px);
+  padding: clamp(40px, 5vw, 60px) clamp(24px, 12vw, 240px);
 }
 
 .story-label {
@@ -717,7 +717,7 @@ a {
 
 .story-title {
   font-family: var(--font-american-grotesk-compressed), Arial, sans-serif;
-  font-size: clamp(64px, 10vw, 180px);
+  font-size: clamp(32px, 8vw, 180px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -729,13 +729,13 @@ a {
 
 .story-description {
   font-family: var(--font-american-grotesk), Arial, sans-serif;
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: clamp(16px, 2.5vw, 40px);
   font-weight: 400;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
   max-width: 100%;
   margin-top: 0;
-  margin-bottom: clamp(48px, 6vw, 80px);
+  margin-bottom: clamp(32px, 5vw, 80px);
 }
 
 .story-image {
@@ -825,8 +825,8 @@ a {
 @media (max-width: 1024px) {
   .story-content-wrapper {
     grid-template-columns: 1fr;
-    gap: clamp(24px, 3vw, 40px);
-    padding: clamp(32px, 4vw, 60px) clamp(24px, 4vw, 60px);
+    gap: clamp(20px, 2.5vw, 36px);
+    padding: clamp(24px, 3vw, 50px) clamp(20px, 3vw, 50px);
   }
 
   .story-label {
@@ -845,14 +845,14 @@ a {
   }
 
   .story-title {
-    font-size: clamp(36px, 8vw, 64px);
+    font-size: clamp(28px, 6vw, 56px);
     margin-bottom: clamp(8px, 1vw, 16px);
   }
 
   .story-description {
-    font-size: clamp(18px, 2.5vw, 28px);
+    font-size: clamp(15px, 2vw, 24px);
     line-height: 1.5;
-    margin-bottom: clamp(32px, 4vw, 60px);
+    margin-bottom: clamp(24px, 3vw, 50px);
   }
 
   .story-image {
@@ -878,8 +878,8 @@ a {
   }
 
   .story-content-wrapper {
-    padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 24px);
-    gap: clamp(20px, 3vw, 32px);
+    padding: clamp(20px, 3vw, 36px) clamp(16px, 3vw, 24px);
+    gap: clamp(16px, 2.5vw, 28px);
   }
 
   .label-text {
@@ -888,14 +888,14 @@ a {
   }
 
   .story-title {
-    font-size: clamp(28px, 7vw, 48px);
+    font-size: clamp(24px, 5.5vw, 42px);
     margin-bottom: clamp(6px, 1vw, 12px);
   }
 
   .story-description {
-    font-size: clamp(16px, 2vw, 22px);
+    font-size: clamp(14px, 1.8vw, 20px);
     line-height: 1.5;
-    margin-bottom: clamp(24px, 4vw, 48px);
+    margin-bottom: clamp(20px, 3vw, 40px);
   }
 
   .story-image {
@@ -915,17 +915,17 @@ a {
   }
 
   .story-content-wrapper {
-    padding: clamp(20px, 4vw, 32px) clamp(12px, 3vw, 20px);
-    gap: clamp(16px, 3vw, 24px);
+    padding: clamp(16px, 3vw, 28px) clamp(12px, 2.5vw, 20px);
+    gap: clamp(14px, 2.5vw, 22px);
   }
 
   .story-title {
-    font-size: clamp(24px, 6vw, 40px);
+    font-size: clamp(20px, 5vw, 36px);
   }
 
   .story-description {
-    font-size: clamp(14px, 1.8vw, 18px);
-    margin-bottom: clamp(20px, 3vw, 40px);
+    font-size: clamp(13px, 1.6vw, 16px);
+    margin-bottom: clamp(16px, 2.5vw, 32px);
   }
 
   .story-image {
@@ -945,6 +945,12 @@ a {
 }
 
 /* Hero Section Text Overflow Prevention */
+.detail-hero-section {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+}
+
 .detail-hero-section h1 {
   word-break: break-word;
   overflow-wrap: break-word;
