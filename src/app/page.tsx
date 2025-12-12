@@ -118,8 +118,8 @@ export default function Home() {
     mm.add("(max-width: 768px)", () => {
       // Mobile adjustments - MUCH BIGGER TEXT
       gsap.set(".main-h1", {
-        fontSize: "clamp(75px, 20vw, 140px)",
-        lineHeight: "clamp(70px, 19vw, 130px)",
+        fontSize: "clamp(60px, 17vw, 140px)",
+        lineHeight: "clamp(56px, 16vw, 130px)",
         letterSpacing: "-1.5px",
         fontWeight: "900",
         color: "rgb(14, 22, 35)"
@@ -139,10 +139,10 @@ export default function Home() {
 
       // Description section - mobile: smaller text, bottom left positioning
       gsap.set(".hero-description", {
-        marginTop: "-4rem",
-        paddingRight: "1rem",
+        marginTop: "2rem",
+        paddingRight: "1.5rem",
         paddingLeft: "0rem",
-        maxWidth: "85%",
+        maxWidth: "90%",
         force3D: false
       });
 
