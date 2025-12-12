@@ -24,12 +24,12 @@ const ScrambleText = memo(function ScrambleText({ text }: { text: string }) {
     e.stopPropagation();
     if (isAnimatingRef.current || !textRef.current) return;
     isAnimatingRef.current = true;
-    
+
     let iteration = 0;
     const maxIterations = 8;
     const span = textRef.current;
     const originalText = text;
-    
+
     const interval = setInterval(() => {
       const scrambled = originalText
         .split("")
@@ -39,10 +39,10 @@ const ScrambleText = memo(function ScrambleText({ text }: { text: string }) {
           return characters[Math.floor(Math.random() * characters.length)];
         })
         .join("");
-      
+
       span.textContent = scrambled;
       iteration++;
-      
+
       if (iteration > maxIterations) {
         clearInterval(interval);
         span.textContent = originalText;
@@ -56,7 +56,7 @@ const ScrambleText = memo(function ScrambleText({ text }: { text: string }) {
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       className="text-white hover:text-[#E8FF85] transition-colors duration-300 cursor-pointer"
-      style={{ 
+      style={{
         display: 'inline-block',
         whiteSpace: 'nowrap',
         overflow: 'hidden',
@@ -69,13 +69,13 @@ const ScrambleText = memo(function ScrambleText({ text }: { text: string }) {
 });
 
 // Isolated NavLink component - each is its own fixed unit
-const NavLink = memo(function NavLink({ 
-  href, 
-  label, 
-  isExternal = false 
-}: { 
-  href: string; 
-  label: string; 
+const NavLink = memo(function NavLink({
+  href,
+  label,
+  isExternal = false
+}: {
+  href: string;
+  label: string;
   isExternal?: boolean;
 }) {
   const containerStyles: React.CSSProperties = {
@@ -88,7 +88,7 @@ const NavLink = memo(function NavLink({
 
   const linkStyles: React.CSSProperties = {
     fontFamily: '"American Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
-    fontSize: 'clamp(18px, 2vw, 24px)',
+    fontSize: 'clamp(12px, 1.8vw, 28px)',
     fontWeight: 400,
     lineHeight: '1.5',
     display: 'block',
@@ -119,11 +119,11 @@ const NavLink = memo(function NavLink({
 });
 
 // Isolated SocialLink component - each is its own fixed unit
-const SocialLink = memo(function SocialLink({ 
-  href, 
-  label 
-}: { 
-  href: string; 
+const SocialLink = memo(function SocialLink({
+  href,
+  label
+}: {
+  href: string;
   label: string;
 }) {
   return (
@@ -140,7 +140,7 @@ const SocialLink = memo(function SocialLink({
         rel="noopener noreferrer"
         style={{
           fontFamily: '"American Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
-          fontSize: 'clamp(18px, 2vw, 24px)',
+          fontSize: 'clamp(12px, 1.8vw, 28px)',
           fontWeight: 400,
           lineHeight: '1.5',
           display: 'block',
@@ -230,7 +230,7 @@ export default function StickyFooter() {
   }, []);
 
   return (
-    <footer ref={footerRef} className="relative w-full min-h-screen bg-[#0E1623] border-t border-white/10 overflow-hidden flex flex-col">
+    <footer ref={footerRef} className="relative w-full min-h-screen bg-[#0E1623] border-t border-white/10 overflow-x-clip flex flex-col">
       {/* Animated Lines - Full Width, Sine Wave Effect */}
       <div ref={dotsRef} className="absolute left-0 w-full h-16 flex items-end justify-between px-4 pointer-events-none z-10" style={{ top: 'clamp(5rem, 10vw, 2rem)' }}>
         {Array.from({ length: 80 }).map((_, i) => (
@@ -246,22 +246,22 @@ export default function StickyFooter() {
         className="flex-1 flex flex-col justify-center py-16 md:py-24 lg:py-32"
         style={{
           paddingLeft: 'clamp(24px, 5vw, 80px)',
-          paddingRight: 'clamp(24px, 5vw, 80px)',
-          paddingTop: 'clamp(10rem, 20vw, 12rem)',
-          marginTop: 'clamp(4rem, 8vw, 6rem)',
+          paddingRight: 'clamp(32px, 6vw, 120px)',
+          paddingTop: 'clamp(6rem, 12vw, 10rem)',
+          marginTop: 'clamp(2rem, 4vw, 4rem)',
         }}
       >
         {/* Content Grid - Horizontal layout matching ArchetypeAI exactly */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-16 md:gap-20 lg:gap-24 xl:gap-32">
 
           {/* Tagline - Left */}
-          <div className="lg:flex-[0_0_auto] lg:max-w-[900px] xl:max-w-[1000px] text-left" style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
+          <div className="lg:flex-[0_0_auto] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[1000px] text-left" style={{ marginTop: 'clamp(1rem, 2vw, 3rem)' }}>
             <h3
               className="text-white"
               style={{
                 fontFamily: '"PPNeueMontreal", Arial, sans-serif',
                 fontWeight: 400,
-                fontSize: 'clamp(48px, 8vw, 120px)',
+                fontSize: 'clamp(32px, 5.5vw, 120px)',
                 lineHeight: '1.1',
                 letterSpacing: '-1px',
                 color: 'rgb(255, 255, 255)',
@@ -272,9 +272,9 @@ export default function StickyFooter() {
           </div>
 
           {/* Right Side - Navigation and Social Links */}
-          <div className="flex flex-row gap-16 md:gap-20 lg:gap-24 xl:gap-32">
+          <div className="flex flex-row gap-6 md:gap-10 lg:gap-16 xl:gap-20 flex-shrink-0">
             {/* Navigation Links Column */}
-            <div className="flex flex-col gap-3 md:gap-4">
+            <div className="flex flex-col gap-2 md:gap-3">
               <NavLink href="/" label="Home" />
               <NavLink href="/what-we-do" label="Works" />
               <NavLink href="/services" label="Services" />
@@ -286,7 +286,7 @@ export default function StickyFooter() {
             </div>
 
             {/* Social Links Column */}
-            <div className="flex flex-col gap-3 md:gap-4">
+            <div className="flex flex-col gap-2 md:gap-3">
               <SocialLink href="https://linkedin.com/company/stratixstudio" label="LinkedIn" />
               <SocialLink href="https://x.com/stratixstudio" label="X" />
               <SocialLink href="https://instagram.com/stratixstudio" label="Instagram" />
@@ -294,14 +294,15 @@ export default function StickyFooter() {
             </div>
 
             {/* Copyright Column */}
-            <div className="flex flex-col justify-start">
+            <div className="flex flex-col justify-start flex-shrink-0 min-w-fit">
               <p
                 style={{
                   fontFamily: '"American Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
-                  fontSize: 'clamp(18px, 2vw, 24px)',
+                  fontSize: 'clamp(10px, 1.2vw, 18px)',
                   fontWeight: 400,
-                  lineHeight: '1.5',
+                  lineHeight: '1.4',
                   color: 'rgb(128, 128, 128)',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 © 2025 Stratix Studio
@@ -312,7 +313,7 @@ export default function StickyFooter() {
       </div>
 
       {/* Bottom Section - MASSIVE Brand Name */}
-      <div className="relative w-full mt-auto overflow-hidden">
+      <div className="relative w-full mt-auto overflow-hidden" style={{ paddingTop: 'clamp(2rem, 4vw, 4rem)' }}>
         <div
           className="flex items-end justify-between pl-2 md:pl-4 lg:pl-8 pr-4 md:pr-8 lg:pr-12 pb-4 md:pb-8 lg:pb-16"
         >
@@ -323,7 +324,7 @@ export default function StickyFooter() {
               fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
               fontWeight: 900,
               fontStyle: 'italic',
-              fontSize: 'clamp(100px, 22vw, 520px)',
+              fontSize: 'clamp(80px, 18vw, 520px)',
               transform: 'translateY(15%)',
               maxWidth: '70%',
             }}

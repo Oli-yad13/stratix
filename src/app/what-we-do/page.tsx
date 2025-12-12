@@ -764,10 +764,10 @@ export default function WhatWeDoPage() {
         // Sections animate in with stagger
         tl.fromTo(".detail-section",
           { y: 60, opacity: 0 },
-          { 
-            y: 0, 
-            opacity: 1, 
-            duration: 0.8, 
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
             ease: "power3.out",
             stagger: 0.2
           },
@@ -866,13 +866,13 @@ export default function WhatWeDoPage() {
           );
           gsap.fromTo(".detail-section",
             { y: direction === 'next' ? 40 : -40, opacity: 0 },
-            { 
-              y: 0, 
-              opacity: 1, 
-              duration: 0.6, 
-              ease: "power3.out", 
-              stagger: 0.15, 
-              delay: 0.3 
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: "power3.out",
+              stagger: 0.15,
+              delay: 0.3
             }
           );
         });
@@ -898,197 +898,184 @@ export default function WhatWeDoPage() {
         {/* Noise texture overlay */}
         <div className="noise-overlay" />
 
-      {/* Navbar */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 lg:px-6 pt-2 sm:pt-3 lg:pt-4">
-        <Navbar variant="dark" backgroundColor="#0a0a0a" />
-      </div>
+        {/* Navbar */}
+        <div className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 lg:px-6 pt-2 sm:pt-3 lg:pt-4">
+          <Navbar variant="dark" backgroundColor="#0a0a0a" />
+        </div>
 
-      {/* Main content - Split screen */}
-      <div className="flex flex-col lg:flex-row min-h-screen pt-20 sm:pt-24 md:pt-28 lg:pt-32 relative z-0">
-        {/* Left Panel - Company names stacked */}
-        <div 
-          className="w-full lg:w-[55%] flex flex-col justify-center relative z-0 overflow-y-auto scrollbar-hide" 
-          style={{ 
-            paddingLeft: 'clamp(16px, 4vw, 100px)', 
-            paddingRight: 'clamp(16px, 4vw, 32px)',
-            minHeight: 'calc(100vh - 4rem)',
-            paddingTop: 'clamp(4rem, 8vw, 6rem)',
-            paddingBottom: 'clamp(1rem, 3vw, 2rem)'
-          }}
-        >
-          <p
-            className="hero-title uppercase tracking-[0.3em] text-white/40 mb-2 sm:mb-3 lg:mb-4 flex-shrink-0"
-            style={{ 
-              fontFamily: '"American Grotesk", Arial, sans-serif',
-              fontSize: 'clamp(8px, 1.2vw, 11px)'
+        {/* Main content - Split screen */}
+        <div className="flex flex-col lg:flex-row min-h-screen pt-20 sm:pt-24 md:pt-28 lg:pt-32 relative z-0">
+          {/* Left Panel - Company names stacked */}
+          <div
+            className="w-full lg:w-[55%] flex flex-col justify-center relative z-0 overflow-y-auto scrollbar-hide"
+            style={{
+              paddingLeft: 'clamp(16px, 4vw, 100px)',
+              paddingRight: 'clamp(16px, 4vw, 32px)',
+              minHeight: 'calc(100vh - 4rem)',
+              paddingTop: 'clamp(4rem, 8vw, 6rem)',
+              paddingBottom: 'clamp(1rem, 3vw, 2rem)'
             }}
           >
-            — HOVER THE NAMES —
-          </p>
-
-          <div className="flex-1 flex flex-col justify-center min-h-0 gap-1 sm:gap-2">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                className="project-name group cursor-pointer overflow-hidden flex-shrink-0"
-                onMouseEnter={() => handleProjectHover(project, index)}
-                onMouseLeave={handleProjectLeave}
-                onTouchStart={() => handleProjectTouchStart(project, index)}
-                onTouchEnd={handleProjectTouchEnd}
-                onClick={() => openProjectDetail(project)}
-              >
-                <h2
-                  className="transition-all duration-300"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: "clamp(24px, 6vw, 70px)",
-                    lineHeight: 1.1,
-                    letterSpacing: "clamp(-1.5px, -0.5vw, -1px)",
-                    color: hoveredIndex === index ? project.color : "white",
-                    transform: hoveredIndex === index ? "translateX(16px)" : "translateX(0)",
-                    opacity: hoveredIndex !== null && hoveredIndex !== index ? 0.3 : 1,
-                    transition: "all 0.3s ease",
-                    WebkitFontSmoothing: "antialiased",
-                    MozOsxFontSmoothing: "grayscale",
-                    textRendering: "optimizeLegibility"
-                  }}
-                >
-                  {project.name}
-                </h2>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-auto pt-2 sm:pt-4 flex items-center gap-3 flex-shrink-0">
-            <div className="h-[1px] w-8 bg-white/30" />
             <p
-              className="text-white/40"
+              className="hero-title uppercase tracking-[0.3em] text-white/40 mb-2 sm:mb-3 lg:mb-4 flex-shrink-0"
               style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
-                fontSize: "clamp(10px, 1.2vw, 11px)",
-                letterSpacing: "0.1em",
+                fontSize: 'clamp(8px, 1.2vw, 11px)'
               }}
             >
-              {projects.length} COLLABORATIONS
+              — HOVER THE NAMES —
             </p>
-          </div>
-        </div>
 
-        {/* Right Panel - Placeholder animation */}
-        <div className="flex w-full lg:w-[50%] items-center justify-center relative overflow-hidden py-8 lg:py-0 min-h-[300px] lg:min-h-0">
-          <div
-            className="absolute inset-0 transition-all duration-700"
-            style={{
-              background: `radial-gradient(circle at center, ${currentColor}15 0%, transparent 60%)`,
-            }}
-          />
-
-          <div
-            ref={circleRef}
-            className="right-circle relative rounded-full flex items-center justify-center"
-            style={{
-              width: 'clamp(150px, 40vw, 400px)',
-              height: 'clamp(150px, 40vw, 400px)',
-              border: `2px solid ${currentColor}40`,
-              transition: "border-color 0.5s ease",
-            }}
-          >
-            <div
-              className="absolute w-[60%] h-[60%] rounded-full"
-              style={{
-                border: `1px solid ${currentColor}25`,
-                transition: "border-color 0.5s ease",
-              }}
-            />
-            <div
-              className="w-3 h-3 lg:w-4 lg:h-4 rounded-full transition-all duration-500"
-              style={{
-                backgroundColor: currentColor,
-                boxShadow: `0 0 30px ${currentColor}80`,
-              }}
-            />
-            <div ref={linesRef} className="absolute inset-0 flex items-center justify-center">
-              {[...Array(8)].map((_, i) => (
+            <div className="flex-1 flex flex-col justify-center min-h-0 gap-1 sm:gap-2">
+              {projects.map((project, index) => (
                 <div
-                  key={i}
-                  className="animated-line absolute w-full h-[1px] origin-center"
-                  style={{
-                    background: `linear-gradient(90deg, transparent 0%, ${currentColor}30 50%, transparent 100%)`,
-                    transform: `rotate(${i * 22.5}deg)`,
-                    transition: "background 0.5s ease",
-                  }}
-                />
+                  key={project.id}
+                  className="project-name group cursor-pointer overflow-hidden flex-shrink-0"
+                  onMouseEnter={() => handleProjectHover(project, index)}
+                  onMouseLeave={handleProjectLeave}
+                  onTouchStart={() => handleProjectTouchStart(project, index)}
+                  onTouchEnd={handleProjectTouchEnd}
+                  onClick={() => openProjectDetail(project)}
+                >
+                  <h2
+                    className="transition-all duration-300"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "clamp(24px, 6vw, 70px)",
+                      lineHeight: 1.1,
+                      letterSpacing: "clamp(-1.5px, -0.5vw, -1px)",
+                      color: hoveredIndex === index ? project.color : "white",
+                      transform: hoveredIndex === index ? "translateX(16px)" : "translateX(0)",
+                      opacity: hoveredIndex !== null && hoveredIndex !== index ? 0.3 : 1,
+                      transition: "all 0.3s ease",
+                      WebkitFontSmoothing: "antialiased",
+                      MozOsxFontSmoothing: "grayscale",
+                      textRendering: "optimizeLegibility"
+                    }}
+                  >
+                    {project.name}
+                  </h2>
+                </div>
               ))}
             </div>
-          </div>
 
-          {/* Decorative lines - hidden on mobile, visible on desktop */}
-          <div className="hidden lg:block absolute top-10 sm:top-16 lg:top-20 right-8 sm:right-12 lg:right-20">
-            <div className="right-line h-[1px] mb-3 origin-right" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
-            <div className="right-line h-[1px] origin-right" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
-          </div>
-
-          <div className="hidden lg:block absolute bottom-10 sm:bottom-16 lg:bottom-20 left-8 sm:left-12 lg:left-20">
-            <div className="right-line h-[1px] mb-3 origin-left" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
-            <div className="right-line h-[1px] origin-left" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
-          </div>
-
-          {/* Selected project info - visible on mobile too */}
-          {activeProject && (
-            <div className="absolute bottom-4 sm:bottom-6 lg:bottom-10 sm:bottom-16 lg:bottom-20 right-4 sm:right-6 lg:right-8 sm:right-12 lg:right-20 text-right">
-              <p className="text-white/30 mb-1" style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: "clamp(9px, 1vw, 11px)", letterSpacing: "0.2em" }}>
-                SELECTED
-              </p>
-              <p style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: "clamp(14px, 3vw, 24px)", color: currentColor, letterSpacing: "-0.5px" }}>
-                {activeProject.name}
+            <div className="mt-auto pt-2 sm:pt-4 flex items-center gap-3 flex-shrink-0">
+              <div className="h-[1px] w-8 bg-white/30" />
+              <p
+                className="text-white/40"
+                style={{
+                  fontFamily: '"American Grotesk", Arial, sans-serif',
+                  fontSize: "clamp(10px, 1.2vw, 11px)",
+                  letterSpacing: "0.1em",
+                }}
+              >
+                {projects.length} COLLABORATIONS
               </p>
             </div>
-          )}
+          </div>
 
-          {/* Large number - visible on mobile but smaller */}
+          {/* Right Panel - Placeholder animation */}
+          <div className="flex w-full lg:w-[50%] items-center justify-center relative overflow-hidden py-8 lg:py-0 min-h-[300px] lg:min-h-0">
+            <div
+              className="absolute inset-0 transition-all duration-700"
+              style={{
+                background: `radial-gradient(circle at center, ${currentColor}15 0%, transparent 60%)`,
+              }}
+            />
+
+            <div
+              ref={circleRef}
+              className="right-circle relative rounded-full flex items-center justify-center"
+              style={{
+                width: 'clamp(150px, 40vw, 400px)',
+                height: 'clamp(150px, 40vw, 400px)',
+                border: `2px solid ${currentColor}40`,
+                transition: "border-color 0.5s ease",
+              }}
+            >
+              <div
+                className="absolute w-[60%] h-[60%] rounded-full"
+                style={{
+                  border: `1px solid ${currentColor}25`,
+                  transition: "border-color 0.5s ease",
+                }}
+              />
+              <div
+                className="w-3 h-3 lg:w-4 lg:h-4 rounded-full transition-all duration-500"
+                style={{
+                  backgroundColor: currentColor,
+                  boxShadow: `0 0 30px ${currentColor}80`,
+                }}
+              />
+              <div ref={linesRef} className="absolute inset-0 flex items-center justify-center">
+                {[...Array(8)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="animated-line absolute w-full h-[1px] origin-center"
+                    style={{
+                      background: `linear-gradient(90deg, transparent 0%, ${currentColor}30 50%, transparent 100%)`,
+                      transform: `rotate(${i * 22.5}deg)`,
+                      transition: "background 0.5s ease",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Decorative lines - hidden on mobile, visible on desktop */}
+            <div className="hidden lg:block absolute top-10 sm:top-16 lg:top-20 right-8 sm:right-12 lg:right-20">
+              <div className="right-line h-[1px] mb-3 origin-right" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
+              <div className="right-line h-[1px] origin-right" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
+            </div>
+
+            <div className="hidden lg:block absolute bottom-10 sm:bottom-16 lg:bottom-20 left-8 sm:left-12 lg:left-20">
+              <div className="right-line h-[1px] mb-3 origin-left" style={{ width: 'clamp(30px, 3vw, 48px)', backgroundColor: `${currentColor}30` }} />
+              <div className="right-line h-[1px] origin-left" style={{ width: 'clamp(40px, 5vw, 80px)', backgroundColor: `${currentColor}50` }} />
+            </div>
+
+            {/* Selected project info - visible on mobile too */}
+            {activeProject && (
+              <div className="absolute bottom-4 sm:bottom-6 lg:bottom-10 sm:bottom-16 lg:bottom-20 right-4 sm:right-6 lg:right-8 sm:right-12 lg:right-20 text-right">
+                <p className="text-white/30 mb-1" style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontSize: "clamp(9px, 1vw, 11px)", letterSpacing: "0.2em" }}>
+                  SELECTED
+                </p>
+                <p style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: "clamp(14px, 3vw, 24px)", color: currentColor, letterSpacing: "-0.5px" }}>
+                  {activeProject.name}
+                </p>
+              </div>
+            )}
+
+            {/* Large number - visible on mobile but smaller */}
+            <div
+              className="absolute top-1/2 left-1/2 lg:left-auto lg:right-8 sm:lg:right-12 lg:right-16 -translate-x-1/2 lg:translate-x-0 -translate-y-1/2 pointer-events-none transition-opacity duration-300"
+              style={{
+                fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                fontWeight: 900,
+                fontSize: "clamp(60px, 15vw, 200px)",
+                color: `${currentColor}08`,
+                lineHeight: 1,
+                opacity: hoveredIndex !== null ? 1 : 0.3,
+              }}
+            >
+              {hoveredIndex !== null ? String(hoveredIndex + 1).padStart(2, "0") : "00"}
+            </div>
+          </div>
+        </div>
+
+        {/* Project Detail Overlay */}
+        {isDetailOpen && selectedProject && (
           <div
-            className="absolute top-1/2 left-1/2 lg:left-auto lg:right-8 sm:lg:right-12 lg:right-16 -translate-x-1/2 lg:translate-x-0 -translate-y-1/2 pointer-events-none transition-opacity duration-300"
-            style={{
-              fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-              fontWeight: 900,
-              fontSize: "clamp(60px, 15vw, 200px)",
-              color: `${currentColor}08`,
-              lineHeight: 1,
-              opacity: hoveredIndex !== null ? 1 : 0.3,
-            }}
+            ref={detailRef}
+            className="fixed inset-0 z-50 bg-[#0a0a0a] w-full h-full"
+            style={{ opacity: 0 }}
           >
-            {hoveredIndex !== null ? String(hoveredIndex + 1).padStart(2, "0") : "00"}
-          </div>
-        </div>
-      </div>
-
-      {/* Project Detail Overlay */}
-      {isDetailOpen && selectedProject && (
-        <div
-          ref={detailRef}
-          className="fixed inset-0 z-50 bg-[#0a0a0a] w-full h-full"
-          style={{ opacity: 0 }}
-        >
-          {/* Top Navigation Bar - No border, blended */}
-          <div className="detail-nav-bar fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]">
-            {/* Mobile Layout */}
-            <div className="lg:hidden flex items-center justify-between px-4 py-4">
-              <button
-                onClick={closeProjectDetail}
-                className="text-white hover:text-white/70 transition-colors uppercase"
-                style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontWeight: 900,
-                  fontSize: "18px",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                CLOSE
-              </button>
-              <div className="flex items-center gap-4">
+            {/* Top Navigation Bar - No border, blended */}
+            <div className="detail-nav-bar fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]">
+              {/* Mobile Layout */}
+              <div className="lg:hidden flex items-center justify-between px-4 py-4">
                 <button
-                  onClick={() => navigateProject('prev')}
+                  onClick={closeProjectDetail}
                   className="text-white hover:text-white/70 transition-colors uppercase"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
@@ -1097,57 +1084,43 @@ export default function WhatWeDoPage() {
                     letterSpacing: "0.05em",
                   }}
                 >
-                  PREV
+                  CLOSE
                 </button>
-                <span className="text-white/30">|</span>
-                <button
-                  onClick={() => navigateProject('next')}
-                  className="text-white hover:text-white/70 transition-colors uppercase"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: "18px",
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  NEXT
-                </button>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() => navigateProject('prev')}
+                    className="text-white hover:text-white/70 transition-colors uppercase"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "18px",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    PREV
+                  </button>
+                  <span className="text-white/30">|</span>
+                  <button
+                    onClick={() => navigateProject('next')}
+                    className="text-white hover:text-white/70 transition-colors uppercase"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "18px",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    NEXT
+                  </button>
+                </div>
               </div>
-            </div>
 
-            {/* Desktop Layout */}
-            <div className="hidden lg:grid grid-cols-3 items-center px-12 py-10 gap-4">
-              {/* CLOSE - Left */}
-              <button
-                onClick={closeProjectDetail}
-                className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase justify-self-start text-left"
-                style={{
-                  fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                  fontWeight: 900,
-                  fontSize: "clamp(18px, 2.5vw, 32px)",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                CLOSE
-              </button>
-
-              {/* PREV & NEXT - Center */}
-              <div className="flex items-center justify-center gap-16">
+              {/* Desktop Layout */}
+              <div className="hidden lg:grid grid-cols-3 items-center px-12 py-10 gap-4">
+                {/* CLOSE - Left */}
                 <button
-                  onClick={() => navigateProject('prev')}
-                  className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
-                  style={{
-                    fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
-                    fontWeight: 900,
-                    fontSize: "clamp(18px, 2.5vw, 32px)",
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  PREV
-                </button>
-                <button
-                  onClick={() => navigateProject('next')}
-                  className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
+                  onClick={closeProjectDetail}
+                  className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase justify-self-start text-left"
                   style={{
                     fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                     fontWeight: 900,
@@ -1155,116 +1128,143 @@ export default function WhatWeDoPage() {
                     letterSpacing: "0.05em",
                   }}
                 >
-                  NEXT
+                  CLOSE
                 </button>
-              </div>
 
-              {/* Empty right column for balance */}
-              <div></div>
-            </div>
-          </div>
+                {/* PREV & NEXT - Center */}
+                <div className="flex items-center justify-center gap-16">
+                  <button
+                    onClick={() => navigateProject('prev')}
+                    className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "clamp(18px, 2.5vw, 32px)",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    PREV
+                  </button>
+                  <button
+                    onClick={() => navigateProject('next')}
+                    className="detail-nav-item text-white hover:text-white/70 transition-colors uppercase"
+                    style={{
+                      fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
+                      fontWeight: 900,
+                      fontSize: "clamp(18px, 2.5vw, 32px)",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    NEXT
+                  </button>
+                </div>
 
-          {/* Single Column Scrollable Content */}
-          <div className="h-full w-full overflow-y-auto scrollbar-hide bg-[#0a0a0a]">
-            <div className="w-full mx-auto bg-[#0a0a0a]">
-
-              {/* Hero Section - Bella Style Campaign Showcase */}
-              <div className="relative w-full" style={{ height: '100vh', minHeight: '100vh' }}>
-                <CampaignHeroBella
-                  projectName={selectedProject.name}
-                  category={selectedProject.category}
-                  year={selectedProject.year}
-                  client={selectedProject.name}
-                  services={selectedProject.services}
-                  description={selectedProject.description}
-                  heroImage={selectedProject.images?.[0]}
-                  accentColor={selectedProject.color}
-                  stats={selectedProject.stats}
-                  className="detail-hero-section"
-                />
-              </div>
-
-              {/* Story Sections - Bella Style */}
-              <div className="campaign-story-container bg-[#0a0a0a]">
-
-                {/* THE CLIENT REQUEST */}
-                <CampaignStorySection
-                  label="THE CLIENT REQUEST"
-                  description={selectedProject.details.ask}
-                  image={selectedProject.images?.[1]}
-                  imagePosition="right"
-                  accentColor={selectedProject.color}
-                />
-
-                {/* THE OBJECTIVE */}
-                <CampaignStorySection
-                  label="THE OBJECTIVE"
-                  title={selectedProject.description}
-                  description={selectedProject.details.response}
-                  accentColor={selectedProject.color}
-                />
-
-                {/* OUR APPROACH */}
-                <CampaignStorySection
-                  label="OUR APPROACH"
-                  description={selectedProject.details.response}
-                  image={selectedProject.images?.[3]}
-                  imagePosition="left"
-                  accentColor={selectedProject.color}
-                />
-
-                {/* THE IMPACT */}
-                <CampaignStorySection
-                  label="THE IMPACT"
-                  description={selectedProject.details.result}
-                  image={selectedProject.images?.[4]}
-                  imagePosition="right"
-                  accentColor={selectedProject.color}
-                />
-
-                {/* Image Gallery - Bento Box Layout */}
-                {selectedProject.galleries && selectedProject.galleries.length > 0 && (() => {
-                  // Collect all images from all galleries
-                  const allImages = selectedProject.galleries.flatMap(gallery => gallery.images);
-                  // Bento box style layout - pattern ensures no gaps
-                  // Pattern: 4 columns, wide items span 2 columns, all items are 1 row tall
-                  const bentoSpans = [
-                    "col-span-1",                      // 0 - small
-                    "col-span-1 md:col-span-2",        // 1 - wide (takes 2 cols on md+)
-                    "col-span-1",                      // 2 - small
-                    "col-span-1",                      // 3 - small
-                    "col-span-1",                      // 4 - small
-                    "col-span-1 md:col-span-2",        // 5 - wide
-                    "col-span-1",                      // 6 - small
-                    "col-span-1",                      // 7 - small
-                    "col-span-1",                      // 8 - small
-                    "col-span-1",                      // 9 - small
-                    "col-span-1",                      // 10 - small
-                    "col-span-1 md:col-span-2",        // 11 - wide
-                    "col-span-1",                      // 12 - small
-                    "col-span-1",                      // 13 - small
-                    "col-span-1",                      // 14 - small
-                    "col-span-1 md:col-span-2",        // 15 - wide
-                  ];
-                  
-                  const galleryData = allImages.slice(0, 16).map((img, index) => ({
-                    id: index + 1,
-                    src: img,
-                    alt: `Image ${index + 1}`,
-                    title: `Image ${String(index + 1).padStart(2, '0')}`,
-                    span: bentoSpans[index] || "col-span-1 row-span-1"
-                  }));
-                  
-                  return (
-                    <CampaignImageGalleryNew images={galleryData} />
-                  );
-                })()}
-
+                {/* Empty right column for balance */}
+                <div></div>
               </div>
             </div>
+
+            {/* Single Column Scrollable Content */}
+            <div className="h-full w-full overflow-y-auto scrollbar-hide bg-[#0a0a0a]">
+              <div className="w-full mx-auto bg-[#0a0a0a]">
+
+                {/* Hero Section - Bella Style Campaign Showcase */}
+                <div className="relative w-full" style={{ height: '100vh', minHeight: '100vh' }}>
+                  <CampaignHeroBella
+                    projectName={selectedProject.name}
+                    category={selectedProject.category}
+                    year={selectedProject.year}
+                    client={selectedProject.name}
+                    services={selectedProject.services}
+                    description={selectedProject.description}
+                    heroImage={selectedProject.images?.[0]}
+                    accentColor={selectedProject.color}
+                    stats={selectedProject.stats}
+                    className="detail-hero-section"
+                  />
+                </div>
+
+                {/* Story Sections - Bella Style */}
+                <div className="campaign-story-container bg-[#0a0a0a]">
+
+                  {/* THE CLIENT REQUEST */}
+                  <CampaignStorySection
+                    label="THE CLIENT REQUEST"
+                    description={selectedProject.details.ask}
+                    image={selectedProject.images?.[1]}
+                    imagePosition="right"
+                    accentColor={selectedProject.color}
+                  />
+
+                  {/* THE OBJECTIVE */}
+                  <CampaignStorySection
+                    label="THE OBJECTIVE"
+                    title={selectedProject.description}
+                    description={selectedProject.details.response}
+                    accentColor={selectedProject.color}
+                  />
+
+                  {/* OUR APPROACH */}
+                  <CampaignStorySection
+                    label="OUR APPROACH"
+                    description={selectedProject.details.response}
+                    image={selectedProject.images?.[3]}
+                    imagePosition="left"
+                    accentColor={selectedProject.color}
+                  />
+
+                  {/* THE IMPACT */}
+                  <CampaignStorySection
+                    label="THE IMPACT"
+                    description={selectedProject.details.result}
+                    image={selectedProject.images?.[4]}
+                    imagePosition="right"
+                    accentColor={selectedProject.color}
+                  />
+
+                  {/* Image Gallery - Bento Box Layout */}
+                  {selectedProject.galleries && selectedProject.galleries.length > 0 && (() => {
+                    // Collect all images from all galleries
+                    const allImages = selectedProject.galleries.flatMap(gallery => gallery.images);
+                    // Bento box style layout - pattern ensures no gaps
+                    // Pattern: 4 columns, wide items span 2 columns, all items are 1 row tall
+                    const bentoSpans = [
+                      "col-span-1",                      // 0 - small
+                      "col-span-1 md:col-span-2",        // 1 - wide (takes 2 cols on md+)
+                      "col-span-1",                      // 2 - small
+                      "col-span-1",                      // 3 - small
+                      "col-span-1",                      // 4 - small
+                      "col-span-1 md:col-span-2",        // 5 - wide
+                      "col-span-1",                      // 6 - small
+                      "col-span-1",                      // 7 - small
+                      "col-span-1",                      // 8 - small
+                      "col-span-1",                      // 9 - small
+                      "col-span-1",                      // 10 - small
+                      "col-span-1 md:col-span-2",        // 11 - wide
+                      "col-span-1",                      // 12 - small
+                      "col-span-1",                      // 13 - small
+                      "col-span-1",                      // 14 - small
+                      "col-span-1 md:col-span-2",        // 15 - wide
+                    ];
+
+                    const galleryData = allImages.slice(0, 16).map((img, index) => ({
+                      id: index + 1,
+                      src: img,
+                      alt: `Image ${index + 1}`,
+                      title: `Image ${String(index + 1).padStart(2, '0')}`,
+                      span: bentoSpans[index] || "col-span-1 row-span-1"
+                    }));
+
+                    return (
+                      <CampaignImageGalleryNew images={galleryData} />
+                    );
+                  })()}
+
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
 
       {/* Sticky Footer - Hidden when detail overlay is open */}
@@ -1272,5 +1272,5 @@ export default function WhatWeDoPage() {
     </div>
   );
 }
- 
+
 

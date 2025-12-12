@@ -80,7 +80,7 @@ export default function Navbar({ variant = 'light', backgroundColor }: NavbarPro
     <>
       {/* Mobile Menu Overlay - Rendered at root level */}
       {isOpen && (
-        <div 
+        <div
           className="lg:hidden fixed inset-0"
           style={{ zIndex: 99999, backgroundColor: '#1a1a1a' }}
         >
@@ -180,8 +180,8 @@ export default function Navbar({ variant = 'light', backgroundColor }: NavbarPro
                       <a
                         key={link.href}
                         href={link.href}
-                        className={`text-3xl ${textColor} transition-all duration-300 relative group inline-block py-2 px-1 pb-3 ${link.label === 'Works' ? 'whitespace-nowrap' : ''}`}
-                        style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontWeight: 400, fontSize: 'clamp(22px, 2.2vw, 33px)', lineHeight: '1.2' }}
+                        className={`text-xl ${textColor} transition-all duration-300 relative group inline-block py-2 px-1 pb-3 ${link.label === 'Works' ? 'whitespace-nowrap' : ''}`}
+                        style={{ fontFamily: '"American Grotesk", Arial, sans-serif', fontWeight: 400, fontSize: 'clamp(16px, 1.5vw, 24px)', lineHeight: '1.2' }}
                       >
                         <span className="relative z-10">{link.label}</span>
                         <span className={`absolute -bottom-0 left-0 right-0 h-[3px] ${underlineColor} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left`}></span>
@@ -194,8 +194,8 @@ export default function Navbar({ variant = 'light', backgroundColor }: NavbarPro
                 <div className="hidden lg:block justify-self-end">
                   <a
                     href="mailto:INFO@STRATIXSTUDIO.COM"
-                    className={`text-2xl font-black ${textColor} uppercase tracking-wide hover:opacity-80 transition-opacity`}
-                    style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900 }}
+                    className={`text-lg font-black ${textColor} uppercase tracking-wide hover:opacity-80 transition-opacity`}
+                    style={{ fontFamily: '"American Grotesk Compressed", Arial, sans-serif', fontWeight: 900, fontSize: 'clamp(14px, 1.3vw, 20px)' }}
                   >
                     INFO@STRATIXSTUDIO.COM
                   </a>

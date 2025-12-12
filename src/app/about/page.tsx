@@ -186,7 +186,7 @@ export default function AboutPage() {
         style={{ paddingTop: 'clamp(4rem, 10vh, 8rem)', paddingBottom: 'clamp(2rem, 5vh, 4rem)', minHeight: '85vh', background: '#FFFFFF', overflow: 'visible' }}>
 
         {/* Subtle Background Pattern - Wide Spaced Concentric Circles (extends beyond hero) */}
-        <div 
+        <div
           className="absolute pointer-events-none"
           style={{
             top: '50%',
@@ -199,7 +199,7 @@ export default function AboutPage() {
         >
           {/* Concentric circles - very wide and far apart, fading out */}
           <div className="relative w-full h-full" style={{ position: 'relative' }}>
-            <div 
+            <div
               className="absolute rounded-full"
               style={{
                 width: 'clamp(400px, 40vw, 800px)',
@@ -211,7 +211,7 @@ export default function AboutPage() {
                 opacity: 1
               }}
             />
-            <div 
+            <div
               className="absolute rounded-full"
               style={{
                 width: 'clamp(800px, 80vw, 1600px)',
@@ -225,7 +225,7 @@ export default function AboutPage() {
                 WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.4) 80%, transparent 100%)'
               }}
             />
-            <div 
+            <div
               className="absolute rounded-full"
               style={{
                 width: 'clamp(1200px, 120vw, 2400px)',
@@ -309,7 +309,7 @@ export default function AboutPage() {
 
 
       {/* Client Logos Section with Headline */}
-      <section className="pt-20 bg-white" style={{ paddingBottom: 'clamp(100px, 15vw, 180px)' }}>
+      <section className="bg-white" style={{ paddingTop: 'clamp(100px, 12vh, 160px)', paddingBottom: 'clamp(100px, 15vw, 180px)' }}>
         {/* Bold Headline - Normal style, not italic */}
         <div style={{ paddingLeft: 'clamp(16px, 2vw, 32px)', paddingRight: '24px', marginBottom: 'clamp(60px, 10vw, 140px)' }}>
           <h3 className="uppercase tracking-tight no-underline"
@@ -532,11 +532,11 @@ export default function AboutPage() {
 
       {/* Meet the Founder Section */}
       <section className="relative bg-white pt-20 sm:pt-32 lg:pt-40">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Image - Left Side (wider - 67%) with grey studio background and rounded corners */}
-          <div className="relative lg:col-span-8 min-h-[60vh] lg:min-h-screen flex items-center justify-center" style={{ padding: 'clamp(24px, 5vw, 80px)' }}>
+          <div className="relative lg:col-span-8 min-h-[60vh] lg:min-h-[85vh] xl:min-h-screen flex items-center justify-center" style={{ padding: 'clamp(24px, 4vw, 60px)' }}>
             <div
-              className="relative w-full h-[55vh] lg:h-[calc(100vh-8rem)] overflow-hidden bg-[#2a2a2a] rounded-3xl"
+              className="relative w-full h-[55vh] lg:h-[75vh] xl:h-[calc(100vh-8rem)] overflow-hidden bg-[#2a2a2a] rounded-3xl"
             >
               <Image
                 src="/NAZ.png"
@@ -549,7 +549,7 @@ export default function AboutPage() {
           </div>
 
           {/* Content - Right Side (33%) - aligned with image top and bottom */}
-          <div className="lg:col-span-4 flex flex-col justify-between" style={{ paddingLeft: 'clamp(32px, 6vw, 48px)', paddingRight: 'clamp(32px, 6vw, 48px)', paddingTop: 'clamp(32px, 5vw, 80px)', paddingBottom: 'clamp(32px, 5vw, 80px)' }}>
+          <div className="lg:col-span-4 flex flex-col justify-between" style={{ paddingLeft: 'clamp(24px, 4vw, 48px)', paddingRight: 'clamp(24px, 4vw, 48px)', paddingTop: 'clamp(24px, 4vw, 80px)', paddingBottom: 'clamp(24px, 4vw, 80px)' }}>
             {/* Headline - At the top, aligned with image frame */}
             <div className="max-w-lg pt-3 lg:pt-4 mb-8 md:mb-8 lg:mb-0">
               <h2
@@ -557,24 +557,24 @@ export default function AboutPage() {
                 style={{
                   fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                   fontWeight: 900,
-                  fontSize: 'clamp(36px, 9vw, 76px)',
-                  lineHeight: 'clamp(1.05, 1, 0.95)',
+                  fontSize: 'clamp(24px, 3vw, 64px)',
+                  lineHeight: '0.95',
                   color: 'rgb(14, 22, 35)',
                   letterSpacing: '-1px',
-                  marginBottom: 'clamp(24px, 5vw, 0px)'
+                  marginBottom: 'clamp(12px, 2vw, 0px)'
                 }}>
                 MEET THE FOUNDER YOU&apos;LL ACTUALLY WORK WITH
               </h2>
             </div>
 
             {/* Paragraphs - At the bottom, aligned with image bottom */}
-            <div className="max-w-lg space-y-5 md:space-y-5 mt-6 md:mt-0">
+            <div className="max-w-lg space-y-3 md:space-y-4 mt-6 md:mt-0">
               <p style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: 'clamp(16px, 4vw, 19px)',
-                lineHeight: '1.65',
+                fontSize: 'clamp(12px, 1.2vw, 18px)',
+                lineHeight: '1.55',
                 color: 'rgb(14, 22, 35)'
               }}>
                 At the heart of Stratix is its founder, Nazrawi. With nearly two decades of experience, he&apos;s helped shape some of Ethiopia&apos;s and Africa&apos;s most talked-about hospitality, luxury, and lifestyle brands from the inside out.
@@ -584,8 +584,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: 'clamp(16px, 4vw, 19px)',
-                lineHeight: '1.65',
+                fontSize: 'clamp(12px, 1.2vw, 18px)',
+                lineHeight: '1.55',
                 color: 'rgb(14, 22, 35)'
               }}>
                 Before founding Stratix, he played a key role in elevating leading creative agencies and brands to the top of their game.
@@ -595,8 +595,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: 'clamp(16px, 4vw, 19px)',
-                lineHeight: '1.65',
+                fontSize: 'clamp(12px, 1.2vw, 18px)',
+                lineHeight: '1.55',
                 color: 'rgb(14, 22, 35)'
               }}>
                 Since 2019, he&apos;s taken that impact global.
@@ -606,8 +606,8 @@ export default function AboutPage() {
                 fontFamily: '"American Grotesk", Arial, sans-serif',
                 fontStyle: 'normal',
                 fontWeight: 400,
-                fontSize: 'clamp(16px, 4vw, 19px)',
-                lineHeight: '1.65',
+                fontSize: 'clamp(12px, 1.2vw, 18px)',
+                lineHeight: '1.55',
                 color: 'rgb(14, 22, 35)'
               }}>
                 His hands-on leadership and earned-first thinking have redefined how brands grow, transforming bold ideas into cultural movements that resonate.

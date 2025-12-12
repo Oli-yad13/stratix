@@ -503,12 +503,22 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                     </div>
 
                     {/* OVERLAPPING LARGE TITLE */}
-                    <div className="absolute top-1/2 left-[25vw] transform -translate-y-1/2 z-30 pointer-events-none mix-blend-difference">
+                    <div
+                        className="absolute top-1/2 left-[5vw] transform -translate-y-1/2 z-30 pointer-events-none mix-blend-difference"
+                        style={{
+                            maxWidth: 'clamp(200px, 20vw, 400px)',
+                            width: 'clamp(200px, 20vw, 400px)'
+                        }}
+                    >
                         <h1
-                            className="text-[12vw] leading-[0.85] font-black uppercase text-white break-words w-[70vw]"
+                            className="leading-[0.85] font-black uppercase text-white break-words"
                             style={{
                                 fontFamily: 'var(--font-american-grotesk-compressed)',
-                                letterSpacing: '-0.04em'
+                                letterSpacing: '-0.04em',
+                                fontSize: 'clamp(12px, 1vw, 56px)',
+                                maxWidth: '100%',
+                                wordBreak: 'break-word',
+                                overflowWrap: 'break-word'
                             }}
                         >
                             {project.title}
@@ -628,7 +638,7 @@ const ProjectCard = ({ project, onClick }: { project: Project; onClick: () => vo
             onClick={onClick}
         >
             {/* Image */}
-            <div className={`relative w-full ${getImageHeight()} overflow-hidden rounded-2xl mb-4`}>
+            <div className={`relative w-full ${getImageHeight()} overflow-hidden rounded-2xl mb-6`}>
                 <Image
                     src={project.src}
                     alt={project.title}
@@ -867,7 +877,7 @@ export default function WorkShowcase() {
                 {/* Main Content - Bento Grid */}
                 <div className="flex-1 md:p-4 lg:p-6 lg:pr-10 pb-48 md:pb-64 lg:pb-96 mt-8 md:mt-0" style={{ paddingLeft: 'clamp(24px, 5vw, 32px)', paddingRight: 'clamp(24px, 5vw, 32px)', paddingTop: '24px' }}>
                     {/* Bento Grid Layout */}
-                    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-3 lg:gap-4 auto-rows-[400px] lg:auto-rows-[480px]">
+                    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-3 lg:gap-4 auto-rows-[400px] lg:auto-rows-[360px] xl:auto-rows-[420px] 2xl:auto-rows-[480px]">
                         {/* Large card - spans 2 rows */}
                         <BentoCard
                             project={featuredProjects[0]}

@@ -717,7 +717,7 @@ a {
 
 .story-title {
   font-family: var(--font-american-grotesk-compressed), Arial, sans-serif;
-  font-size: clamp(32px, 8vw, 180px);
+  font-size: clamp(28px, 5vw, 100px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -729,7 +729,7 @@ a {
 
 .story-description {
   font-family: var(--font-american-grotesk), Arial, sans-serif;
-  font-size: clamp(16px, 2.5vw, 40px);
+  font-size: clamp(14px, 1.4vw, 22px);
   font-weight: 400;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);

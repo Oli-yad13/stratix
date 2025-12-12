@@ -211,8 +211,8 @@ export default function Home() {
     // Desktop breakpoint (large screens)
     mm.add("(min-width: 1024px)", () => {
       gsap.set(".main-h1", {
-        fontSize: "clamp(220px, 14vw, 560px)",
-        lineHeight: "clamp(190px, 12vw, 500px)",
+        fontSize: "clamp(180px, 12.5vw, 560px)",
+        lineHeight: "clamp(160px, 11vw, 500px)",
         letterSpacing: "-1.5px",
         force3D: false
       });

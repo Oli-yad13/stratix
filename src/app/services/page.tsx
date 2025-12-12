@@ -270,15 +270,15 @@ export default function ServicesPage() {
           </div>
 
           {/* Large Hero Heading */}
-          <div style={{ paddingLeft: 'clamp(32px, 6vw, 100px)', paddingRight: 'clamp(32px, 6vw, 100px)', marginBottom: 'clamp(80px, 12vw, 160px)' }}>
+          <div style={{ paddingLeft: 'clamp(32px, 6vw, 100px)', paddingRight: 'clamp(32px, 6vw, 100px)', marginBottom: 'clamp(60px, 10vw, 160px)' }}>
             <h1
               style={{
                 fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                 fontWeight: 900,
-                fontSize: 'clamp(80px, 18vw, 280px)',
+                fontSize: 'clamp(60px, 14vw, 280px)',
                 lineHeight: '0.85',
                 color: 'rgb(14, 22, 35)',
-                letterSpacing: 'clamp(-4px, -0.5vw, -8px)',
+                letterSpacing: 'clamp(-3px, -0.4vw, -8px)',
                 textTransform: 'uppercase',
                 maxWidth: '90%'
               }}
@@ -288,11 +288,11 @@ export default function ServicesPage() {
             <p
               style={{
                 fontFamily: '"American Grotesk", Arial, sans-serif',
-                fontSize: 'clamp(18px, 2.5vw, 28px)',
+                fontSize: 'clamp(14px, 2vw, 28px)',
                 lineHeight: '1.4',
                 color: '#1a1a2e',
                 opacity: 0.6,
-                marginTop: 'clamp(24px, 4vw, 40px)',
+                marginTop: 'clamp(20px, 3vw, 40px)',
                 maxWidth: '600px',
                 fontStyle: 'italic'
               }}
@@ -334,8 +334,8 @@ export default function ServicesPage() {
                       <div
                         className="service-number relative"
                         style={{
-                          width: 'clamp(80px, 12vw, 160px)',
-                          height: 'clamp(80px, 12vw, 160px)',
+                          width: 'clamp(60px, 9vw, 160px)',
+                          height: 'clamp(60px, 9vw, 160px)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -344,7 +344,7 @@ export default function ServicesPage() {
                           color: '#FAFAFA',
                           fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                           fontWeight: 900,
-                          fontSize: 'clamp(32px, 6vw, 64px)',
+                          fontSize: 'clamp(24px, 4vw, 64px)',
                           lineHeight: '1'
                         }}
                       >
@@ -355,11 +355,11 @@ export default function ServicesPage() {
                     {/* Center: Content */}
                     <div className="flex-1">
                       <h2
-                        className="mb-4 lg:mb-6"
+                        className="mb-3 lg:mb-5"
                         style={{
                           fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                           fontWeight: 900,
-                          fontSize: 'clamp(42px, 8vw, 120px)',
+                          fontSize: 'clamp(32px, 6vw, 120px)',
                           lineHeight: '0.9',
                           letterSpacing: '-1px',
                           color: '#1a1a2e',
@@ -372,10 +372,10 @@ export default function ServicesPage() {
                       </h2>
 
                       <p
-                        className="mb-4 lg:mb-6"
+                        className="mb-3 lg:mb-5"
                         style={{
                           fontFamily: '"American Grotesk", Arial, sans-serif',
-                          fontSize: 'clamp(20px, 2.5vw, 28px)',
+                          fontSize: 'clamp(14px, 1.8vw, 28px)',
                           lineHeight: '1.4',
                           color: '#1a1a2e',
                           fontStyle: 'italic',
@@ -388,8 +388,8 @@ export default function ServicesPage() {
                       <p
                         style={{
                           fontFamily: '"American Grotesk", Arial, sans-serif',
-                          fontSize: 'clamp(16px, 1.8vw, 20px)',
-                          lineHeight: '1.6',
+                          fontSize: 'clamp(12px, 1.4vw, 20px)',
+                          lineHeight: '1.5',
                           color: '#1a1a2e',
                           opacity: 0.6
                         }}
