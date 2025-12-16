@@ -162,9 +162,10 @@ const projects: Project[] = [
       { label: "Real-time Posts", value: "40+" }
     ],
     images: [
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/53.png",
+      "/AMC Static (1)/DSC00564.jpg",
+      "/AMC Static (1)/DSC00233.jpg",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/54.png",
-      "/Copy of Copy of STRATIX Profile 3.3 Working filw/57.png",
+      "/AMC Static (1)/DSC00425.jpg",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/58.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/59.png",
       "/Copy of Copy of STRATIX Profile 3.3 Working filw/60.png",
@@ -184,6 +185,27 @@ const projects: Project[] = [
       "/AMC Static (1)/AMC 29 (2).png",
       "/AMC Static (1)/AMC 31.png",
       "/AMC Static (1)/AMC 32.png"
+    ],
+    galleries: [
+      {
+        title: "AMC 2025 Event Coverage",
+        description: "Comprehensive visual documentation of the African Maritime Conference 2025, capturing key moments, speakers, and activities throughout the event.",
+        images: [
+          "/AMC Static (1)/DSC00123.jpg",
+          "/AMC Static (1)/DSC00233.jpg",
+          "/AMC Static (1)/DSC00425.jpg",
+          "/AMC Static (1)/DSC00564.jpg",
+          "/AMC Static (1)/DSC00656.jpg",
+          "/AMC Static (1)/DSC00837.jpg",
+          "/AMC Static (1)/DSC01265.jpg",
+          "/AMC Static (1)/DSC02094.jpg",
+          "/AMC Static (1)/DSC02266.jpg",
+          "/AMC Static (1)/DSC09190.jpg",
+          "/AMC Static (1)/DSC09305.jpg",
+          "/AMC Static (1)/DSC09962.jpg",
+          "/AMC Static (1)/DSC09984.jpg"
+        ]
+      }
     ],
   },
   {
@@ -907,7 +929,7 @@ export default function WhatWeDoPage() {
         <div className="flex flex-col lg:flex-row min-h-screen pt-20 sm:pt-24 md:pt-28 lg:pt-32 relative z-0">
           {/* Left Panel - Company names stacked */}
           <div
-            className="w-full lg:w-[55%] flex flex-col justify-center relative z-0 overflow-y-auto scrollbar-hide"
+            className="w-full lg:w-[55%] flex flex-col justify-center relative z-0 overflow-y-auto scrollbar-hide what-we-do-left-panel"
             style={{
               paddingLeft: 'clamp(16px, 4vw, 100px)',
               paddingRight: 'clamp(16px, 4vw, 32px)',
@@ -938,7 +960,7 @@ export default function WhatWeDoPage() {
                   onClick={() => openProjectDetail(project)}
                 >
                   <h2
-                    className="transition-all duration-300"
+                    className="transition-all duration-300 project-name-text"
                     style={{
                       fontFamily: '"American Grotesk Compressed", Arial, sans-serif',
                       fontWeight: 900,
@@ -986,7 +1008,7 @@ export default function WhatWeDoPage() {
 
             <div
               ref={circleRef}
-              className="right-circle relative rounded-full flex items-center justify-center"
+              className="right-circle relative rounded-full flex items-center justify-center what-we-do-right-circle"
               style={{
                 width: 'clamp(150px, 40vw, 400px)',
                 height: 'clamp(150px, 40vw, 400px)',

@@ -53,7 +53,13 @@ export default function CampaignStorySection({
           {title && (
             <h2 className="story-title">{title}</h2>
           )}
-          <p className="story-description">{description}</p>
+          {description
+            .split(/\n\s*\n/)
+            .map((paragraph) => paragraph.trim())
+            .filter((paragraph) => paragraph.length > 0)
+            .map((paragraph, index) => (
+              <p key={index} className="story-description">{paragraph}</p>
+            ))}
           
           {/* Image if not background */}
           {image && imagePosition !== 'background' && (

@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import CampaignImageGalleryNew from './campaign-image-gallery-new';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -184,18 +185,19 @@ const projects: Project[] = [
             { label: "Real-time Posts", value: "40+" }
         ],
         gallery: [
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/53.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/54.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/57.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/58.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/59.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/60.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/61.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/62.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/63.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/64.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/65.png",
-            "/Copy of Copy of STRATIX Profile 3.3 Working filw/66.png"
+            "/AMC Static (1)/DSC00123.jpg",
+            "/AMC Static (1)/DSC00233.jpg",
+            "/AMC Static (1)/DSC00425.jpg",
+            "/AMC Static (1)/DSC00564.jpg",
+            "/AMC Static (1)/DSC00656.jpg",
+            "/AMC Static (1)/DSC00837.jpg",
+            "/AMC Static (1)/DSC01265.jpg",
+            "/AMC Static (1)/DSC02094.jpg",
+            "/AMC Static (1)/DSC02266.jpg",
+            "/AMC Static (1)/DSC09190.jpg",
+            "/AMC Static (1)/DSC09305.jpg",
+            "/AMC Static (1)/DSC09962.jpg",
+            "/AMC Static (1)/DSC09984.jpg"
         ]
     },
     {
@@ -420,7 +422,7 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-[#111111] text-white overflow-hidden"
+                className="fixed inset-0 z-50 bg-[#111111] text-white overflow-y-auto"
             >
                 {/* Navbar Area */}
                 <div className="absolute top-0 left-0 right-0 p-8 flex justify-between items-start z-30">
@@ -435,7 +437,7 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                 </div>
 
                 {/* Main Content Layout */}
-                <div className="relative w-full h-full flex">
+                <div className="relative w-full min-h-screen flex">
 
                     {/* LEFT SIDE: Metadata - strictly following reference spacing */}
                     <div className="hidden lg:flex flex-col justify-center pl-20 pr-8 w-1/3 h-full pb-20 space-y-12 z-20">
@@ -544,7 +546,82 @@ const ProjectModal = ({ project, isOpen, onClose, onPrev, onNext }: { project: P
                             </div>
                         ))}
                     </div>
+                    
+                    {/* Gallery Section - Mobile */}
+                    {project.gallery && project.gallery.length > 0 && (
+                        <div className="pt-8 pb-20">
+                            {(() => {
+                                const bentoSpans = [
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                ];
+
+                                const galleryData = project.gallery.slice(0, 16).map((img, index) => ({
+                                    id: index + 1,
+                                    src: img,
+                                    alt: `${project.title} Gallery Image ${index + 1}`,
+                                    title: `Image ${String(index + 1).padStart(2, '0')}`,
+                                    span: bentoSpans[index] || "col-span-1 row-span-1"
+                                }));
+
+                                return <CampaignImageGalleryNew images={galleryData} />;
+                            })()}
+                        </div>
+                    )}
                 </div>
+
+                {/* Gallery Section - Desktop & Mobile */}
+                {project.gallery && project.gallery.length > 0 && (
+                    <div className="relative w-full pt-32 pb-16">
+                        <div className="px-8">
+                            {/* Bento box style layout */}
+                            {(() => {
+                                const bentoSpans = [
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1",
+                                    "col-span-1 md:col-span-2",
+                                ];
+
+                                const galleryData = project.gallery.slice(0, 16).map((img, index) => ({
+                                    id: index + 1,
+                                    src: img,
+                                    alt: `${project.title} Gallery Image ${index + 1}`,
+                                    title: `Image ${String(index + 1).padStart(2, '0')}`,
+                                    span: bentoSpans[index] || "col-span-1 row-span-1"
+                                }));
+
+                                return <CampaignImageGalleryNew images={galleryData} />;
+                            })()}
+                        </div>
+                    </div>
+                )}
 
             </motion.div>
         </AnimatePresence>
