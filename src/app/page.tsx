@@ -113,9 +113,42 @@ export default function Home() {
     '/AMC Static (1)/DSC00564.jpg',
   ];
 
+  // Refs for hero animation
+  const titlePart1Ref = useRef<HTMLSpanElement>(null);
+  const titlePart2Ref = useRef<HTMLSpanElement>(null);
+  const titlePart3Ref = useRef<HTMLSpanElement>(null);
+  const heroImageRef = useRef<HTMLDivElement>(null);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
+    // Initial State for Hero Animation elements
+    gsap.set([titlePart1Ref.current, titlePart2Ref.current, titlePart3Ref.current, heroImageRef.current], {
+      y: 100,
+      autoAlpha: 0
+    });
+
+    // Animate Hero Elements
+    // Delay slightly to account for loading screen transition if it happened
+    const timeline = gsap.timeline({ delay: 0.5 });
+
+    timeline.to([titlePart1Ref.current, titlePart2Ref.current, titlePart3Ref.current], {
+      y: 0,
+      autoAlpha: 1,
+      duration: 1.2,
+      stagger: 0.1,
+      ease: "power3.out"
+    })
+      .to(heroImageRef.current, {
+        y: 0,
+        autoAlpha: 1,
+        rotate: -6, // Ensure it lands on the correct rotation
+        duration: 1.2,
+        ease: "back.out(1.2)"
+      }, "-=1.0");
+
+
+    // Responsive GSAP setups (existing code)
     mm.add("(max-width: 768px)", () => {
       // Mobile adjustments - MUCH BIGGER TEXT
       gsap.set(".main-h1", {
@@ -351,24 +384,26 @@ export default function Home() {
                   {/* Desktop layout: Image after "Engine" on second line */}
                   <div className="hidden md:block">
                     <div className="relative">
-                      <span className="relative z-30">The <span className="whitespace-nowrap">Creative-Ops</span></span>
+                      <span ref={titlePart1Ref} className="relative z-30 inline-block">The <span className="whitespace-nowrap">Creative-Ops</span></span>
                     </div>
                     <div className="relative flex items-center gap-2 sm:gap-4">
-                      <span className="relative z-30">Engine</span>
-                      <HeroImageLoop
-                        images={heroImages1}
-                        interval={4000}
-                        className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-0"
-                        style={{
-                          display: 'inline-block',
-                          verticalAlign: 'middle',
-                          width: 'clamp(100px, 12vw, 320px)',
-                          height: 'clamp(100px, 12vw, 320px)',
-                          marginTop: 'clamp(-10px, -1vw, -20px)',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1)',
-                          borderRadius: '2px'
-                        }}
-                      />
+                      <span ref={titlePart2Ref} className="relative z-30 inline-block">Engine</span>
+                      <div ref={heroImageRef} className="inline-block relative">
+                        <HeroImageLoop
+                          images={heroImages1}
+                          interval={4000}
+                          className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-0"
+                          style={{
+                            display: 'inline-block',
+                            verticalAlign: 'middle',
+                            width: 'clamp(100px, 12vw, 320px)',
+                            height: 'clamp(100px, 12vw, 320px)',
+                            marginTop: 'clamp(-10px, -1vw, -20px)',
+                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1)',
+                            borderRadius: '2px'
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
                 </h1>
