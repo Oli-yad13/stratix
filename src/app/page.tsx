@@ -41,7 +41,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "How we delivered end-to-end communications support for ACS2, generating 8.5 million impressions and 200% follower growth through strategic content and real-time coverage.",
     category: ["Digital", "Strategy"],
     slug: "africa-climate-summit-digital-strategy",
-    image: "/ACS2/acs opening day-01-v2.jpg"
+    image: "/ACS2/Acs  successfully adopted.-01-01-01.jpg"
   },
   {
     id: "3",
@@ -77,7 +77,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "The art and science of festival production. How attention to detail, strategic content, and live coverage transform events into lasting brand moments.",
     category: ["Events", "Production"],
     slug: "event-production-excellence-brand-experiences",
-    image: "/RADIANCE/post 33-01-01.jpg"
+    image: "/AMC Static (1)/DSC09190.jpg"
   },
   {
     id: "7",
@@ -86,7 +86,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "Breaking down the branding strategy behind AMC 2025. How strategic design and messaging helped establish a new continental platform for maritime dialogue.",
     category: ["Branding"],
     slug: "maritime-sector-branding-africa-global-stage",
-    image: "/AMC Static (1)/AMC 24.png"
+    image: "/AMC Static (1)/DSC02266.jpg"
   },
   {
     id: "8",
@@ -110,6 +110,7 @@ export default function Home() {
     '/images/alx_clean.png',
     '/Ethiopia-Marketing-Activity-Album/consortium-launch/consortium-launch-hero.jpg',
     '/Copy of Copy of STRATIX Profile 3.3 Working filw/33.jpg',
+    '/AMC Static (1)/DSC00564.jpg',
   ];
 
   useGSAP(() => {
@@ -326,11 +327,11 @@ export default function Home() {
                 >
                   {/* Mobile layout: Image between "The" and "Creative-Ops" */}
                   <div className="md:hidden hero-title-wrapper relative flex items-center gap-2 sm:gap-4 flex-wrap">
-                    <span className="relative z-10 whitespace-nowrap">The</span>
+                    <span className="relative z-30 whitespace-nowrap">The</span>
                     <HeroImageLoop
                       images={heroImages1}
                       interval={4000}
-                      className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-20"
+                      className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-0"
                       style={{
                         display: 'inline-block',
                         verticalAlign: 'middle',
@@ -341,23 +342,23 @@ export default function Home() {
                         borderRadius: '2px'
                       }}
                     />
-                    <span className="relative z-10 whitespace-nowrap">Creative-Ops</span>
+                    <span className="relative z-30 whitespace-nowrap">Creative-Ops</span>
                   </div>
                   <div className="md:hidden relative">
-                    <span className="relative z-10">Engine</span>
+                    <span className="relative z-30">Engine</span>
                   </div>
 
                   {/* Desktop layout: Image after "Engine" on second line */}
                   <div className="hidden md:block">
                     <div className="relative">
-                      <span className="relative z-10">The <span className="whitespace-nowrap">Creative-Ops</span></span>
+                      <span className="relative z-30">The <span className="whitespace-nowrap">Creative-Ops</span></span>
                     </div>
                     <div className="relative flex items-center gap-2 sm:gap-4">
-                      <span className="relative z-10">Engine</span>
+                      <span className="relative z-30">Engine</span>
                       <HeroImageLoop
                         images={heroImages1}
                         interval={4000}
-                        className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-20"
+                        className="hero-img relative bg-gray-200 border-4 border-white -rotate-6 z-0"
                         style={{
                           display: 'inline-block',
                           verticalAlign: 'middle',

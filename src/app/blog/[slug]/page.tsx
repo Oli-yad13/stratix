@@ -74,7 +74,7 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "How we delivered end-to-end communications support for ACS2, generating 8.5 million impressions and 200% follower growth through strategic content and real-time coverage.",
     category: ["Digital", "Strategy"],
     slug: "africa-climate-summit-digital-strategy",
-    image: "/ACS2/acs opening day-01-v2.jpg",
+    image: "/ACS2/Acs  successfully adopted.-01-01-01.jpg",
     content: {
       introduction: "The Second Africa Climate Summit (ACS2) brought together heads of state, climate experts, and stakeholders from across the continent to address Africa's most pressing environmental challenges. As the digital communications partner, STRATIX was responsible for creating and managing all content across the summit's official platforms—before, during, and after the event.",
       sections: [
@@ -223,7 +223,7 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "The art and science of festival production. How attention to detail, strategic content, and live coverage transform events into lasting brand moments.",
     category: ["Events", "Production"],
     slug: "event-production-excellence-brand-experiences",
-    image: "/RADIANCE/post 33-01-01.jpg",
+    image: "/AMC Static (1)/DSC09190.jpg",
     content: {
       introduction: "In an age of digital saturation, physical events offer something screens cannot: the power of shared experience. But transforming an event into a memorable brand experience requires more than logistics—it demands strategic thinking about every touchpoint, from arrival to afterglow.",
       sections: [
@@ -260,7 +260,7 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "Breaking down the branding strategy behind AMC 2025. How strategic design and messaging helped establish a new continental platform for maritime dialogue.",
     category: ["Branding"],
     slug: "maritime-sector-branding-africa-global-stage",
-    image: "/AMC Static (1)/AMC 24.png",
+    image: "/AMC Static (1)/DSC02266.jpg",
     content: {
       introduction: "Branding in the maritime sector presents unique challenges. The audience spans government officials, private sector executives, technical experts, and international organizations. The brand must convey both professional credibility and forward-looking vision. For the African Maritime Conference, we needed to create a brand that could unite these diverse stakeholders around a shared conversation.",
       sections: [

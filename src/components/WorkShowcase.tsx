@@ -917,7 +917,7 @@ export default function WorkShowcase() {
                         className="space-y-6 sidebar-featured"
                     >
                         <p
-                            className="text-[#1a1a2e]/60 text-xs md:text-sm font-bold uppercase tracking-[0.2em]"
+                            className="text-[#1a1a2e]/60 text-xs md:text-sm font-bold uppercase tracking-[0.2em] featured-work-text"
                             style={{ fontFamily: 'var(--font-american-grotesk)' }}
                         >
                             FEATURED WORK
@@ -926,7 +926,7 @@ export default function WorkShowcase() {
                         {/* All Work Button */}
                         <a
                             href="/what-we-do"
-                            className="inline-flex items-center justify-center gap-3 border border-[#1a1a2e] rounded-lg bg-transparent hover:bg-[#1a1a2e] hover:text-white transition-all duration-300 group"
+                            className="inline-flex items-center justify-center gap-3 border border-[#1a1a2e] rounded-lg bg-transparent hover:bg-[#1a1a2e] hover:text-white transition-all duration-300 group all-work-button"
                             style={{
                                 fontFamily: 'var(--font-american-grotesk)',
                                 fontSize: 'clamp(12px, 1.2vw, 14px)',
@@ -937,7 +937,7 @@ export default function WorkShowcase() {
                                 color: '#1a1a2e'
                             }}
                         >
-                            <span>ALL WORK</span>
+                            <span className="all-work-text">ALL WORK</span>
                             <svg
                                 width="16"
                                 height="16"
@@ -954,7 +954,7 @@ export default function WorkShowcase() {
                 {/* Main Content - Bento Grid */}
                 <div className="flex-1 md:p-4 lg:p-6 lg:pr-10 pb-48 md:pb-64 lg:pb-96 mt-8 md:mt-0" style={{ paddingLeft: 'clamp(24px, 5vw, 32px)', paddingRight: 'clamp(24px, 5vw, 32px)', paddingTop: '24px' }}>
                     {/* Bento Grid Layout */}
-                    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-3 lg:gap-4 auto-rows-[400px] lg:auto-rows-[360px] xl:auto-rows-[420px] 2xl:auto-rows-[480px]">
+                    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-3 lg:gap-4 auto-rows-[400px] lg:auto-rows-[360px] xl:auto-rows-[420px] 2xl:auto-rows-[480px] bento-grid-container">
                         {/* Large card - spans 2 rows */}
                         <BentoCard
                             project={featuredProjects[0]}

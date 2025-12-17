@@ -102,7 +102,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "How we delivered end-to-end communications support for ACS2, generating 8.5 million impressions and 200% follower growth through strategic content and real-time coverage.",
     category: ["Digital", "Strategy"],
     slug: "africa-climate-summit-digital-strategy",
-    image: "/ACS2/acs opening day-01-v2.jpg"
+    image: "/ACS2/Acs  successfully adopted.-01-01-01.jpg"
   },
   {
     id: "3",
@@ -138,7 +138,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "The art and science of festival production. How attention to detail, strategic content, and live coverage transform events into lasting brand moments.",
     category: ["Events", "Production"],
     slug: "event-production-excellence-brand-experiences",
-    image: "/RADIANCE/post 33-01-01.jpg"
+    image: "/AMC Static (1)/DSC09190.jpg"
   },
   {
     id: "7",
@@ -147,7 +147,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "Breaking down the branding strategy behind AMC 2025. How strategic design and messaging helped establish a new continental platform for maritime dialogue.",
     category: ["Branding"],
     slug: "maritime-sector-branding-africa-global-stage",
-    image: "/AMC Static (1)/AMC 24.png"
+    image: "/AMC Static (1)/DSC02266.jpg"
   },
   {
     id: "8",
