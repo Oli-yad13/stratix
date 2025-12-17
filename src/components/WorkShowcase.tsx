@@ -42,7 +42,7 @@ const projects: Project[] = [
         title: "PFL AFRICA",
         category: "Professional Fighters League",
         description: "Redefining MMA in Africa with a bold new identity.",
-        src: "/Copy of Copy of STRATIX Profile 3.3 Working filw/17.png",
+        src: "/nano_baba_upscaled.png",
         year: "2024",
         location: "Africa",
         size: "large",
@@ -205,7 +205,7 @@ const projects: Project[] = [
         title: "RADIANCE FEST",
         category: "Beauty & Wellness Festival",
         description: "Ethiopia's premier celebration of beauty and wellness.",
-        src: "/RADIANCE/post 14-1-01.jpg",
+        src: "/RADIANCE/post 14-1-01_clean.png",
         year: "2025",
         location: "Ethiopia",
         size: "small",
@@ -1017,18 +1017,18 @@ export default function WorkShowcase() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="h-full bg-[#FAFAFA] rounded-2xl p-8 flex flex-col justify-center bento-card"
+                            className="h-full bg-[#FAFAFA] rounded-2xl p-8 flex flex-col justify-center bento-card tagline-text-card"
                             style={{ marginLeft: 'clamp(16px, 3vw, 48px)' }}
                         >
                             <p
-                                className="text-[#1a1a2e]/50 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3"
+                                className="text-[#1a1a2e]/50 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3 tagline-top-text"
                                 style={{ fontFamily: 'var(--font-american-grotesk)' }}
                             >
                                 WE CREATE AND AMPLIFY THE
                             </p>
 
                             <h2
-                                className="text-[#1a1a2e] text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight leading-[0.95]"
+                                className="text-[#1a1a2e] text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight leading-[0.95] tagline-main-text"
                                 style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
                             >
                                 WORLD&apos;S MOST<br />
@@ -1038,7 +1038,7 @@ export default function WorkShowcase() {
                             </h2>
 
                             <p
-                                className="text-[#1a1a2e]/80 text-xs md:text-sm lg:text-base font-bold uppercase tracking-wide mt-3"
+                                className="text-[#1a1a2e]/80 text-xs md:text-sm lg:text-base font-bold uppercase tracking-wide mt-3 tagline-bottom-text"
                                 style={{ fontFamily: 'var(--font-american-grotesk-compressed)' }}
                             >
                                 BRANDS, DESTINATIONS + EXPERIENCES

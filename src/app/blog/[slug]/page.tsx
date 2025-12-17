@@ -36,7 +36,7 @@ const blogPosts: BlogPostContent[] = [
     excerpt: "Behind the scenes of Ethiopia's premier beauty and wellness festival. How strategic communications and influencer partnerships drove record attendance and engagement.",
     category: ["Events", "Campaigns"],
     slug: "radiance-fest-2025-beauty-wellness-ethiopia",
-    image: "/RADIANCE/post 14-1-01.jpg",
+    image: "/RADIANCE/post 14-1-01_clean.png",
     content: {
       introduction: "Radiance Fest has quickly become Ethiopia's premier celebration of beauty, wellness, and self-care. As the strategic communications partner for the 2025 edition, STRATIX was tasked with driving awareness, ticket sales, and creating a festival experience that would resonate across social media and traditional channels.",
       sections: [

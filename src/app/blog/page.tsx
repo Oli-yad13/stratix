@@ -93,7 +93,7 @@ const blogPosts: BlogPost[] = [
     excerpt: "Behind the scenes of Ethiopia's premier beauty and wellness festival. How strategic communications and influencer partnerships drove record attendance and engagement.",
     category: ["Events", "Campaigns"],
     slug: "radiance-fest-2025-beauty-wellness-ethiopia",
-    image: "/RADIANCE/post 14-1-01.jpg"
+    image: "/RADIANCE/post 14-1-01_clean.png"
   },
   {
     id: "2",
