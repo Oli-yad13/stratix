@@ -1,11 +1,3 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-*.jpg filter=lfs diff=lfs merge=lfs -text
-*.jpeg filter=lfs diff=lfs merge=lfs -text
-*.png filter=lfs diff=lfs merge=lfs -text
-*.gif filter=lfs diff=lfs merge=lfs -text
-*.webp filter=lfs diff=lfs merge=lfs -text
-*.svg filter=lfs diff=lfs merge=lfs -text
-
-# The app icons are read by the build itself, so they are stored as
-# ordinary files, not through Git LFS.
-src/app/*.png -filter -diff -merge -text
+# Images are stored as ordinary files. They are small enough after
+# scripts/optimise-images.mjs, and a host without Git LFS can build the site.
+* text=auto
