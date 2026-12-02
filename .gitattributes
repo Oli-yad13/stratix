@@ -5,3 +5,7 @@
 *.gif filter=lfs diff=lfs merge=lfs -text
 *.webp filter=lfs diff=lfs merge=lfs -text
 *.svg filter=lfs diff=lfs merge=lfs -text
+
+# The app icons are read by the build itself, so they are stored as
+# ordinary files, not through Git LFS.
+src/app/*.png -filter -diff -merge -text
